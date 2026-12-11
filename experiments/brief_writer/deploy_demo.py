@@ -1,10 +1,10 @@
 """Publish the Unsloppable Copywriter, one stage per command: ``gallery`` writes and scores the side-by-side examples
 on Modal, ``picks`` runs the pick search, ``pick ID...`` keeps chosen pairs, ``model --release stage-1|stage-2``
 uploads a writer and its card to a private Hub repository, ``card`` rewrites both cards, ``space`` builds the private
-GPU Space, which pauses itself once its month costs ``DEMO_BUDGET_USD`` ($50 unset), ``lite`` builds the public page
-with the writeup and recorded answers, ``wake``, ``pause`` and ``status`` operate the GPU Space, ``rename`` moves the
-stage 2 model and the page from their earlier names, and ``publish`` makes both models, the data, the trajectories
-and the page public. The GPU Space stays private.
+GPU Space, which pauses itself once its month costs ``DEMO_BUDGET_USD`` ($50 unset), ``lite`` builds the free page
+with the writeup and recorded answers and a link to the GPU Space, ``wake``, ``pause`` and ``status`` operate the GPU
+Space, ``rename`` moves the stage 2 model and the page from their earlier names, and ``publish`` makes both models,
+the data, the trajectories and both Spaces public.
 
 Paid Modal stages run under ``SHADE_PROTOCOL=capped-reward-protocol.json`` and its metered-spend stop. The Hub
 namespace is read from the logged-in token and never written to the repository."""
@@ -20,7 +20,7 @@ import tempfile
 import threading
 from pathlib import Path
 
-from writeup import CHART, INPUTS, NAME, chart_svg, headline, page
+from writeup import CHART, INPUTS, LIVE_DEMO_URL, NAME, chart_svg, headline, page
 
 HERE = Path(__file__).resolve().parent
 SPACE_SOURCE = HERE / "demo_space"
@@ -177,8 +177,8 @@ tags: [white-circle-halo-competition, dpo, grpo, ai-text-detection, copywriting]
 {FILES[release]}
 
 Serve `merged/` with vLLM's Inkling 2 Mini support (we used `vllm/vllm-openai@sha256:eaa63fd6…`, vLLM
-0.34.0rc1.dev1235) and pass `reasoning_effort=0.2` to the chat template. The
-[public page](https://huggingface.co/spaces/{page_repo}) replays recorded answers.
+0.34.0rc1.dev1235) and pass `reasoning_effort=0.2` to the chat template. The [live demo]({LIVE_DEMO_URL}) runs
+stage 2 on a GPU, and the [free page](https://huggingface.co/spaces/{page_repo}) replays recorded answers.
 
 The model is Apache-2.0, as is the Inkling-2-Mini release. GPTTrace (CC BY-SA 4.0) was a frozen
 reward and is not redistributed here.
@@ -328,7 +328,7 @@ def space():
 
 
 def lite():
-    """The public page, on free CPU hardware; it names no other Space."""
+    """The free page, on CPU hardware; it links the GPU Space for briefs of one's own."""
     api, namespace = hub()
     repo, model_repo = f"{namespace}/{LITE_NAME}", f"{namespace}/{MODEL_NAMES[DEMO_RELEASE]}"
     with tempfile.TemporaryDirectory() as folder:
@@ -336,8 +336,7 @@ def lite():
         api.create_repo(repo, repo_type="space", space_sdk="gradio", private=True, exist_ok=True)
         api.add_space_variable(repo, "MODEL_REPO", model_repo)
         api.add_space_variable(repo, "DEMO_TITLE", TITLE)
-        if "DEMO_FULL_SPACE" in api.get_space_variables(repo):
-            api.delete_space_variable(repo, "DEMO_FULL_SPACE")
+        api.add_space_variable(repo, "DEMO_FULL_SPACE", f"https://huggingface.co/spaces/{namespace}/{SPACE_NAME}")
         api.upload_folder(repo_id=repo, repo_type="space", folder_path=folder)
     report({"repo": repo, "stage": api.get_space_runtime(repo).stage})
 
@@ -410,12 +409,12 @@ def rename():
 
 
 def publish():
-    """Makes both models, the training data and the public page public. The GPU Space bills by the hour, so it stays
-    private."""
+    """Makes both models, the training data and both Spaces public. The GPU Space bills by the hour and pauses itself
+    once its month costs ``BUDGET_USD``."""
     api, namespace = hub()
     repos = [*((f"{namespace}/{name}", "model") for name in MODEL_NAMES.values())]
     repos += [(f"{namespace}/{name}", "dataset") for name in (DATASET_NAME, TRAJECTORIES_NAME)]
-    repos.append((f"{namespace}/{LITE_NAME}", "space"))
+    repos += [(f"{namespace}/{name}", "space") for name in (LITE_NAME, SPACE_NAME)]
     for repo, kind in repos:
         api.update_repo_settings(repo, private=False, repo_type=kind)
     status()

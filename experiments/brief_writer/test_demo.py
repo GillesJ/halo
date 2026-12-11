@@ -331,7 +331,7 @@ def test_budget_keeps_what_a_failed_save_owed_and_exits_after_repeated_failures(
     assert exits == [1]
 
 
-def test_publish_opens_the_model_and_the_page_and_leaves_the_gpu_space_private(monkeypatch):
+def test_publish_opens_the_models_the_data_and_both_spaces(monkeypatch):
     opened = []
 
     class Api:
@@ -346,16 +346,19 @@ def test_publish_opens_the_model_and_the_page_and_leaves_the_gpu_space_private(m
         (f"someone/{deploy_demo.DATASET_NAME}", False, "dataset"),
         (f"someone/{deploy_demo.TRAJECTORIES_NAME}", False, "dataset"),
         (f"someone/{deploy_demo.LITE_NAME}", False, "space"),
+        (f"someone/{deploy_demo.SPACE_NAME}", False, "space"),
     ]
-    assert deploy_demo.SPACE_NAME not in {repo.split("/")[1] for repo, _, _ in opened}
 
 
-def test_the_public_page_and_card_name_the_competition_and_lead_and_no_gpu_space(tmp_path):
+def test_the_free_page_and_card_name_the_competition_and_lead_and_link_the_live_demo_from_a_variable(tmp_path):
     folder = assemble(tmp_path / "lite", "someone/model", source=LITE_SOURCE, readme=lite_card)
     readme = (folder / "README.md").read_text()
     sources = readme + (folder / "app.py").read_text() + (folder / "demo_page.py").read_text()
     assert "White Circle Halo Competition" in readme and "Team lead: @" in readme and "## Platforms used" in readme
-    assert deploy_demo.SPACE_NAME not in sources and "DEMO_FULL_SPACE" not in sources
+    assert 'os.environ.get("DEMO_FULL_SPACE"' in sources and writeup.LIVE_DEMO_URL in readme
+    assert writeup.LIVE_DEMO_URL.endswith(
+        f"/spaces/{writeup.REPOS['step-875'].split('/')[0]}/{deploy_demo.SPACE_NAME}"
+    )
     assert (folder / deploy_demo.CHART).read_text().startswith("<svg")
 
 
@@ -364,7 +367,7 @@ def test_each_model_card_lists_only_the_adapters_its_release_holds():
     assert "adapter/parent/" not in stage1 and "competition reruns" in stage1
     assert "adapter/parent/" in stage2 and "demo's answers" in stage2
     for card in (stage1, stage2):
-        assert "huggingface.co/spaces/someone/page" in card and deploy_demo.SPACE_NAME not in card
+        assert "huggingface.co/spaces/someone/page" in card and writeup.LIVE_DEMO_URL in card
 
 
 def test_every_demo_page_shows_the_same_pass_and_fail_label_and_the_search_still_reads_the_live_status():

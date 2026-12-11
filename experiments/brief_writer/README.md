@@ -84,7 +84,7 @@ the repository root with this folder on `PYTHONPATH`, as `pipeline.sh` does.
 | `release_dataset.py` | the training rows on the Hub, and restoring the text the public copy withholds |
 | `demo_page.py`, `demo_brief.py`, `demo_budget.py`, `answer_stream.py`, `sample_search.py` | what both pages show, the brief templates, the GPU Space's monthly spend guard and the sample-brief search |
 | `lite_space/` | the public CPU page: writeup, recorded answers, side by side |
-| `demo_space/` | the private GPU Space that writes live answers; it bills by the hour and stays private |
+| `demo_space/` | the GPU Space that writes live answers; it bills by the hour and pauses itself at its monthly budget |
 
 ### Frozen inputs
 

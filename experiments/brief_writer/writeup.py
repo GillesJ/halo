@@ -39,6 +39,8 @@ SCORED = json.loads((HERE / "run-a-final.json").read_bytes())
 GPTTRACE = json.loads((HERE / "run-a-gpttrace.json").read_bytes())
 CHART = "results.svg"
 WRITEUP_URL = "https://huggingface.co/spaces/GillesJacobs/unsloppable-copywriter"
+# The GPU Space that writes live answers with stage 2; it keeps the name its budget token is scoped to.
+LIVE_DEMO_URL = "https://huggingface.co/spaces/GillesJacobs/inkling-2-mini-unsloppable-copywriter"
 DETECTORS = ("conpara", "binoculars")
 # Categorical slots 1-3 of the reference palette, one per writer, in a fixed order.
 COLORS = {"vanilla": "#257de0", "step-875": "#f47230", "run-a": "#00b894"}
@@ -89,7 +91,7 @@ def intro():
         "in two stages, made for the White Circle Halo Competition, post-training track `ft-inkling`. Stage 1 is "
         f"the judged checkpoint, [{REPOS['step-875']}](https://huggingface.co/{REPOS['step-875']}); stage 2, "
         f"[{REPOS['run-a']}](https://huggingface.co/{REPOS['run-a']}), an experiment trained against the GPTTrace "
-        "detector, wrote the demo's answers; it passes GPTTrace more often and the two held-out detectors less often "
+        f"detector, runs the [live demo]({LIVE_DEMO_URL}); it passes GPTTrace more often and the two held-out detectors less often "
         "than stage 1.\n\n"
         f"Team lead: {TEAM_LEAD}\n"
     )
@@ -540,7 +542,7 @@ def summary():
         "steps, one brief per step from a pool of 528 story, RAID and copywriting briefs, rewarded by a capped "
         "log-sigmoid of the GPTTrace detector's length-adjusted margin with length, repetition and vocabulary guards. "
         "It failed: it learned typography that passes GPTTrace and lost 7.1 points on the held-out detectors. It is "
-        "released separately as an experiment and wrote the demo's answers; we will keep testing detectors in the "
+        "released separately as an experiment and runs the live demo; we will keep testing detectors in the "
         "fine-tuning objective. The code lives in `experiments/brief_writer/`; nothing under `halo/` changes.\n"
     )
 
@@ -558,6 +560,7 @@ def submission(branch, writeup_url):
 - Team lead: {TEAM_LEAD}
 - Branch of the public fork that holds the final code: `{branch}`
 - Writeup: {writeup_url}
+- Live demo, stage 2 on a GPU: {LIVE_DEMO_URL}
 """
     result = (
         "## Result\n\n"

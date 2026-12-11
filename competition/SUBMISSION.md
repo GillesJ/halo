@@ -14,10 +14,11 @@ Rendered by experiments/brief_writer/writeup.py submission. -->
 - Team lead: @GillesJ
 - Branch of the public fork that holds the final code: `unsloppable-copywriter`
 - Writeup: https://huggingface.co/spaces/GillesJacobs/unsloppable-copywriter
+- Live demo, stage 2 on a GPU: https://huggingface.co/spaces/GillesJacobs/inkling-2-mini-unsloppable-copywriter
 
 ## What changed and why
 
-Unsloppable Copywriter is thinkingmachines/Inkling-2-Mini with an attention LoRA trained by Halo's sigmoid DPO, folded into the release's NVFP4/MXFP8 weights so vLLM serves it as it serves the base. It trained for 875 steps on 7,000 news pairs from Pedrotti et al. (2025), the human article chosen over a model's article for the same title, so the writer learns what separates human prose from its own. That is stage 1, the judged checkpoint. Stage 2 tested whether a state-of-the-art detector in the objective would raise the pass rate further: GRPO for 512 steps, one brief per step from a pool of 528 story, RAID and copywriting briefs, rewarded by a capped log-sigmoid of the GPTTrace detector's length-adjusted margin with length, repetition and vocabulary guards. It failed: it learned typography that passes GPTTrace and lost 7.1 points on the held-out detectors. It is released separately as an experiment and wrote the demo's answers; we will keep testing detectors in the fine-tuning objective. The code lives in `experiments/brief_writer/`; nothing under `halo/` changes.
+Unsloppable Copywriter is thinkingmachines/Inkling-2-Mini with an attention LoRA trained by Halo's sigmoid DPO, folded into the release's NVFP4/MXFP8 weights so vLLM serves it as it serves the base. It trained for 875 steps on 7,000 news pairs from Pedrotti et al. (2025), the human article chosen over a model's article for the same title, so the writer learns what separates human prose from its own. That is stage 1, the judged checkpoint. Stage 2 tested whether a state-of-the-art detector in the objective would raise the pass rate further: GRPO for 512 steps, one brief per step from a pool of 528 story, RAID and copywriting briefs, rewarded by a capped log-sigmoid of the GPTTrace detector's length-adjusted margin with length, repetition and vocabulary guards. It failed: it learned typography that passes GPTTrace and lost 7.1 points on the held-out detectors. It is released separately as an experiment and runs the live demo; we will keep testing detectors in the fine-tuning objective. The code lives in `experiments/brief_writer/`; nothing under `halo/` changes.
 
 ## Result
 

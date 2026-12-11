@@ -1,6 +1,8 @@
-"""The public page of the Unsloppable Copywriter: the writeup, each sample brief's answers recorded on a GPU and
-replayed at about the speed they were written, and the side-by-side samples. It runs no model."""
+"""The free page of the Unsloppable Copywriter: the writeup, each sample brief's answers recorded on a GPU and
+replayed at about the speed they were written, the side-by-side samples and a link to the live GPU demo. It runs no
+model."""
 
+import os
 import time
 
 import gradio as gr
@@ -11,6 +13,8 @@ from writeup import DEMO_WRITER, chart_svg, page, samples_note, usp
 PLANNING_SECONDS = 1.0
 WRITING_SECONDS = 9.0
 TICK_SECONDS = 0.1
+# The GPU Space's address, a Space variable `deploy_demo.py lite` sets.
+LIVE_DEMO = os.environ.get("DEMO_FULL_SPACE", "")
 
 
 def choose(title):
@@ -44,6 +48,12 @@ def build_demo():
             f"# {TITLE}\n{usp()}\n\n{BASE_NAME} fine-tuned with Halo. This page replays answers from stage 2, a GRPO "
             "experiment trained against GPTTrace on top of the judged stage 1 model, each marked PASS: NOT AI or FAIL: "
             "AI DETECTED by GPTTrace; it runs no model."
+            + (
+                f"\n\n**[Try the live demo]({LIVE_DEMO})** to write from a brief of your own. It runs on a GPU and "
+                "wakes in a few minutes if nobody has used it lately."
+                if LIVE_DEMO
+                else ""
+            )
         )
         with gr.Tab("Writeup"):
             gr.HTML(chart_svg())
