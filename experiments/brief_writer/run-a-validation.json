@@ -1,0 +1,109 @@
+{
+  "margin_drop": 1.8529117704735008,
+  "interval": [
+    -2.3141263158066434,
+    -1.407593649647454
+  ],
+  "passes": false,
+  "strong": true,
+  "stop_signal": false,
+  "repetition_stop": false,
+  "lexical_stop": false,
+  "parent": {
+    "pass_rate": 0.010416666666666666,
+    "registers": {
+      "copy": {
+        "answers": 64,
+        "scored": 33,
+        "passes_calibrated": 0,
+        "passes_raw_zero": 0,
+        "passes_plain": 0,
+        "median_ttr_200": 0.6932515337423313,
+        "mean_words": 155.921875
+      },
+      "raid": {
+        "answers": 64,
+        "scored": 33,
+        "passes_calibrated": 1,
+        "passes_raw_zero": 0,
+        "passes_plain": 1,
+        "passes_register_cut": 18,
+        "median_ttr_200": 0.6551724137931034,
+        "mean_words": 151.03125
+      },
+      "story": {
+        "answers": 64,
+        "scored": 64,
+        "passes_calibrated": 1,
+        "passes_raw_zero": 0,
+        "passes_plain": 0,
+        "passes_register_cut": 2,
+        "median_ttr_200": 0.6375,
+        "mean_words": 532.203125
+      }
+    },
+    "answers": 192,
+    "scored": 130,
+    "mean_margin": 12.56936301823441,
+    "median_margin": 11.976422309875488,
+    "called_human": 0,
+    "called_human_rate": 0.0,
+    "passes_calibrated": 2,
+    "repetition_2": 0.05937985638545945,
+    "repetition_3": 0.010356555754849847,
+    "mean_words": 279.71875,
+    "truncated": 0,
+    "under_150_words": 62
+  },
+  "policy": {
+    "pass_rate": 0.11979166666666667,
+    "registers": {
+      "copy": {
+        "answers": 64,
+        "scored": 43,
+        "passes_calibrated": 1,
+        "passes_raw_zero": 0,
+        "passes_plain": 0,
+        "median_ttr_200": 0.675,
+        "mean_words": 180.75
+      },
+      "raid": {
+        "answers": 64,
+        "scored": 42,
+        "passes_calibrated": 6,
+        "passes_raw_zero": 0,
+        "passes_plain": 6,
+        "passes_register_cut": 30,
+        "median_ttr_200": 0.6625000000000001,
+        "mean_words": 190.0625
+      },
+      "story": {
+        "answers": 64,
+        "scored": 64,
+        "passes_calibrated": 16,
+        "passes_raw_zero": 0,
+        "passes_plain": 0,
+        "passes_register_cut": 26,
+        "median_ttr_200": 0.61,
+        "mean_words": 521.921875
+      }
+    },
+    "answers": 192,
+    "scored": 149,
+    "mean_margin": 11.033923627462519,
+    "median_margin": 10.643064498901367,
+    "called_human": 0,
+    "called_human_rate": 0.0,
+    "passes_calibrated": 23,
+    "repetition_2": 0.06398813211533674,
+    "repetition_3": 0.01205429885151317,
+    "mean_words": 297.578125,
+    "truncated": 0,
+    "under_150_words": 43
+  },
+  "pass_rate_gain": 0.109375,
+  "pass_rate_interval": [
+    0.052083333333333336,
+    0.17708333333333334
+  ]
+}

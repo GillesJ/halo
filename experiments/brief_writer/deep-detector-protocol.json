@@ -1,0 +1,136 @@
+{
+  "iteration": 19,
+  "seed": 17,
+  "parent": {
+    "merged": "/mnt/results/training-v1/full/dpo-pedrotti/merged",
+    "adapter_sha256": "60f7833a6556556cddea020df4bd3c5f4939bd5a5fd7f9c44fd11b368ade248f"
+  },
+  "detector": [
+    "nakas/gpttrace-v8s-1b",
+    "ac748e32ca8c90bb8858fadc427757728e27b063"
+  ],
+  "pad_token": "<|endoftext|>",
+  "arms": {
+    "D": "boundary reward on the length-adjusted margin, per-token detector credit",
+    "S": "the same reward with sequence-level credit only (ablation of the token credit)"
+  },
+  "lora": {
+    "r": 32,
+    "alpha": 32,
+    "dropout": 0.0,
+    "target_modules": [
+      "q_proj.linear",
+      "k_proj.linear",
+      "v_proj.linear",
+      "relative_position_bias.linear",
+      "o_proj.linear",
+      "gate_up_proj",
+      "down_proj"
+    ]
+  },
+  "grpo": {
+    "num_generations": 8,
+    "generation_batch_size": 64,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "num_iterations": 1,
+    "learning_rate": 0.0001,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 0,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "beta": 0.0,
+    "epsilon": 0.2,
+    "loss_type": "dapo",
+    "scale_rewards": "group",
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "max_completion_length": 2048,
+    "mask_truncated_completions": true,
+    "shuffle_dataset": false,
+    "remove_unused_columns": false,
+    "chat_template_kwargs": {
+      "reasoning_effort": 0.2
+    },
+    "disable_dropout": true,
+    "gradient_checkpointing": true,
+    "save_steps": 8,
+    "log_completions": false,
+    "importance_sampling_level": "token"
+  },
+  "reward": {
+    "valid": "complete visible answer of 150+ words: sigmoid((tau - m_adj) / temperature)",
+    "length_adjusted_margin": "m_adj = m + length_slope * ln(words / median words of the group's valid draws)",
+    "length_slope": 2.46,
+    "length_slope_source": "parent validation answers of plan 18: margin = 26.75 - 2.46 ln(words), r = -0.58",
+    "tau": "the tau_quantile of the last tau_window valid m_adj before this generation batch, the batch's own before any history",
+    "tau_quantile": 0.25,
+    "tau_window": 512,
+    "temperature": 2.0,
+    "short": "complete answer under 150 words or empty: the group's lowest valid reward",
+    "cut": "budget-truncated or unparsable: None (advantage 0; truncated rows leave the loss)",
+    "no_valid_draw": "every short draw None"
+  },
+  "credit": {
+    "D": "token advantage = A - alpha * |A| * clip(z, -clip, clip), z the draw's standardized gradient-x-input GPTTrace share per answer token",
+    "S": "token advantage = A",
+    "alpha": 0.5,
+    "clip": 2.0
+  },
+  "pool": {
+    "writingprompts_archive_sha256": "4b8d0415c450fe1ceadec667bdf73c185268bc3d9e1f6ddf64edac0481cb71f4",
+    "raid_sha256": "c5467bca6fc7f5c728c676450c7f84ce401df6c6ccc6d82c47e3b5f3c6d6fce4",
+    "tokenizer_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+    "train_sha256": "c2d9c1b5cbd972318278390828c24dc73614829e096540d98f693b8f6b7266fe",
+    "validation_sha256": "209516dcc5352dd209d288f9c3feebd61a716576291b21b97b29dfd1f95bff4f",
+    "train_briefs": 1024,
+    "validation_briefs": 32,
+    "train_ids_sha256": "63415c5773e0e6c655d0b34760f79d7aba68f501f2e2cb640d9f234672cd12d3",
+    "validation_ids_sha256": "a2a7ac0785422190b4134991d4ddc1bfb3f7bcb800167f090509316d4f1a449f"
+  },
+  "validation": {
+    "briefs": "the 32 frozen validation briefs",
+    "draws_per_brief": 4,
+    "decoding": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "max_tokens": 4096
+    },
+    "seeds": "generate.assignment_seed(17, f'{id}#{draw}')",
+    "engine": "set by the probe: vLLM on a merged bf16 snapshot if it passes parity, else recorded in an amendment",
+    "reports": "paired raw and length-adjusted margin drop, called-human rate (margin < 0), words, repetition",
+    "pass_margin": 9.279027938842773,
+    "pass_margin_source": "iteration 16's 5% human false-positive cut on 300 human controls; the GPTTrace card gives 9.3 for 1% and 10.7 for 0.5% on first-512-token scores"
+  },
+  "gates": {
+    "probe": "finite loss, rewards and token credit; expert and attention adapters both change; peak allocated under 90 GiB; validation engine parity; TRL's clipped-token share (clip_ratio/region_mean) under 5%, else the arms take GSPO's sequence-level ratio",
+    "stop": "held-out mean words outside +-30% of the parent, over 40% of held-out answers truncated or under 150 words, or mean trigram repetition above repetition_stop_ratio times the parent's, at two consecutive validations",
+    "repetition_stop_ratio": 2.0
+  },
+  "budget": {
+    "metered_start_usd": 290.44,
+    "cap_usd": 110.0,
+    "watchdog_metered_usd": 397.0,
+    "allocation_usd": {
+      "probe": 5,
+      "full_parameter_probe": 15,
+      "arm_D": 36,
+      "arm_S": 36,
+      "validation": 10,
+      "final_panel": 8
+    }
+  },
+  "amendments": [],
+  "shade_fidelity": {
+    "reward": "SHADE's 1 - P(AI) = sigmoid(-m); plan 19 uses sigmoid((tau - m_adj)/T), equal to it at tau 0 and T 1, because GPTTrace's parent margins (8.85 to 19.3) leave 1 - P(AI) flat",
+    "advantage_and_loss": "as SHADE: group-standardized advantage, TRL per-token clipped ratio, loss normalized by the batch's total completion tokens (TRL dapo)",
+    "kl": "beta 0, SHADE's best LoRA setting (retry pass 80.3% at beta 0 against 9.1% at 0.05); SHADE's beta 0.05 applies to full fine-tuning, which runs only if the full-parameter probe passes",
+    "adapter": "LoRA on attention and on all 128 experts' gate_up and down projections (SHADE: LoRA on a dense 3B, ranks not stated); the frozen router keeps routing to the parent's experts",
+    "system_prompt": "not ported: SHADE trains and samples under two system messages (no pleasantries; no short paragraphs or bullet points), but the evaluation sends the bare brief, so a training-only system prompt would train on prompts the writer never sees",
+    "retry": "not ported: SHADE's best-of-10 at inference scores against the training surrogate; plan 19 reports first attempts",
+    "length": "added: the reward reads the length-adjusted margin; plan 18 showed GPTTrace's margin falls 2.46 per e-fold of words",
+    "token_credit": "added on arm D: per-token GPTTrace gradient-x-input credit (precedent: GradEscape's detector-gradient evader); arm S isolates it"
+  }
+}

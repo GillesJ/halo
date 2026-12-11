@@ -1,0 +1,183 @@
+{
+ "forecast_usd": {
+  "billing_overhead": 1.06,
+  "cpu_memory_share_of_gpu": 0.12960723328434887,
+  "development_four_evaluations": 12.04344286131448,
+  "final_panel_and_ifeval": 53.24530232182972,
+  "inputs_seconds": {
+   "critic_per_criterion": 4.3464558587866,
+   "detector_per_reading": 0.5481330233223602,
+   "development_generation": 607.995577857,
+   "export_cpu": 96.95394303866668,
+   "ifeval_generation": 924.1977772390001,
+   "probe_extra": 49.904431695333315,
+   "rollout": 185.96162652,
+   "train": 101.83126174366667
+  },
+  "rates": {
+   "cpu_core_hour": 0.0473,
+   "memory_gib_hour": 0.008,
+   "rtx_pro_6000_per_hour": 3.39
+  },
+  "total": 88.25610649722758,
+  "training_two_arms": 22.967361314083373
+ },
+ "images": {
+  "serving": "vllm/vllm-openai@sha256:eaa63fd6ee3aac77f3158e80ed79ec425db3a53f7cd666bf1954e96abfaf19a7",
+  "trainer": "public.ecr.aws/whitecircle/halo:blackwell-1.3.0 with the checkout's halo/ and experiment code"
+ },
+ "measured": {
+  "billed_hour_2026-12-06T00Z": {
+   "cpu_usd": 0.06130137,
+   "gpu_seconds": 1613.4287150442476,
+   "memory_usd": 0.13561246,
+   "rtx_pro_6000_usd": 1.51931204
+  },
+  "parent_batch": {
+   "generated_tokens": 75501,
+   "generation_seconds": 177.871609564,
+   "load_seconds": 128.784305737,
+   "path": "/mnt/results/iteration-17/rollouts/parent-u01/batch.json",
+   "reused": false,
+   "seconds": 335.534530283,
+   "sha256": "56128c7a2cfadadb327e4efeb15b6694ee2d0dbac8508e236a34cc78d0867dfa"
+  },
+  "parent_probes": {
+   "probes-1": {
+    "collapsed": 0,
+    "instruction": 11,
+    "instruction_total": 16,
+    "narrative": 16,
+    "narrative_total": 16
+   },
+   "probes-2": {
+    "collapsed": 0,
+    "instruction": 12,
+    "instruction_total": 16,
+    "narrative": 16,
+    "narrative_total": 16
+   }
+  },
+  "smoke_updates": [
+   {
+    "adapter_sha256": "58a1268ae7b33788ab4090a88c5c4a4f6dc839c7508f498870b91f24c1313f40",
+    "advantage_abs_mean": null,
+    "delta_l2": 0.00850269907559985,
+    "export_seconds": 131.185866642,
+    "generated_tokens": 11527,
+    "gpttrace_mean": 13.148499722003487,
+    "gpttrace_seconds": 10.360342555000003,
+    "grad_norm": 0.016528815031051636,
+    "groups_below_std_eps": null,
+    "loss": 0.0026210991200059652,
+    "max_abs_logp_gap": 2.0238735675811768,
+    "peak_allocated_gib": 53.264102935791016,
+    "reward_std": 3.989933618879619e-05,
+    "rollout_load_seconds": 128.581517926,
+    "rollout_seconds": 172.856641445,
+    "seconds": 119.34931741700001,
+    "served_adapter": "60f7833a6556556cddea020df4bd3c5f4939bd5a5fd7f9c44fd11b368ade248f",
+    "served_update": 0,
+    "supervised_tokens": 8687,
+    "trainer_step": 1,
+    "update": 1,
+    "warm_tokens_per_second": 559.9352420684081
+   },
+   {
+    "adapter_sha256": "005f10fb9f03dcfbbe5d529c0c23ded4df4f8f1219f1adf7c7d3cd9180b7969c",
+    "advantage_abs_mean": null,
+    "delta_l2": 0.007270591078204444,
+    "export_seconds": 123.02681605100001,
+    "generated_tokens": 17340,
+    "gpttrace_mean": 14.312684734994821,
+    "gpttrace_seconds": 10.271718399,
+    "grad_norm": 0.001714260783046484,
+    "groups_below_std_eps": null,
+    "loss": 0.0015481121372431517,
+    "max_abs_logp_gap": 2.105503559112549,
+    "peak_allocated_gib": 56.76776695251465,
+    "reward_std": 7.609926171870753e-06,
+    "rollout_load_seconds": 146.803873046,
+    "rollout_seconds": 212.025196416,
+    "seconds": 95.13292627499999,
+    "served_adapter": "58a1268ae7b33788ab4090a88c5c4a4f6dc839c7508f498870b91f24c1313f40",
+    "served_update": 1,
+    "supervised_tokens": 12806,
+    "trainer_step": 2,
+    "update": 2,
+    "warm_tokens_per_second": 546.1029449390982
+   },
+   {
+    "adapter_sha256": "f9f1e595fd4fbbd95be62eae414531dc39202ba9d217735e35fb4e3a4046d179",
+    "advantage_abs_mean": 0.03258441109439907,
+    "delta_l2": 0.009264774292571835,
+    "export_seconds": 36.649146423000005,
+    "generated_tokens": 13368,
+    "gpttrace_mean": 13.041003933779821,
+    "gpttrace_seconds": 9.665433621999998,
+    "grad_norm": 0.00561649352312088,
+    "groups_below_std_eps": 4,
+    "loss": 0.0025918791070580482,
+    "max_abs_logp_gap": 1.8207035064697266,
+    "peak_allocated_gib": 53.53297472000122,
+    "reward_std": 8.868855119868699e-06,
+    "rollout_load_seconds": 122.08744685499998,
+    "rollout_seconds": 173.003041699,
+    "seconds": 91.011541539,
+    "served_adapter": "005f10fb9f03dcfbbe5d529c0c23ded4df4f8f1219f1adf7c7d3cd9180b7969c",
+    "served_update": 2,
+    "supervised_tokens": 9207,
+    "trainer_step": 3,
+    "update": 3,
+    "warm_tokens_per_second": 569.4683973787637
+   }
+  ]
+ },
+ "recovery": {
+  "cancelled_export": {
+   "call": "fc-01M94DND73JW6SSSGAJH6ZCMCX",
+   "outcome": "complete snapshot re-hashed and recorded",
+   "rerun_seconds": 46.1
+  },
+  "cancelled_training": {
+   "call": "fc-01M94DH78XN2YH1579D57YP3Y4",
+   "checkpoint_published": false,
+   "rerun_step": 3
+  },
+  "controller_restart": {
+   "reattached": true,
+   "rollout_call": "fc-01M94DBSFZ4EMYFQTMHZVE2SYV"
+  },
+  "lost_receipt": {
+   "adapter_sha256": "005f10fb9f03dcfbbe5d529c0c23ded4df4f8f1219f1adf7c7d3cd9180b7969c",
+   "call": "train S 2",
+   "fresh_scores": 0,
+   "retrained": false
+  },
+  "replayed_step": {
+   "max_abs_difference": 0.0001221,
+   "original": "005f10fb9f03dcfbbe5d529c0c23ded4df4f8f1219f1adf7c7d3cd9180b7969c",
+   "replay_difference_l2": 0.0004867,
+   "replays": [
+    "4ec3f3dc5ce17b7e57a9f43d2386ed9973fa21eb20c1a3ea980bb92665a0d490",
+    "005f10fb9f03dcfbbe5d529c0c23ded4df4f8f1219f1adf7c7d3cd9180b7969c"
+   ],
+   "step_l2": 0.007271
+  }
+ },
+ "review_fixes": [
+  "a block after the visible answer masks the draw (trailing_blocks)",
+  "a no-op update keeps the earlier snapshot it serves",
+  "training refuses a batch sampled from another adapter than the policy it trains",
+  "training refuses to run unless the image holds the committed Halo and experiment code",
+  "a checkpoint without its row receipt is discarded and the step retrained",
+  "a capability first lost at a confirmation step starts its own alert"
+ ],
+ "tests": {
+  "experiment_cpu_suite": "231 passed, 4 skipped, 2 failed; both failures reproduce at f04d25ae (test_budget: a vLLM-profile subprocess lacks the test-only loguru path; test_paper_dpo: the image's modal 1.6.4 rejects allow_pickle in modal_train.opts)",
+  "gpu_resume": "test_shade_grpo_gpu passed on a local RTX 4070",
+  "halo_conventions": "tests/cpu/conventions passed",
+  "ruff": "repository check and format clean"
+ },
+ "wandb_smoke": null
+}

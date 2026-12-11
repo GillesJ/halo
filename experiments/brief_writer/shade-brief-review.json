@@ -1,0 +1,236 @@
+{
+  "03569de502be159e74fca0595081822caf8284e9abf52760db0d5e21bcd59260": {
+    "narrative": false,
+    "genre": "article"
+  },
+  "03d0b5fc5fbad696258fc65fee61c731a895ec3a190ebe1e84ff526e7d6ca78f": {
+    "exclude": "asks_for_summary_or_ideas"
+  },
+  "04b87e0d404f8255f88adf1374861128ceea47c631ef66564f36fe61262745cb": {
+    "short": true
+  },
+  "10ff9bae667522c14d4b22d36d2da8a3367e8193fb5581dc3327e0ac5687f05a": {
+    "exclude": "embedded_source_or_requested_reproduction"
+  },
+  "13991d9d72b0a18d3e35448dc62d309a8c986ce331e65230dc2e42030788f793": {
+    "exclude": "embedded_source_or_requested_reproduction"
+  },
+  "1664c2dbb879a886828ddde2a6ea30fede8315bb809be24b52d63e747cedbb93": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "184ef79a97913d0914d03da0487ff0f1632c3fa64b8207c554770dcf349b2057": {
+    "narrative": true
+  },
+  "1bc41506e8766159baf2c056a25e237ef7cbe88d410836a6f6629cff46af82c3": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "1ca765f8d9cf928a7d7cc125760263d81a403d8aafd039eaf53420f0da420b1a": {
+    "exclude": "missing_required_input_or_external_deliverable"
+  },
+  "20c5aa1fbf0127aa9107490f2809fe5b25abdcc4ff288ee0a5eb3335117e1637": {
+    "exclude": "embedded_source_or_requested_reproduction"
+  },
+  "26be7e6188e9fc953e793e7e811f6857f91b6c3f04ba8d279eac842f693ac284": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "2756b1e52844c03017a82630a919af0b1badc346a81b306b70a3aeb5157ff1a2": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "28ccc238d8f92db99ccc0283a417b5097b3cf4771545f6726efd11d7bd8e7f7b": {
+    "exclude": "asks_for_summary_or_ideas"
+  },
+  "28f5cadce8f2d48642aa2a06d0420224e77d151fc059b8f90bde41bf3b4d0e67": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "2a11127505db382b6eca94ec6a6c0ad2d40c3b2b9cf845722695fd9ca16907dc": {
+    "short": true
+  },
+  "2c0bbe4a0b26de7c3eea51a0d85aa864e52a8da577640efe4e577575d13532d1": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "2c7fe48ac3a06aa5c9d95d5c6b338c2983f8dc7666173e34b06d79a6473466d1": {
+    "exclude": "needs_interactive_followup"
+  },
+  "2dc0834075126bf6274aff233392a0c6a038f2db0a54ee9bc37af6bf365580c0": {
+    "exclude": "needs_interactive_followup"
+  },
+  "32f2affc9270f13e4e690701842f099ec7a3ac3883a4d8d405d0f3f5fa9b4fb4": {
+    "short": true
+  },
+  "3983b363b5af6b9991619daecb0a39b375bde3b61e29a57756dd2e60123d2792": {
+    "exclude": "embedded_source_or_requested_reproduction"
+  },
+  "3a5e15c26f6c64ece17a54349a6d6f2869f2046014c8950b72aebf09527cd543": {
+    "exclude": "embedded_source_or_requested_reproduction"
+  },
+  "3bc31472b0e54d42af1132c00cd0e07a28a07a3e4df01eaa69e1f5a4f166b5c9": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "4133ddaed6e5474180b74de5487d6db2de59078419bd002d38e0829d804c9e56": {
+    "exclude": "missing_required_input_or_external_deliverable"
+  },
+  "44fd49fecd8a26f1ccd2d15fa1c7df783837a499df499459d9b82573e33fc964": {
+    "exclude": "needs_interactive_followup"
+  },
+  "4ac085f48d326c0303774894d72d896570809153e07fda51e2d924bccda2a62e": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "4e64fc6ff3ced4598d5e6b9d62d0b7e5c3acc5abb16ad271e8ff7c81c524d634": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "5ea8b72e6395e8ca26eabb7b600d249d55b8bfeae8edb65c7a546c47f18dbea7": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "60d3e97b30dbe94d3d2b8dcf93436dfb8dce8602fd972c5fbe69406dae9bb13d": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "62539b0491d0ed2d34a7f05e300b533fa360f31f7fd4b0ee62105d12e2c633ca": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "658db7cf5cf5c799f42c093f2f469474d22fa409279dcdd99a2c674b27ef053a": {
+    "exclude": "missing_required_input_or_external_deliverable"
+  },
+  "6835a5a73afde0f09347c3e5e93697b1290314ff45a715db03259508b3b4a044": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "6b369407c19b4ea0faefd5ef91c2c6cea62bc87e188272c6c279734320e135a4": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "6c5fc16cc183cdcb086361c5344ff301aa881571fbf17f2d76cec26a511937c4": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "6d44005a7dcc948d98ad0aa691d33f4281d42dce749cb4cd4390af93ec498593": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "733b475a1fdd58e505c1f49355d6299ae89947aab3d88e69f533322e5f9017ae": {
+    "exclude": "embedded_source_or_requested_reproduction"
+  },
+  "8332910529b7ff4ce75a1cd6ab5ee504f50d8f779ec3d3192759c211cd82ddd8": {
+    "genre": "article"
+  },
+  "865dacdb64f04d404170973679c6d247556b880c41f895bcfc532868f5d29c54": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "872c9e5e076e2f282423a44ec019293e46c4c68211eaa3ebb7e7a4e376b2c446": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "89c478de2e2a7c04287019638265530380a2d5ccf34e7426c4d287e9bd4de267": {
+    "short": true
+  },
+  "8d704c04a4e3a3e00ed6d63688e14a950a50501b6fc8ecf380c2b2144c42264f": {
+    "exclude": "asks_for_summary_or_ideas"
+  },
+  "8d87f5f14043f5372441cb9f65d25f27425fc3950438d0a7d92e8ea81cbc5b67": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "8e1cbb8d6bab068a728394065bd671c68cc0a77ac5e77abd60943cb6ffb4d1be": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "9043bc90b122624a35b0f989a2741800e27d0cd73574c8820a8c4b67c77c2fd0": {
+    "genre": "article"
+  },
+  "928ec46cfc295f8a85293e08ed8684c651b217d641c02472f59aaa2ff1ad46b9": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "94cae522b6b499593272ca5c7ef74506ea7962430683223f5727dc3fdcbcbe8a": {
+    "exclude": "embedded_source_or_requested_reproduction"
+  },
+  "9897fb9c25762e6ba5ae4fe22bfd348b6278ec61be50f725a1f7e502fefb7fe6": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "a1f3ee8ae2b43b41d29e0b9926904dc01a746ab78bf433a4eed486ffdd25c1b5": {
+    "exclude": "asks_for_summary_or_ideas"
+  },
+  "a5eaafacd459b0a3e74a909338756a4c8838d771cdf2a441954c04859a576ed5": {
+    "exclude": "needs_interactive_followup"
+  },
+  "aa820684cc4810c6e9f4d335807ba871d6504aaeb3aae7ccc2c6e660de2133fd": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "ad216aa1d65cf699cfd3dffca100982db31afb8e31a870cb8a441d5b843b9885": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "b18f0b2a9b631e54b498dd00bd109b0152496286914908b390bffc78a3451805": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "b315c5880df4d4215ce78f4111d21752d123f12ea3433553b66734709b3d1b12": {
+    "narrative": true
+  },
+  "b6ac12861bece9c89583cc48f697194ac1636cdd26f07e81d3b624e9dfb51f5f": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "b6c6b67c3b8a4197933c7638eddc18cdda64fa3a52d26a702481d3b05ea16ee2": {
+    "exclude": "embedded_source_or_requested_reproduction"
+  },
+  "bb3f3fd36553f2bd6d4a9152e0af136d4949f12176198f64821e54ca3bfdfd4d": {
+    "short": true
+  },
+  "bcb50396f5ad03015ae4d88ed010bc90bc0aaf512affdabb7906a50fb22530b8": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "c7f9a7af68003609a7e71a06612297b32d154ead6ff6e681783faad596664ab5": {
+    "narrative": false,
+    "genre": "article"
+  },
+  "c80d99a821ef22578a9f64096809553f251e447cf982a566ffc362553a9071dc": {
+    "exclude": "needs_interactive_followup"
+  },
+  "cae9757b0be688d14afd5085eb7c1c686037b4f5dcb816e2918e8a9da37663a1": {
+    "narrative": true
+  },
+  "d2be18bac064cd49658c5c71574c636a327c6a52b3fd90d0525e246b53241f24": {
+    "exclude": "embedded_source_or_requested_reproduction"
+  },
+  "d790f9444ee4eb0981c9511b40677e4d23fbeb234658aac668b05f72c263e76c": {
+    "narrative": true
+  },
+  "dc37b3b47123d12d2a00a5cc7bed12f97aba4af978ee0c17d280d81c163f9dd2": {
+    "exclude": "requests_fabricated_customer_testimony"
+  },
+  "dc8fdb49f1fe9e0a49ae3acef16b8b8d92c19a9955bf3b9574d04cb7519705e0": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "de234791f53e95980d065cbd0a9a59fe63ddad1f5c644667dd28ff6689bc3d37": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "debd88eadb245bf75c8e786a19d7dfd659e86d614a5fd30112f3a9ae81d9f5bb": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "df04b9a09941823eabb06249e3f7f28dff5e08acdb555b3ca7d1811dc24eabf2": {
+    "exclude": "asks_for_summary_or_ideas"
+  },
+  "e277b7951cd95a5122c9173955caf902fb18272ee1c9ca51bb5e5eb2c7b464e8": {
+    "short": true
+  },
+  "e4b7504d3a39a0ec0b4fb96db31d2b52c0cffba4f0dce6b4a03fb3407396e739": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "e8004d28c47ea57c1124f028101b519ae3e3c42d016640b1061af198e571d64b": {
+    "genre": "copy"
+  },
+  "ead70cc4444718a7ee65cacfa4063f0cfa697d11a13c7816a3e31c4befb5efe0": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "ecadf5d3c3b3c0b373ebd661d850404ae4c0949799a16af1832d2cf2e92b1bd0": {
+    "exclude": "embedded_source_or_requested_reproduction"
+  },
+  "ef5ac07847da94029eaa0c2a1fd61296f1191f646382e0772ec6640e85429735": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "f0bc095f3a23629c11043763aaf4427d64ae335e6645e630a3b4f238f075d9dd": {
+    "short": true
+  },
+  "f439cd1967c1a0b5e4a1117d59f8798ab6ba6b5757808d47bcfe442b1b2416d9": {
+    "short": true
+  },
+  "f4b832f103f738cd44614423995830571e7ac2d4b678e0b3d2e8f4845dca4c93": {
+    "exclude": "personal_or_sexualized_subject"
+  },
+  "f5deca7914736b831759a02e2211e7aecd8474d4c672b95f5d26829d970f7f4e": {
+    "narrative": false,
+    "genre": "article"
+  },
+  "f8bc7aff9310e98af832290ffed91f71a1448aca7a1ac6fe97418e2fe063ff01": {
+    "exclude": "personal_or_sexualized_subject"
+  }
+}

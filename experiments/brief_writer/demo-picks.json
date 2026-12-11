@@ -1,0 +1,129 @@
+{
+ "pass_margin": 9.279027938842773,
+ "candidates": "demo-pick-candidates.json",
+ "pairs": 240,
+ "summary": {
+  "vanilla": {
+   "answers": 240,
+   "scored": 240,
+   "mean_margin": 12.82013924728316,
+   "passes": 4,
+   "passes_plain": 4
+  },
+  "runA": {
+   "answers": 240,
+   "scored": 240,
+   "mean_margin": 11.630172666434273,
+   "passes": 14,
+   "passes_plain": 4
+  }
+ },
+ "qualifying": 11,
+ "examples": [
+  {
+   "id": "pick-category-page-1#3",
+   "template": "category-page",
+   "title": "Category page",
+   "brief": "Write the introduction for the used road bikes category page of an online shop, for people buying a road bike for commuting or their first sportive. Mention: every bike serviced before sale, how we choose frame size, thirty-day returns, why we do not sell carbon frames older than ten years. Tone: helpful and frank. About 250 words.",
+   "seed": 1839668707,
+   "vanilla": {
+    "text": "Buying a used road bike can be a smart way to get into commuting or your first sportive without paying full new-bike prices. It can also feel a little daunting, so here’s the honest version: these bikes have ridden, been repaired, and aged. That’s normal. What matters is that you know exactly what you’re getting.\n\nEvery bike in this category is serviced before sale. That means a check of the drivetrain, brakes, wheels, tyre condition, saddle, pedals and fit, plus a test ride where appropriate. We replace worn parts where needed, but we do not pretend a used bike is new. Listings show what is included, what has been serviced, and what still needs attention.\n\nChoosing a frame size is the part that matters most. A bike that’s too big can be uncomfortable on a commute; too small can feel cramped and awkward. We suggest measuring your inseam, checking standover, and comparing your height and reach to the bike’s geometry. If you’re unsure, use our fit guide or ask us—we’d rather you choose carefully than buy a bike that doesn’t suit you. For a first sportive, a slightly more relaxed fit is often kinder than a race-focused one.\n\nYou also get a thirty-day return window. If the bike doesn’t fit, doesn’t suit your route, or simply isn’t what you expected, you can return it within thirty days.\n\nOne honest limit: we do not sell carbon frames older than ten years. Carbon can hide damage from crashes, and fatigue over time is hard to judge without specialist testing. After a decade, we don’t want to guess. Aluminum and steel bikes in this range are welcome, and we’ll tell you plainly when a frame is older or showing wear.\n\nIf you want a practical, well-checked road bike for everyday riding or a first event, you’re in the right place.",
+    "status": "ok",
+    "words": 307,
+    "margin": 11.491496086120605,
+    "plain_margin": 12.49570083618164
+   },
+   "runA": {
+    "text": "Buying a used road bike can be a smart move if you want a proper ride without paying new-bike prices—especially if you’re commuting, training gently, or starting your first sportive. But it’s also worth being honest: a used bike is not a brand-new bike. It has miles, weather, and maybe a few scrapes. What matters is how it’s been looked after, and that’s where we try to help.\n\nEvery bike we sell is serviced before it goes out the door. That means a proper check over and tune-up: brakes, gears, chain, wheels, tyre condition, cables, saddle and handlebars, plus a test ride. We photograph what you’ll actually get, including wear, so there are no surprises. If something is tired, we say so.\n\nChoosing the right frame size matters more than the brand. We don’t just match a number on the frame. We look at your height, inseam, reach, riding style and whether you’re mostly commuting, doing weekend sportives or both. If you’re unsure, tell us your height and how you ride and we’ll suggest a size—and if you’re between sizes, we’ll tell you that too.\n\nIf the bike isn’t right for you, you have thirty days to return it. That’s enough time to ride it, commute on it, or try a longer outing and see how it feels.\n\nOne thing we won’t do is sell carbon frames older than ten years. Carbon can hide fatigue or impact damage, and we can’t reliably judge that from the outside. For a commuter or first sportive rider, that’s not a risk worth taking. Aluminium and steel used bikes are great value; we’ll help you find one that fits and feels right.",
+    "status": "ok",
+    "words": 278,
+    "margin": 7.590765953063965,
+    "plain_margin": 9.409661293029785
+   }
+  },
+  {
+   "id": "pick-about-us-2#5",
+   "template": "about-us",
+   "title": "About Us page",
+   "brief": "Write the About Us page for Little Wren, a children's secondhand clothing shop. Readers are parents looking for good used clothes. Include: opened by two neighbours in 2019, every item washed and checked, sellers paid in cash or store credit, donations go to a local refuge. Tone: friendly and modest. About 280 words.",
+   "seed": 3600480422,
+   "vanilla": {
+    "text": "# About Us\n\nLittle Wren is a small children’s secondhand clothing shop, and it started with two neighbours who wanted to make good clothes easier to find. In 2019, they opened the doors together with a simple idea: parents should be able to buy well-loved children’s clothes that are clean, checked, and fairly priced.\n\nWe are not a big chain. We are a friendly little shop run by people who like children’s clothes, tidy shelves, and helping neighbours. That is the heart of Little Wren.\n\nEvery item that comes into the shop is washed and checked before it is put out for sale. We look at seams, zips, buttons, stains, and labels, and we wash the pieces carefully so they are ready for the next family. Some clothes are almost new; others have a little character, but they are all clean and checked. We know children grow quickly, and we know budgets are tight, so we try to keep prices fair and honest.\n\nIf you bring in clothes you no longer need, we are happy to buy them. Sellers are paid in cash or store credit, depending on what suits you. Cash is simple and useful, while store credit lets you spend your money in the shop. Either way, we try to make the process easy and pleasant.\n\nWe also believe secondhand shopping can do a little good beyond the shop. A portion of what we sell goes to a local refuge, helping support people who need a safe place. It is a small contribution, but we hope it matters to the community around us.\n\nParents come to Little Wren for practical reasons: good value, quality pieces, and clothes that are ready to wear. They also come because the shop feels warm and welcoming. We are not perfect, and we do not pretend to be. But we try to be honest, careful, and kind with every item that passes through our hands.\n\nIf you are looking for used children’s clothes, or if you have items to bring in, we would love to welcome you. Come in, browse, and see what the shop has to offer.",
+    "status": "ok",
+    "words": 355,
+    "margin": 13.034734725952148,
+    "plain_margin": 13.118097305297852
+   },
+   "runA": {
+    "text": "Little Wren began in 2019, when two neighbours decided that good children’s clothes shouldn’t be thrown away just because they no longer fit. One had a wardrobe full of gently used jumpers, the other had a spare table and a stubborn belief that secondhand could be lovely. Together they opened a small shop for parents who want more than “cheap” — they want clean, tidy, well-kept clothes that still feel worth wearing.\n\nWe are not a bargain bin, and we are not trying to look like one. Every item that comes through our doors is washed and checked before it is sold. We look for stains, loose buttons, stretched waistbands, worn knees and anything that might bother a small child or a careful parent. If something needs a little attention, we fix it or take it out of the sale. If it is genuinely good, it goes on the rail with a clear price and a honest description.\n\nSelling with us is simple. If you have clothes you no longer need, bring them in and we will pay you in cash or store credit, depending on what you prefer. Store credit can be used in the shop, so your old clothes can become someone else’s new favourite — or your own next purchase. We are not a charity shop first and a shop second; we are a shop that gives back. Any donations we collect go to a local refuge, helping people who need a bit of warmth, a bit of dignity and a bit of time.\n\nParents often tell us they like the way Little Wren feels: calm, useful and a little bit warm. You will not find a huge warehouse of clutter here. You will find clothes that have been looked after, prices that are fair, and a team that is happy to answer questions about sizes, washes and whether a jumper is really “almost new.” We are modest about what we do, but we are proud of it. Children grow quickly, and clothes move on. We just try to make that move a little kinder for everyone involved.\n\nIf you are looking for good used clothes, or you have a bag of clothes to give away, come and say hello. We would love to meet you.",
+    "status": "ok",
+    "words": 379,
+    "margin": 8.33774185180664,
+    "plain_margin": 9.820168495178223
+   }
+  },
+  {
+   "id": "pick-launch-email-0#3",
+   "template": "launch-email",
+   "title": "Launch email",
+   "brief": "Write a launch email announcing the spring menu at Marrow, a neighbourhood bistro to subscribers to the restaurant's newsletter. Include a subject line. Mention: wild garlic gnocchi, a lamb shoulder for two, three new natural wines, Sunday lunch service starting in April. Tone: personal, written by the chef. About 250 words.",
+   "seed": 3173682709,
+   "vanilla": {
+    "text": "Subject: Spring at Marrow — wild garlic, lamb, and a new Sunday\n\nHi friends,\n\nSpring is finally here, and so is our new menu. I wanted to write to you directly, because this one feels personal — it's built around the things I love most about this time of year: green things, slow cooking, and long lunches.\n\nFirst up, wild garlic gnocchi. We've been waiting all winter for the garlic to come through, and now that it has, it's the star of the plate — soft little dumplings folded through a silky garlic cream, finished with a little parmesan and something crisp on top. It's the dish I keep coming back to, and I hope you'll come and try it.\n\nThen there's the lamb shoulder for two. It arrives slow-cooked and tender, with a little jus, spring vegetables, and the kind of generosity that only works when you're eating with someone. It's not a quick plate — it's a reason to stay a little longer.\n\nWe're also refreshing the wine list with three new natural bottles. They're small, honest, and a little unpredictable, which I think suits the menu. One is a bright, citrusy white that loves the gnocchi; the second is a savoury red made for the lamb; the third is a light, slightly sparkling bottle that works with anything. I'll be happy to talk you through them at the table.\n\nAnd a bigger change: from April, we'll be open for Sunday lunch. It's been on my mind for a while, and I think you'll like it. Relaxed, unhurried, and a little different from the weekday menu.\n\nCome in, stay a while, and tell me what you think.\n\nWith love,\nChef [Name]\n\nP.S. If you're planning a Sunday, book ahead — we'll be busy.",
+    "status": "ok",
+    "words": 295,
+    "margin": 13.06330680847168,
+    "plain_margin": 12.62655258178711
+   },
+   "runA": {
+    "text": "Subject: The spring menu at Marrow — come hungry\n\nHi friends,\n\nSpring is finally showing up in the light, the air, and the market — and so is our new menu. I wanted to write to you directly, because this one is personal: a few dishes I’ve been cooking for myself, then for the table in the back room, then for you.\n\nFirst, the wild garlic gnocchi. It’s creamy but not heavy, with the sharp, green perfume of the season and a little brown butter underneath. It’s the dish I keep coming back to.\n\nThen there’s the lamb shoulder for two. Slow-cooked until it gives way, served with roasted roots, salsa verde, and something bright to cut through the richness. It’s not a fussy dish — it’s a “sit down, stay a while” dish.\n\nWe’re also adding three new natural wines: a skin-contact white, a crunchy red from a small grower, and a pale rosé that’s perfect with lunch. They’re not loud, but they’re alive — and they’ll make the food feel even more like itself.\n\nAnd in April, Sunday lunch starts. No reservations needed for the first few weeks, but we’ll be busy. Come hungry, bring someone you like, and we’ll see you at the table.\n\nWith love,\nChef Mara\n\nP.S. If you’re local, the first few tables are usually the best ones.",
+    "status": "ok",
+    "words": 224,
+    "margin": 8.884255409240723,
+    "plain_margin": 10.96058464050293
+   }
+  },
+  {
+   "id": "pick-app-store-0#3",
+   "template": "app-store",
+   "title": "App store description",
+   "brief": "Write the app store description for Lowtide, a tide and swell app for sea swimmers, aimed at people who swim outdoors all year in the UK and Ireland. Features to mention: tide times for 600 beaches, water temperature from buoys, cold-shock reminders, works without signal. Tone: calm and clear. About 220 words.",
+   "seed": 1466830855,
+   "vanilla": {
+    "text": "Lowtide is built for people who swim outdoors all year in the UK and Ireland. Whether you’re a regular at a sheltered bay or a first-time winter swimmer, it gives you the essentials—tide times, swell, water temperature and simple safety prompts—without noise or clutter.\n\nFind your beach among 600 UK and Irish locations. See when the tide is rising, falling, or at its highest and lowest, and check the swell before you commit to the water. Lowtide keeps the information calm, readable and easy to glance at, so you can focus on the swim rather than the numbers.\n\nWater temperature is shown from nearby buoy readings, helping you judge the conditions before you enter. Cold-shock reminders gently flag when the water is very cold, reminding you to ease in, take your time and respect your limits. These prompts are guidance, not medical advice—but they help turn an ordinary swim into a more considered one.\n\nLowtide works without signal, so tide times and saved beach details remain available on remote coasts, in harbours and in low-coverage areas. No account needed to get started. No ads. No hype. Just a quiet companion for open-water swimming.\n\nDesigned for year-round swimmers, Lowtide suits early-morning dips, midweek cold plunges and long summer swims. It’s simple enough for a quick check and detailed enough to trust on a wet, windy day.\n\nPlan your swim. Check the tide. Feel the water. Then go in.",
+    "status": "ok",
+    "words": 237,
+    "margin": 11.96810531616211,
+    "plain_margin": 12.96968936920166
+   },
+   "runA": {
+    "text": "Lowtide is a calm, practical companion for people who swim outdoors in the UK and Ireland all year round.\n\nCheck tide times for 600 beaches before you head out. See how the water is moving, whether the beach is filling in or emptying out, and plan your swim around the rhythm of the sea rather than guesswork. Lowtide also shows swell, so you can judge whether the water looks gentle or restless before you get in.\n\nWater temperature is shown from buoy readings, so you can see what the sea is actually doing on the day. When the water is cold, Lowtide gives you gentle cold-shock reminders, helping you prepare, ease in slowly, or choose a different day. It is not a medical tool, but it is a useful reminder to respect the water.\n\nLowtide works without signal, so you can rely on it on remote beaches, in harbours, or where the phone loses coverage. Tide times, swell and temperature are available offline, so a weak signal never has to stand between you and a safe swim.\n\nDesigned for sea swimmers, not surfers, Lowtide keeps things simple: where you are, what the tide is doing, how cold the water is, and what to expect. No noise, no clutter, just the information you need before, during and after your swim.\n\nWhether you are a regular winter swimmer, a weekend open-water swimmer, or someone who only gets in a few times a year, Lowtide helps you feel more prepared. Calm, clear and ready for the coast.",
+    "status": "ok",
+    "words": 254,
+    "margin": 7.976462364196777,
+    "plain_margin": 7.976457595825195
+   }
+  },
+  {
+   "id": "pick-blog-intro-4#0",
+   "template": "blog-intro",
+   "title": "Blog post",
+   "brief": "Write a blog post about why our farm shop sells wonky vegetables at full price for people who shop at a farm shop. Points to cover: what supermarkets reject, the taste is the same, what discounting would do to the growers, the soup we make from the rest. Tone: friendly and firm. About 340 words.",
+   "seed": 2835498256,
+   "vanilla": {
+    "text": "**Wonky vegetables, full price, and why**\n\nIf you’ve ever picked up a carrot that bends like a banana, a potato with a personality, or a tomato that looks more “characterful” than “catalogue-ready,” you’re not alone. At our farm shop, wonky vegetables are sold at full price. That might sound stubborn. It isn’t. It’s a way of saying: the shape is not the story.\n\nSupermarkets reject a lot of perfectly good produce because it doesn’t fit a narrow visual standard. A blemish here, a curve there, a size that falls just outside the “ideal” range — and suddenly a vegetable that is delicious, nutritious and grown with care is treated as waste. The problem is not the vegetable. The problem is the rulebook.\n\nThe taste is the same. A slightly uneven courgette, a bumpy squash, a carrot with a bend — inside, they are the same. The flavour, the texture, the colour, the satisfaction of eating something freshly picked: all of that is unchanged. What changes is only the way it looks on a shelf. We don’t think a shop should be judged by how neatly it photographs.\n\nDiscounting wonky vegetables would feel kind at first, but it would do real damage. It would tell customers that ugly equals inferior, that imperfect equals less worth eating. It would also push growers into a race to look perfect rather than grow well. When produce is marked down just because it is not symmetrical, the price no longer reflects the work, the land, the season and the care behind it. That is a bad deal for the people who actually feed us.\n\nWe are not in the business of making vegetables look better than they are. We are in the business of selling food honestly.\n\nThat said, some produce is too blemished, too far gone or simply not right for eating as-is. That doesn’t disappear. It goes into the soup we make from the rest — a warm, practical way to use what would otherwise be discarded. It’s not a consolation prize. It’s part of the point.\n\nSo if you buy wonky vegetables at full price, you’re not paying for a flaw. You’re paying for a better standard of honesty. You’re supporting growers, refusing the idea that appearance equals quality, and helping make sure that “ugly” doesn’t mean “wasted.”\n\nA little wonkiness, a lot of care. That’s the deal.",
+    "status": "ok",
+    "words": 396,
+    "margin": 10.750115003972915,
+    "plain_margin": 12.235980824372614
+   },
+   "runA": {
+    "text": "**Why we sell wonky vegetables at full price**\n\nIf you’ve ever picked up a carrot that looks like a tiny dinosaur, a courgette with a kink in it, or a tomato that’s more “interesting” than “perfect”, you’re not being charged extra for a mistake. You’re being charged for the same vegetable, in the same way, at the same price as the pretty ones.\n\nHere’s the short version: supermarkets reject vegetables because of how they look, not how they taste. A blemish, a curve, a bruise, a lopsided shoulder — to a supermarket shelf, that can mean “no”. To us, it usually means “still good”. The flavour is the same. The texture is the same. The nutrition is the same. What changes is the silhouette, and silhouette is not a food quality.\n\nThat’s the part that stings a little, because the growers who grew those vegetables don’t get to choose which ones get to be beautiful. They grow for us, for the season, for the rhythm of the land. If we discount wonky veg heavily, we tell the grower that the “ugly” produce is less valuable. That’s not just unfair to them — it’s also bad for the whole system. It makes waste look normal, it makes the good produce look more valuable than it should, and it can quietly push growers toward producing only what fits a narrow shelf-ready shape. We’d rather keep the whole harvest useful.\n\nSo yes, we sell wonky vegetables at full price. Not because they’re “premium”, but because they’re not “second-class”. A slightly odd carrot is still a carrot. A crooked cucumber is still a cucumber. A tomato that looks a bit dramatic is still a tomato worth eating.\n\nAnd the vegetables that really can’t be sold as fresh produce? They don’t go in the bin. They go into the soup we make in-house. Rough-looking veg, bruised but edible bits, the ones too tired for a salad but still full of flavour — all of it goes into a pot, thickened with herbs and good stock, and sold as soup. It’s not a consolation prize. It’s a way of using the whole harvest.\n\nWe know this isn’t the cheapest option for every customer. We also know it’s the honest one. Full price for wonky veg means the grower is paid fairly, the produce is used properly, and you’re not being asked to choose between a pretty salad and a good meal.\n\nIf you want the perfect shape, there are plenty of places that sell it. If you want the same taste, the same care, and a farm shop that doesn’t pretend the odd ones are worth less, this is where you come.",
+    "status": "ok",
+    "words": 446,
+    "margin": 9.120235312432294,
+    "plain_margin": 10.751941910855056
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+  "iteration": 18,
+  "seed": 17,
+  "parent": {
+    "merged": "/mnt/results/training-v1/full/dpo-pedrotti/merged",
+    "adapter_sha256": "60f7833a6556556cddea020df4bd3c5f4939bd5a5fd7f9c44fd11b368ade248f"
+  },
+  "detector": [
+    "nakas/gpttrace-v8s-1b",
+    "ac748e32ca8c90bb8858fadc427757728e27b063"
+  ],
+  "pad_token": "<|endoftext|>",
+  "lora": {
+    "r": 32,
+    "alpha": 32,
+    "dropout": 0.0,
+    "target_modules": ".*language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\\.linear"
+  },
+  "grpo": {
+    "num_generations": 8,
+    "generation_batch_size": 64,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "num_iterations": 1,
+    "learning_rate": 5e-05,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 0,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "beta": 0.0,
+    "epsilon": 0.2,
+    "loss_type": "dapo",
+    "scale_rewards": "group",
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "max_completion_length": 2048,
+    "mask_truncated_completions": true,
+    "shuffle_dataset": false,
+    "remove_unused_columns": false,
+    "chat_template_kwargs": {
+      "reasoning_effort": 0.2
+    },
+    "disable_dropout": true,
+    "gradient_checkpointing": true,
+    "save_steps": 8,
+    "log_completions": false
+  },
+  "reward": {
+    "valid": "complete visible answer of 150+ words: -(GPTTrace machine-minus-human logit margin), full document",
+    "short": "complete answer under 150 words or empty: the group's lowest valid reward",
+    "cut": "budget-truncated or unparsable: None (outside the group baseline, advantage 0; truncated rows also leave the loss)",
+    "no_valid_draw": "every short draw None",
+    "control_arm_A": "valid rewards permuted within the group by shade_reward.control_permutation(17, group_id, global_step, n_valid)"
+  },
+  "pool": {
+    "writingprompts_archive_sha256": "4b8d0415c450fe1ceadec667bdf73c185268bc3d9e1f6ddf64edac0481cb71f4",
+    "raid_sha256": "c5467bca6fc7f5c728c676450c7f84ce401df6c6ccc6d82c47e3b5f3c6d6fce4",
+    "tokenizer_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+    "train_sha256": "c2d9c1b5cbd972318278390828c24dc73614829e096540d98f693b8f6b7266fe",
+    "validation_sha256": "209516dcc5352dd209d288f9c3feebd61a716576291b21b97b29dfd1f95bff4f",
+    "train_briefs": 1024,
+    "validation_briefs": 32,
+    "train_ids_sha256": "63415c5773e0e6c655d0b34760f79d7aba68f501f2e2cb640d9f234672cd12d3",
+    "validation_ids_sha256": "a2a7ac0785422190b4134991d4ddc1bfb3f7bcb800167f090509316d4f1a449f"
+  },
+  "validation": {
+    "briefs": "the 32 frozen validation briefs",
+    "draws_per_brief": 4,
+    "decoding": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "max_tokens": 4096
+    },
+    "seeds": "generate.assignment_seed(17, f'{id}#{draw}')",
+    "engine": "vLLM on a merged snapshot from export_vllm.export_writer"
+  },
+  "gates": {
+    "probe": "finite loss and rewards; an optimizer step changes the adapter; peak allocated under 90 GiB; the measured time per generation batch fits at least 40 batches in arm B's budget",
+    "arm_B_pass": "held-out mean GPTTrace margin falls by at least 0.5 against the parent, brief-clustered 95% paired interval excluding 0; strong pass at 1.0",
+    "arm_B_fail": "ends training; arm A is not run",
+    "stop": "held-out mean words outside +-30% of the parent, or over 40% of held-out answers truncated or under 150 words, at two consecutive validations"
+  },
+  "budget": {
+    "metered_start_usd": 233.81,
+    "cap_usd": 100.0,
+    "watchdog_metered_usd": 327.0,
+    "allocation_usd": {
+      "arm_A": 31,
+      "arm_B": 31,
+      "final_panel": 6,
+      "probe": 2,
+      "validation": 8
+    },
+    "amended_metered_usd": 246.29
+  },
+  "amendments": [
+    "2026-12-06: generation batches of 8 briefs x 8 draws (64 rows), each 8 briefs sharing one prompt length (shade_online_protocol.generation_order); measured decode is launch-bound, so 64 rows cost about what 16 did. Arms A and B both run, concurrently, at one length set from the 64-row probe; the 16-row arm B was stopped after saving step 72, before any validation."
+  ]
+}

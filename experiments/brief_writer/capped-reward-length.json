@@ -1,0 +1,15 @@
+{
+  "max_steps": 512,
+  "generation_batches": 64,
+  "seconds_per_batch": 454.52067925399996,
+  "usd_per_gpu_hour": 4.07,
+  "pace_margin": 1.15,
+  "briefs": 512,
+  "validation_steps": [
+    128,
+    256,
+    384,
+    512
+  ],
+  "timeout_seconds": 42014
+}

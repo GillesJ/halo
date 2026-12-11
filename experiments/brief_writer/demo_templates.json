@@ -1,0 +1,98 @@
+[
+  {
+    "id": "product-page",
+    "title": "Product page",
+    "brief": "Write the product page copy for {product}, aimed at {audience}. Cover these points: {features}. Tone: {tone}. About {words} words, plain prose with at most two short subheadings.",
+    "example": {
+      "product": "a cast-iron Dutch oven made by a small foundry in Ohio",
+      "audience": "home cooks who braise and bake bread on weekends",
+      "features": "5.5-quart size, enamel-free seasoned interior, lid that doubles as a skillet, lifetime warranty, ships pre-seasoned",
+      "tone": "warm and practical, no hype",
+      "words": "300"
+    }
+  },
+  {
+    "id": "landing-hero",
+    "title": "Landing page",
+    "brief": "Write landing page copy for {product}, for {audience}: a headline, a two-sentence subheadline, three short benefit paragraphs and a closing call to action. Points to cover: {features}. Tone: {tone}. About {words} words.",
+    "example": {
+      "product": "Tallyho, a shared expense tracker for households",
+      "audience": "couples and roommates who split rent, groceries and bills",
+      "features": "scan receipts, automatic monthly settle-up, works offline, no ads, free for two people",
+      "tone": "friendly and direct",
+      "words": "250"
+    }
+  },
+  {
+    "id": "launch-email",
+    "title": "Launch email",
+    "brief": "Write a launch email announcing {product} to {audience}. Include a subject line. Mention: {features}. Tone: {tone}. About {words} words.",
+    "example": {
+      "product": "the spring menu at Marrow, a neighbourhood bistro",
+      "audience": "subscribers to the restaurant's newsletter",
+      "features": "wild garlic gnocchi, a lamb shoulder for two, three new natural wines, Sunday lunch service starting in April",
+      "tone": "personal, written by the chef",
+      "words": "250"
+    }
+  },
+  {
+    "id": "about-us",
+    "title": "About Us page",
+    "brief": "Write the About Us page for {product}. Readers are {audience}. Include: {features}. Tone: {tone}. About {words} words.",
+    "example": {
+      "product": "Fernhill Bindery, a two-person bookbinding studio",
+      "audience": "people commissioning wedding albums and repairs of family bibles",
+      "features": "founded in 2011 in a converted dairy, trained in Florence, uses archival materials, repairs take four to six weeks",
+      "tone": "modest and specific",
+      "words": "300"
+    }
+  },
+  {
+    "id": "linkedin-post",
+    "title": "LinkedIn post",
+    "brief": "Write a LinkedIn post about {product} for {audience}. Cover: {features}. Tone: {tone}. About {words} words, no hashtags in the body.",
+    "example": {
+      "product": "our decision to move our support team to a four-day week",
+      "audience": "operations leaders at small software companies",
+      "features": "six-month trial, response times unchanged, two people stopped leaving, what we would do differently",
+      "tone": "candid, first person",
+      "words": "220"
+    }
+  },
+  {
+    "id": "app-store",
+    "title": "App store description",
+    "brief": "Write the app store description for {product}, aimed at {audience}. Features to mention: {features}. Tone: {tone}. About {words} words.",
+    "example": {
+      "product": "Lowtide, a tide and swell app for sea swimmers",
+      "audience": "people who swim outdoors all year in the UK and Ireland",
+      "features": "tide times for 600 beaches, water temperature from buoys, cold-shock reminders, works without signal",
+      "tone": "calm and clear",
+      "words": "220"
+    }
+  },
+  {
+    "id": "blog-intro",
+    "title": "Blog post",
+    "brief": "Write a blog post about {product} for {audience}. Points to cover: {features}. Tone: {tone}. About {words} words.",
+    "example": {
+      "product": "why our bakery stopped selling sourdough on Mondays",
+      "audience": "regular customers of a small bakery",
+      "features": "the starter schedule, staff days off, what we bake instead, the Tuesday preorder",
+      "tone": "chatty and honest",
+      "words": "350"
+    }
+  },
+  {
+    "id": "category-page",
+    "title": "Category page",
+    "brief": "Write the introduction for the {product} category page of an online shop, for {audience}. Mention: {features}. Tone: {tone}. About {words} words.",
+    "example": {
+      "product": "secondhand film cameras",
+      "audience": "beginners buying their first film camera",
+      "features": "every camera tested with a roll of film, six-month guarantee, which models suit beginners, how we grade condition",
+      "tone": "knowledgeable but not snobbish",
+      "words": "250"
+    }
+  }
+]

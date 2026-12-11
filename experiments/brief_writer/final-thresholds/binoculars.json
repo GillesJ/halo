@@ -1,0 +1,16 @@
+{
+  "protocol": "c985f561330e714d2efb4d5d145fddb087787b87d785465fafadb7beb3bbb9d3",
+  "input_sha256": "3a332462c09dd565917a2ab66cd2a2b08c9923a76982de0b88fc53ada3dfcf4b",
+  "levels": {
+    "0.05": {
+      "cut": -0.7910447716712952,
+      "audit_scored": 500,
+      "audit_flags": 26
+    },
+    "0.01": {
+      "cut": -0.6787330508232117,
+      "audit_scored": 500,
+      "audit_flags": 6
+    }
+  }
+}

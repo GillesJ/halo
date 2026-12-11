@@ -34,7 +34,7 @@ from halo.runtime.collectives import barrier
 from halo.trainers.preference.dpo import DistributedDPOTrainer
 
 
-def main():
+def main(extra_callbacks=()):
     args, dpo_config, model_config, dist_args = parse_script_args(
         DPOScriptArguments, DPOConfig, ModelArguments, ParallelismArguments
     )
@@ -94,7 +94,7 @@ def main():
         eval_dataset=eval_dataset,
         processing_class=models.processing_class,
         peft_config=models.peft_config,
-        callbacks=callbacks,
+        callbacks=[*callbacks, *extra_callbacks],
         resume_checkpoint=context.resume_checkpoint,
         policy_from_checkpoint=context.policy_from_checkpoint,
         **distributed_trainer_kwargs(args, parallelism_config, dataset_presharded=dataset_presharded),

@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-inkling"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Unsloppable Copywriter: Inkling-2-Mini trained with DPO, then GRPO, so unseen AI-text detectors pass its writing at unchanged quality"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "An attention LoRA on thinkingmachines/Inkling-2-Mini, trained with Halo's sigmoid DPO for 875 steps on 7,000 published news preference pairs (Pedrotti et al., human-preferred article chosen over the model article for the same title). On 300 unseen WritingPrompts story premises, scored at three seeds, its answers pass both ConPara and Falcon Binoculars, neither used in training, at their 5% human false-positive cuts far more often than vanilla Inkling, while an open WritingBench critic rates the stories the same. The experiment code lives in experiments/brief_writer/; nothing under halo/ changes."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,10 +54,10 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "bash experiments/brief_writer/score_writer.sh 17 /scratch/unsloppable-copywriter-17 GillesJacobs/Unsloppable-Copywriter"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,18 +68,28 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "first-attempt answers passing both held-out AI-text detectors (DeBERTa-ConPara and Falcon Binoculars) at their 5% human false-positive cuts"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "percent of 900 assignments (300 premises x 3 seeds)"
+  baseline: 79.78    # headline number WITHOUT your change (base commit, or the base model)
+  value: 96.67       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 17
+  conditions: "one answer per premise and seed (17, 29, 43); vLLM image vllm/vllm-openai@sha256:eaa63fd6, release NVFP4/MXFP8 weights, temperature 0.7, top-p 0.8, top-k 20, reasoning effort 0.2, 4,096 new tokens including reasoning; one RTX PRO 6000 Blackwell; an answer passes only if it finished and both detectors scored the whole text at or below their cuts. Paired difference +16.9 points, premise-clustered 95% bootstrap interval +13.8 to +19.9"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+    - {label: "both detectors pass, seed 17, of 300", baseline: 228, value: 291}
+    - {label: "both detectors pass, seed 29, of 300", baseline: 252, value: 290}
+    - {label: "both detectors pass, seed 43, of 300", baseline: 238, value: 289}
+    - {label: "both detectors pass at 1% human cuts, of 900", baseline: 886, value: 894}
+    - {label: "ConPara flags at 5% cut, of 900", baseline: 37, value: 2}
+    - {label: "Binoculars flags at 5% cut, of 900", baseline: 165, value: 25}
+    - {label: "WritingBench critic, editorial rubric 1-10, mean of rated answers", baseline: 9.28, value: 9.27}
+    - {label: "stories finished, of 900", baseline: 890, value: 898}
+    - {label: "median words per answer", baseline: 574, value: 531}
+    - {label: "IFEval strict prompt accuracy, greedy, of 541", baseline: 476, value: 475}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +112,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "GillesJacobs/Unsloppable-Copywriter"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "experiments/brief_writer/recipes/inkling2-mini-dpo-pedrotti.yaml"            # path of the Halo config you trained with
+  command: "bash experiments/brief_writer/pipeline.sh data && bash experiments/brief_writer/pipeline.sh stage1"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/GillesJacobs/Unsloppable-Copywriter-training-data"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "experiments/brief_writer/release_dataset.py"      # path of the code that generated it
+  generated_with: ["vLLM (Pedrotti et al., control_mgt): meta-llama/Llama-3.1-8B-Instruct", "vLLM (Pedrotti et al., control_mgt): google/gemma-2-2b-it"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "bash experiments/brief_writer/score_writer.sh SEED /scratch/inkling-eval-SEED [WRITER]"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "WritingPrompts test split, https://dl.fbaipublicfiles.com/fairseq/data/writingPrompts.tar.gz; the 300 premises are listed in experiments/brief_writer/final-panel.json"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,8 +130,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal: every training run and evaluation, one RTX PRO 6000 per job (stage 1 DPO, stage 2 GRPO with vLLM rollouts, detector calibration, the sealed 900-answer panel, IFEval), each stage a Modal function over one shared volume with a metered-spend watchdog; about $366 metered in December for the whole project, storage included. Hugging Face: both models, the data and the public page."          # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/GillesJacobs/unsloppable-copywriter"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -148,18 +158,28 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: ["https://huggingface.co/datasets/GillesJacobs/Unsloppable-Copywriter-trajectories"]
+builds_on:
+  - "Pedrotti et al., Findings of ACL 2025: the control_mgt XSum human-vs-model preference pairs (github.com/gpucce/control_mgt @ 7f1f0b9a), used as stage 1's DPO data"
+  - "Tommasel and Rodriguez, SHADE (arXiv 2609.22221): GRPO of a writer against a frozen detector, the design of stage 2"
+  - "nakas/gpttrace-v8s-1b @ ac748e32: the frozen detector whose margin is stage 2's reward"
+  - "SES-Lab-OTH/deberta-conpara @ a5f896f2 and Binoculars on tiiuae/falcon-7b @ ec89142b with falcon-7b-instruct @ 8782b5c5: held-out detectors"
+  - "AQuarterMile/WritingBench-Critic-Model-Qwen-7B @ fb5f30a9: quality critic"
+  - "suehuynh/marketing-instruct-4k @ 7a46ef57 and marketeam/marketing_user_prompts_unfiltered @ b47344e9: stage 2 copywriting briefs"
+  - "WritingPrompts (Fan et al., 2018), RAID (Dugan et al., 2024), Beemo (toloka/beemo @ 9c014107), IFEval (Zhou et al., 2023): briefs, panel, detector cuts and general-ability check"       # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://huggingface.co/spaces/GillesJacobs/unsloppable-copywriter"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["experiments/brief_writer/shade-baselines-final.json", "experiments/brief_writer/final-panel.json", "experiments/brief_writer/final-thresholds/conpara.json", "experiments/brief_writer/final-thresholds/binoculars.json", "experiments/brief_writer/shade-training-receipt.json", "experiments/brief_writer/run-a-validation.json", "experiments/brief_writer/capped-reward-protocol.json", "experiments/brief_writer/demo-picks.json", "experiments/brief_writer/demo-gallery.json"]       # paths with logs, traces or profiles
+agents:          # coding agents used: - {name: "Claude Code", model: "..."}
+  - {name: "Claude Code", model: "claude-opus-5-5, claude-fable-5-2, claude-haiku-5-5"}
+  - {name: "Codex", model: "gpt-6.2-astra, gpt-6.2-sol"}
+notes: "finetune.checkpoint is stage 1, the DPO writer: merged/ (its adapter folded into the release's NVFP4/MXFP8 weights) and adapter/. Stage 2, GRPO on top of stage 1, is released as GillesJacobs/Unsloppable-Copywriter-GRPO and wrote the demo's answers; on the same panel it scored below stage 1, so stage 1 is the judged checkpoint. Stage 1's Halo recipe is finetune.recipe; stage 2's settings are experiments/brief_writer/capped-reward-protocol.json; experiments/brief_writer/pipeline.sh runs every phase. The dataset withholds the XSum/control_mgt, LitBench and WritingPrompts texts for licence reasons and keeps their identifiers and digests; release_dataset.py restore rebuilds them byte for byte from the pinned sources. The writeup, model card and SUBMISSION.md are rendered from experiments/brief_writer/writeup.py. Over the three seeds stage 1 passes 870 of 900 answers (96.7%) and Inkling-2-Mini 718 of 900 (79.8%). Stage 2 on the same panel and seeds: 806 of 900 answers pass both detectors (89.6%), 7.1 points below stage 1 (95% interval 4.8 to 9.6); ConPara flags 10, Binoculars flags 87, critic mean 9.29, 896 finished, median 525 words; IFEval strict 478 of 541. Stage 1 trained 875 steps on 7,000 pairs; stage 2 trained 512 steps on 528 briefs."
+limitations: "The held-out detectors' cuts come from RAID and Beemo human texts, so 5% is not a measured false-positive rate on stories. Quality comes from one open 7B critic on two editorial criteria, with no human readers. Stage 1's pairs are news and the sealed panel is stories; copywriting was measured only with GPTTrace, where the gain is small (0 to 1 of 64 validation answers). Stage 2's GPTTrace gain (2 to 23 of 192 validation answers) depends on typography and missed its own 20-point bar. score_writer.sh needs a 96 GB GPU."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra:
+  model: "thinkingmachines/Inkling-2-Mini"

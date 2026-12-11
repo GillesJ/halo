@@ -1,0 +1,892 @@
+[
+ {
+  "id": "road-bikes",
+  "title": "Used road bikes page",
+  "brief": "Write the introduction for the used road bikes category page of an online shop, for people buying a road bike for commuting or their first sportive. Mention: every bike serviced before sale, how we choose frame size, thirty-day returns, why we do not sell carbon frames older than ten years. Tone: helpful and frank. About 250 words."
+ },
+ {
+  "id": "lowtide",
+  "title": "Lowtide app listing",
+  "brief": "Write the app store description for Lowtide, a tide and swell app for sea swimmers, aimed at people who swim outdoors all year in the UK and Ireland. Features to mention: tide times for 600 beaches, water temperature from buoys, cold-shock reminders, works without signal. Tone: calm and clear. About 220 words."
+ },
+ {
+  "id": "gravel-bikes",
+  "title": "Used gravel bikes page",
+  "brief": "Write the introduction for the used gravel bikes category page of an online shop, for riders moving from road to gravel. Mention: every bike stripped and serviced, tyre clearance listed for each frame, thirty-day returns, why we will not sell a frame with a repaired crack. Tone: helpful and frank. About 250 words."
+ },
+ {
+  "id": "kids-bikes",
+  "title": "Secondhand kids' bikes page",
+  "brief": "Write the introduction for the secondhand children's bikes category page of a small bike shop, for parents buying a first pedal bike. Mention: every bike checked by a mechanic, how to size by inseam not age, trade-in when they outgrow it, why we fit new brake pads on every bike. Tone: practical and plain. About 250 words."
+ },
+ {
+  "id": "ebike-service",
+  "title": "E-bike servicing page",
+  "brief": "Write the service page for a bike workshop that services electric bikes, for commuters who ride every day. Mention: what a standard service covers, batteries are tested but never opened, typical turnaround of three days, why we will not work on bikes with modified speed limiters. Tone: straightforward. About 250 words."
+ },
+ {
+  "id": "touring-hire",
+  "title": "Touring bike hire page",
+  "brief": "Write the page for a touring bike hire service in the Scottish Highlands, for people planning a week of cycle touring. Mention: steel touring bikes with racks and panniers, a repair kit with every hire, we collect from the ferry terminal, why we ask for a short test ride before you leave. Tone: friendly and practical. About 250 words."
+ },
+ {
+  "id": "wetsuits",
+  "title": "Used wetsuits page",
+  "brief": "Write the introduction for the secondhand wetsuits category page of a surf shop, for people starting open-water swimming or surfing. Mention: every suit washed and checked for seam damage, how to tell a good fit, thickness for each season, why we do not sell suits with repaired knees. Tone: helpful and frank. About 250 words."
+ },
+ {
+  "id": "tidewatch",
+  "title": "Harbour tides app listing",
+  "brief": "Write the app store description for Slack Water, a tide and current app for sea kayakers on the west coast of Scotland. Features to mention: tidal stream times for 120 channels, offline charts, a reminder before the tide turns, a trip log you can share with a friend on shore. Tone: calm and clear. About 220 words."
+ },
+ {
+  "id": "hillweather",
+  "title": "Hill weather app listing",
+  "brief": "Write the app store description for Summit Window, a mountain weather app for hillwalkers in the UK. Features to mention: forecasts at summit height, wind chill, cloud base, sunset times, works without signal once a route is saved. Tone: calm and practical. About 220 words."
+ },
+ {
+  "id": "swim-club",
+  "title": "Cold-water swim club page",
+  "brief": "Write the welcome page for a cold-water swimming club that meets at a lake in Cumbria, for people thinking of joining. Mention: swims every Saturday and Wednesday at seven, no one swims alone, how long to stay in when the water is under ten degrees, annual membership of twenty pounds. Tone: friendly and plain. About 250 words."
+ },
+ {
+  "id": "used-cameras",
+  "title": "Used film cameras page",
+  "brief": "Write the introduction for the secondhand film cameras category page of an online shop, for beginners buying their first film camera. Mention: every camera tested with a roll of film, six-month guarantee, which models suit beginners, how we grade condition. Tone: knowledgeable but not snobbish. About 250 words."
+ },
+ {
+  "id": "used-tools",
+  "title": "Reconditioned power tools page",
+  "brief": "Write the introduction for the reconditioned power tools category page of an online shop, for people setting up a home workshop. Mention: every tool stripped, cleaned and tested under load, new brushes fitted where worn, a one-year warranty, why we do not sell tools with cracked housings. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "used-boots",
+  "title": "Resoled walking boots page",
+  "brief": "Write the introduction for the resoled walking boots category page of an outdoor shop, for walkers who want good boots for less. Mention: every pair resoled by a cobbler in Keswick, how to check the fit at home, a ninety-day returns window, why we turn down boots with split leather. Tone: plain and honest. About 250 words."
+ },
+ {
+  "id": "used-tents",
+  "title": "Secondhand tents page",
+  "brief": "Write the introduction for the secondhand tents category page of an outdoor gear shop, for people buying a first backpacking tent. Mention: every tent pitched and checked for leaks, weight and packed size listed, poles replaced where bent, why we do not sell tents with delaminated flysheets. Tone: helpful and frank. About 250 words."
+ },
+ {
+  "id": "bike-fitting",
+  "title": "Bike fitting service page",
+  "brief": "Write the service page for a bike fitting studio, for riders with knee or back pain on longer rides. Mention: a ninety-minute session, measurements on the rider's own bike, a written report with saddle and bar positions, a free follow-up after six weeks, what a fit cannot fix. Tone: calm and specific. About 250 words."
+ },
+ {
+  "id": "rowing-machines",
+  "title": "Refurbished rowing machines page",
+  "brief": "Write the introduction for the refurbished rowing machines category page of an online shop, for people training at home. Mention: every machine stripped and rebuilt, new chain and seat rollers, a one-year warranty, delivery and assembly in your room. Tone: matter-of-fact. About 230 words."
+ },
+ {
+  "id": "allotment-tools",
+  "title": "Garden tool sharpening page",
+  "brief": "Write the service page for a garden tool sharpening and repair service run from a market stall, for allotment holders and gardeners. Mention: spades, shears and secateurs sharpened while you wait, new handles fitted, prices from four pounds, why we will not sharpen serrated blades. Tone: friendly and plain. About 230 words."
+ },
+ {
+  "id": "sailing-school",
+  "title": "Dinghy sailing course page",
+  "brief": "Write the course page for a two-day beginners' dinghy sailing course on a reservoir in Yorkshire, for adults who have never sailed. Mention: groups of six, wetsuits and buoyancy aids provided, what happens if the wind is too strong, the certificate you get at the end. Tone: reassuring and practical. About 250 words."
+ },
+ {
+  "id": "map-shop",
+  "title": "Walking maps shop page",
+  "brief": "Write the introduction for the walking maps category page of an independent map shop, for people planning long-distance walks in the UK. Mention: Ordnance Survey and Harvey maps, waterproof versions, which scale to choose, maps posted the same day. Tone: knowledgeable and relaxed. About 230 words."
+ },
+ {
+  "id": "climbing-shoes",
+  "title": "Climbing shoe resoling page",
+  "brief": "Write the service page for a climbing shoe resoling workshop, for climbers whose shoes are wearing through at the toe. Mention: resoles with the same rubber where possible, rand repairs, a turnaround of two weeks by post, when a shoe is too far gone to resole. Tone: frank and practical. About 230 words."
+ },
+ {
+  "id": "canoe-hire",
+  "title": "Canoe hire page",
+  "brief": "Write the page for a canoe hire business on the River Wye, for families and first-time paddlers. Mention: open canoes for two or three people, a safety talk before launching, collection at the end of the route, what we do when the river is too high. Tone: friendly and clear. About 250 words."
+ },
+ {
+  "id": "used-skis",
+  "title": "Ex-rental skis page",
+  "brief": "Write the introduction for the ex-rental skis category page of a ski shop, for skiers buying their first pair. Mention: every ski base-ground and waxed, bindings tested and set for the buyer, how we choose length, why we do not sell skis with damaged edges. Tone: helpful and frank. About 250 words."
+ },
+ {
+  "id": "commuter-guide",
+  "title": "Bike commuting guide",
+  "brief": "Write a blog post for a bike shop's customers who are about to start commuting by bike. Points to cover: what to check on the bike each week, lights and the law, carrying a change of clothes, what to do about a puncture on the way to work. Tone: practical and friendly. About 300 words."
+ },
+ {
+  "id": "winter-riding",
+  "title": "Winter riding blog",
+  "brief": "Write a blog post for a bike shop's customers about riding through the winter. Points to cover: mudguards, tyre pressure in the wet, cleaning the chain after salted roads, what to wear on your hands. Tone: practical and plain. About 300 words."
+ },
+ {
+  "id": "puncture-repair",
+  "title": "Puncture repair class",
+  "brief": "Write the event listing for a free evening class at a bike shop on fixing a puncture, for people who have never done it. Mention: bring your own bike, we provide levers and patches, how long it takes, what you will be able to do afterwards. Tone: friendly and direct. About 220 words."
+ },
+ {
+  "id": "dog-walker",
+  "title": "Dog walking service page",
+  "brief": "Write the page for a dog walking service in a market town, for owners who work long days. Mention: walks of an hour in groups of four or fewer, insured and first-aid trained, pick-up from home with a key safe, what we do on very hot days. Tone: friendly and plain. About 250 words."
+ },
+ {
+  "id": "chimney-sweep",
+  "title": "Chimney sweep page",
+  "brief": "Write the service page for a chimney sweep covering rural Herefordshire, for people with wood burners and open fires. Mention: a sweep certificate for your insurance, smoke test after each sweep, how often to sweep, why we will not sweep a chimney with a damaged liner. Tone: straightforward. About 250 words."
+ },
+ {
+  "id": "piano-tuner",
+  "title": "Piano tuning page",
+  "brief": "Write the service page for a piano tuner who works across Somerset, for families with an old upright at home. Mention: a tuning takes about an hour, how often to tune, small repairs on the visit, when a piano is not worth restoring. Tone: modest and specific. About 250 words."
+ },
+ {
+  "id": "boiler-service",
+  "title": "Boiler servicing page",
+  "brief": "Write the service page for a two-person heating engineers firm, for homeowners booking an annual boiler service. Mention: what the service checks, a written report, a fixed price, why we will not work on a boiler with a cracked heat exchanger. Tone: plain and trustworthy. About 250 words."
+ },
+ {
+  "id": "used-vans",
+  "title": "Used vans page",
+  "brief": "Write the introduction for the used vans section of a small dealer's website, for tradespeople buying a work van. Mention: every van inspected and serviced, full history where we have it, a three-month warranty, why we do not sell vans that have been used as couriers. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "bike-storage",
+  "title": "Bike storage shed listing",
+  "brief": "Write the product page copy for a lockable steel bike shed for front gardens, aimed at people in terraced houses without a garage. Cover these points: holds two bikes, fits through a standard gate, anchors to concrete, ten-year warranty against rust. Tone: practical, no superlatives. About 250 words."
+ },
+ {
+  "id": "panniers",
+  "title": "Waterproof panniers listing",
+  "brief": "Write the product page copy for a pair of waterproof bike panniers made in a small Lancashire workshop, aimed at commuters and touring riders. Cover these points: welded seams, 20 litres each, a hook system that fits most racks, reflective strips, repairs for life. Tone: plain and confident. About 250 words."
+ },
+ {
+  "id": "bike-lights",
+  "title": "Rechargeable bike lights listing",
+  "brief": "Write the product page copy for a set of rechargeable bike lights, aimed at commuters riding on unlit roads. Cover these points: 800 lumen front with a cut-off beam that does not dazzle drivers, rear light visible from the side, USB-C charging, runs a week of commutes on one charge. Tone: clear and practical. About 230 words."
+ },
+ {
+  "id": "swim-tow-float",
+  "title": "Swim tow float listing",
+  "brief": "Write the product page copy for a tow float for open-water swimmers, aimed at people who swim in lakes and the sea. Cover these points: bright orange, a dry bag inside for keys and phone, waist belt that does not drag, why it does not replace a buddy. Tone: calm and practical. About 230 words."
+ },
+ {
+  "id": "trail-guide",
+  "title": "Trail running app listing",
+  "brief": "Write the app store description for Fellside, a route app for trail runners in the Lake District and Peak District. Features to mention: 300 mapped routes with height profiles, offline maps, a check-in message to a friend when you finish, warnings about bog and river crossings. Tone: calm and clear. About 220 words."
+ },
+ {
+  "id": "cycle-routes",
+  "title": "Cycle route app listing",
+  "brief": "Write the app store description for Quietways, a route planner for cyclists who avoid busy roads. Features to mention: routes that score roads by traffic, gradient warnings, offline maps, turn-by-turn audio that works with the phone in a pocket. Tone: calm and clear. About 220 words."
+ },
+ {
+  "id": "bike-shop-about",
+  "title": "Bike workshop About Us",
+  "brief": "Write the About Us page for Spoke and Chain, a two-mechanic bike workshop under a railway arch in Leeds. Readers are commuters and weekend riders looking for a reliable repair shop. Include: opened in 2014, we fix any bike including cheap ones, honest quotes before any work, we sell few new bikes on purpose. Tone: plainspoken. About 280 words."
+ },
+ {
+  "id": "marine-repair",
+  "title": "Outboard engine repair page",
+  "brief": "Write the service page for a small outboard engine repair workshop on the Cornish coast, for owners of dinghies and small boats. Mention: winter servicing, collection from the harbour, parts for older engines, when an engine is not worth repairing. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "hiking-poles",
+  "title": "Trekking poles listing",
+  "brief": "Write the product page copy for a pair of aluminium trekking poles, aimed at walkers with bad knees. Cover these points: flick-lock adjusters, cork grips, replaceable tips, fold to 40 centimetres, a spare parts service. Tone: plain and practical. About 230 words."
+ },
+ {
+  "id": "used-kayaks",
+  "title": "Used kayaks page",
+  "brief": "Write the introduction for the used sea kayaks category page of a paddlesport shop, for paddlers buying their first sea kayak. Mention: every kayak checked for hull damage and leaks, how we match length to the paddler, a try-before-you-buy session on the harbour, why we will not sell a kayak with failed bulkheads. Tone: helpful and frank. About 250 words."
+ },
+ {
+  "id": "mower-repair",
+  "title": "Lawnmower repair page",
+  "brief": "Write the service page for a lawnmower and garden machinery repair workshop on the edge of a market town, for homeowners and allotment groups. Mention: spring servicing before the rush, collection and delivery within ten miles, parts for older petrol mowers, when a mower is not worth repairing. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "used-tractors",
+  "title": "Used compact tractors page",
+  "brief": "Write the introduction for the used compact tractors section of a small dealer's website, for smallholders and people with a few acres. Mention: every tractor inspected and serviced in our yard, hours and history listed, a three-month warranty, why we do not sell tractors with welded front axles. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "sewing-repair",
+  "title": "Sewing machine repair page",
+  "brief": "Write the service page for a sewing machine repair workshop, for people with an old machine that has stopped working. Mention: a fixed-price service, timing and tension set, parts for machines back to the 1950s, when a machine is cheaper to replace than repair. Tone: frank and friendly. About 250 words."
+ },
+ {
+  "id": "used-outboards",
+  "title": "Reconditioned outboards page",
+  "brief": "Write the introduction for the reconditioned outboard engines page of a small marine workshop, for owners of dinghies and small fishing boats. Mention: every engine stripped, serviced and run in a test tank, a six-month warranty, which sizes suit which boats, why we do not sell engines that have been sunk. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "used-campervans",
+  "title": "Used campervans page",
+  "brief": "Write the introduction for the used campervans section of a small dealer's website, for people buying their first campervan. Mention: every van inspected, damp-tested and serviced, conversion work checked by an electrician, a three-month warranty, why we do not sell vans with rot in the sills. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "wheel-building",
+  "title": "Bike wheel building page",
+  "brief": "Write the service page for a bike wheel building workshop, for riders who keep breaking spokes or want stronger wheels. Mention: wheels built by hand and tensioned evenly, rims and hubs chosen for the rider's weight and riding, a free retension after the first month, when a rebuild is better than a new wheel. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "watch-repair",
+  "title": "Watch repair page",
+  "brief": "Write the service page for a one-person watch repair workshop, for people with a mechanical watch that has stopped or runs slow. Mention: a written quote before any work, a full service takes about four weeks, parts for older Swiss watches, when a watch is not worth servicing. Tone: modest and frank. About 250 words."
+ },
+ {
+  "id": "used-forklifts",
+  "title": "Used forklifts page",
+  "brief": "Write the introduction for the used forklifts section of a small dealer's website, for warehouses and farms buying one truck. Mention: every truck serviced and load-tested, hours listed, a three-month warranty, why we do not sell trucks with repaired masts. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "trailer-service",
+  "title": "Trailer servicing page",
+  "brief": "Write the service page for a trailer servicing workshop, for people who tow horseboxes, boat trailers and car transporters. Mention: brakes, bearings and lights checked, a written report, collection from home for a fee, why we will not pass a trailer with a cracked drawbar. Tone: straightforward. About 250 words."
+ },
+ {
+  "id": "used-chainsaws",
+  "title": "Reconditioned chainsaws page",
+  "brief": "Write the introduction for the reconditioned chainsaws page of a garden machinery shop, for people cutting their own firewood. Mention: every saw stripped, cleaned and run, a new chain and sharpened bar, a six-month warranty, why we will not sell a saw with a faulty chain brake. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "diesel-service",
+  "title": "Marine diesel servicing page",
+  "brief": "Write the service page for a marine diesel engineer working in a harbour in north Wales, for owners of yachts and small motor boats. Mention: annual servicing afloat or ashore, impellers and belts carried on the van, a written report after every job, when an old engine is not worth rebuilding. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "sail-loft",
+  "title": "Sail repair loft page",
+  "brief": "Write the service page for a two-person sail repair loft, for cruising sailors and dinghy clubs. Mention: winter checks and washing, repairs to UV strips and batten pockets, a turnaround of three weeks, when a sail is too tired to be worth repairing. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "used-dinghies",
+  "title": "Used sailing dinghies page",
+  "brief": "Write the introduction for the used sailing dinghies page of a small chandlery, for families buying their first boat. Mention: every boat checked for soft decks and leaks, rigging and sails inspected, a trailer included where listed, why we do not sell boats with repaired centreboard cases. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "boatyard-storage",
+  "title": "Boatyard winter storage page",
+  "brief": "Write the page for a small boatyard offering winter storage ashore, for owners of yachts up to ten metres. Mention: lift-out and pressure wash, cradles and props checked, owners can work on their boats at weekends, why we will not store boats with leaking fuel tanks. Tone: straightforward. About 250 words."
+ },
+ {
+  "id": "marine-electrics",
+  "title": "Marine electrics page",
+  "brief": "Write the service page for a marine electrician based in a south coast marina, for owners of older yachts with tired wiring. Mention: battery and charging checks, rewiring to current standards, a written quote before work starts, why we will not add equipment to an overloaded circuit. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "used-ribs",
+  "title": "Used RIBs page",
+  "brief": "Write the introduction for the used RIBs page of a small marine dealer, for clubs and owners buying a rigid inflatable boat. Mention: every tube pressure-tested over two days, engines serviced and run on the water, a three-month warranty, why we do not sell boats with patched seams on the tubes. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "used-vans-workshop",
+  "title": "Van servicing page",
+  "brief": "Write the service page for an independent garage that services vans for tradespeople. Mention: early-morning drop-off, a courtesy van when booked ahead, a fixed price for a standard service, when a van is not worth putting through another MOT. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "used-generators",
+  "title": "Reconditioned generators page",
+  "brief": "Write the introduction for the reconditioned generators page of a plant hire firm, for farms, events and building sites. Mention: every generator serviced and load-tested for four hours, hours listed, a six-month warranty, why we do not sell units with rewound alternators. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "used-caravans",
+  "title": "Used touring caravans page",
+  "brief": "Write the introduction for the used touring caravans section of a small dealer's website, for families buying their first caravan. Mention: every caravan damp-tested and habitation-checked, gas and electrics certified, a three-month warranty, why we do not sell caravans with delaminating floors. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "used-motorbikes",
+  "title": "Used motorcycles page",
+  "brief": "Write the introduction for the used motorcycles section of a small dealer's website, for riders buying their first bike after passing the test. Mention: every bike serviced with new tyres where needed, a full history check, a three-month warranty, why we do not sell bikes that have been recorded as written off. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "used-canoes",
+  "title": "Used open canoes page",
+  "brief": "Write the introduction for the used open canoes page of a paddlesport shop, for families buying a canoe for rivers and lakes. Mention: every canoe checked for hull damage and soft spots, seats and yokes inspected, a try-before-you-buy session on the river, why we will not sell a canoe with a cracked gunwale. Tone: helpful and frank. About 250 words."
+ },
+ {
+  "id": "used-horseboxes",
+  "title": "Used horseboxes page",
+  "brief": "Write the introduction for the used horseboxes section of a small dealer's website, for riders buying a lorry to take one or two horses to shows. Mention: every box inspected and serviced, floors checked from underneath, a three-month warranty, why we do not sell boxes with rotten floor joists. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "saas-no-free-plan",
+  "title": "Why we have no free plan",
+  "brief": "Write the pricing page FAQ answer for Ledgerline, accounting software for small builders and trades firms, explaining why there is no free plan. Mention: every account gets phone support from a person, a 30-day trial with no card, what the money pays for, why we would rather lose a customer than run ads. Tone: frank and plain. About 250 words."
+ },
+ {
+  "id": "saas-incident",
+  "title": "Outage write-up",
+  "brief": "Write the public incident report for a two-hour outage at Shiftboard, scheduling software for care homes. Mention: what failed (a database migration locked the rota table), what customers saw, what we did in the first twenty minutes, the three changes we are making, no credits needed to be claimed because they are applied automatically. Tone: plain and accountable. About 300 words."
+ },
+ {
+  "id": "saas-deprecation",
+  "title": "API version retirement notice",
+  "brief": "Write the notice to developers that version 1 of the Parcelpoint delivery API is being retired. Mention: the retirement date of 31 March, which endpoints change, a migration guide and a test sandbox, what happens to requests after the date, why we will not extend the deadline again. Tone: direct and helpful. About 250 words."
+ },
+ {
+  "id": "saas-data-export",
+  "title": "Help article: leaving us",
+  "brief": "Write the help-centre article for Tallybook, invoicing software for freelancers, on how to export everything and close your account. Mention: exports in CSV and PDF, invoices stay downloadable for 90 days after closing, how to cancel a subscription mid-month, why we never charge for leaving. Tone: practical and friendly. About 250 words."
+ },
+ {
+  "id": "saas-security",
+  "title": "Security page for a small SaaS",
+  "brief": "Write the security page for Clinicnote, appointment software for physiotherapy clinics. Mention: data stored in UK data centres, encryption in transit and at rest, two-factor sign-in, an annual penetration test, what we do not do yet and when we will. Tone: plain and honest. About 250 words."
+ },
+ {
+  "id": "saas-onboarding",
+  "title": "Onboarding email from a founder",
+  "brief": "Write the first onboarding email a new customer receives from the founder of Stockroom, inventory software for independent shops. Mention: the three things to set up in the first week, a 20-minute setup call they can book, how to import a spreadsheet, what Stockroom is bad at. Tone: candid, first person. About 250 words."
+ },
+ {
+  "id": "saas-price-rise",
+  "title": "Price increase email",
+  "brief": "Write the email telling customers of Rotaly, staff scheduling software for restaurants, that prices go up by two pounds a month. Mention: the date it applies, why prices are rising, existing annual plans keep their price until renewal, how to cancel if it no longer makes sense. Tone: straightforward and respectful. About 220 words."
+ },
+ {
+  "id": "saas-sla",
+  "title": "Support promise page",
+  "brief": "Write the support page for Fieldbook, job management software for plumbing and heating firms. Mention: support hours, replies within four working hours, a real engineer on the phone for urgent problems, what we count as urgent, what support cannot do. Tone: plain and specific. About 250 words."
+ },
+ {
+  "id": "biz-tender",
+  "title": "Tender response summary",
+  "brief": "Write the executive summary of a tender response from a small facilities firm bidding to clean six primary schools. Mention: staff vetted and trained, the same cleaner at each school every day, eco-certified products, how we cover sickness, what we will not promise. Tone: plain and businesslike. About 250 words."
+ },
+ {
+  "id": "biz-annual-letter",
+  "title": "Annual letter to customers",
+  "brief": "Write the yearly letter from the owner of a small payroll bureau to its 140 client businesses. Mention: what went well, the two mistakes we made with holiday pay and how we fixed them, one new service, no price change this year. Tone: candid, first person. About 300 words."
+ },
+ {
+  "id": "biz-case-study",
+  "title": "B2B case study",
+  "brief": "Write a short case study of how a regional bakery chain moved its ordering to Orderloop, wholesale ordering software. Mention: the old process by phone and fax, what changed in the first month, a mistake during migration, the numbers they track now. Tone: factual, no hype. About 300 words."
+ },
+ {
+  "id": "biz-job-ad",
+  "title": "Job advert for a support role",
+  "brief": "Write a job advert for a customer support role at a twelve-person software company that makes booking tools for dentists. Mention: salary range, hours, what a normal day involves, the hard parts of the job, how we decide who to hire. Tone: honest and plain. About 250 words."
+ },
+ {
+  "id": "biz-refund-policy",
+  "title": "Refund policy explained",
+  "brief": "Write the refund policy page for an online course platform for bookkeepers, explained plainly. Mention: full refund within 14 days, partial refunds after that, what happens to certificates, why we refuse refunds after the exam has been taken. Tone: plain and fair. About 230 words."
+ },
+ {
+  "id": "biz-changelog",
+  "title": "Release notes",
+  "brief": "Write the release notes for version 4.2 of Clockwise, time tracking software for agencies. Mention: a faster timer, invoices that group by project, a bug that double-counted breaks is fixed, one feature we removed and why. Tone: plain and direct. About 220 words."
+ },
+ {
+  "id": "recipe-headnote",
+  "title": "Recipe introduction",
+  "brief": "Write the introduction to a recipe for a slow-cooked beef and ale stew in a family cookbook. Mention: where the recipe came from, which cut of beef to buy, why it is better the next day, what to do if you cannot get the ale. Tone: warm and practical. About 250 words."
+ },
+ {
+  "id": "walk-guide",
+  "title": "Guidebook walk entry",
+  "brief": "Write a guidebook entry for a seven-mile circular walk from a village in the Yorkshire Dales. Mention: where to park, the steep section after the second stile, the farm with the bull in summer, where to get tea at the end. Tone: plain and practical. About 300 words."
+ },
+ {
+  "id": "museum-label",
+  "title": "Museum gallery text",
+  "brief": "Write the introductory panel text for a small museum gallery about a town's textile mills. Mention: the mills ran from 1820 to 1971, child workers, the 1912 strike, objects in this room were given by families of mill workers. Tone: clear and respectful. About 220 words."
+ },
+ {
+  "id": "getting-here",
+  "title": "Hotel getting-here page",
+  "brief": "Write the getting here page for a small hotel on a Scottish island. Mention: the ferry and how often it runs, booking a car space on the ferry, what to do if the ferry is cancelled, the walk from the pier with luggage. Tone: friendly and practical. About 250 words."
+ },
+ {
+  "id": "garden-guide",
+  "title": "Garden care guide",
+  "brief": "Write a care guide for people who have just bought a fig tree for their garden in the UK. Mention: where to plant it, restricting the roots, watering in the first summer, why it may not fruit for two years. Tone: practical and plain. About 250 words."
+ },
+ {
+  "id": "school-newsletter",
+  "title": "School newsletter item",
+  "brief": "Write a newsletter item from a primary school head teacher about changes to the school pickup. Mention: the new one-way system from Monday, why the change was needed, where to wait, what to do if you are late. Tone: clear and friendly. About 220 words."
+ },
+ {
+  "id": "cottage-listing",
+  "title": "Holiday cottage listing",
+  "brief": "Write the listing for a holiday cottage on the Northumberland coast. Mention: sleeps four, a wood burner, steep stairs, a ten-minute walk to the beach, no Wi-Fi and patchy phone signal. Tone: honest and warm. About 250 words."
+ },
+ {
+  "id": "cheese-notes",
+  "title": "Cheese shop tasting notes",
+  "brief": "Write the shop description for a raw-milk cheddar from a small farm in Somerset, for a cheese shop's website. Mention: aged eighteen months in cloth, how it tastes, how to store it, why it varies from batch to batch. Tone: knowledgeable and relaxed. About 220 words."
+ },
+ {
+  "id": "story-lighthouse",
+  "title": "Story: the last keeper",
+  "brief": "Write a short story of about 400 words about the last keeper of a lighthouse on the night before it is automated."
+ },
+ {
+  "id": "story-ferry",
+  "title": "Story: the late ferry",
+  "brief": "Write a short story of about 400 words about two strangers who miss the last ferry off an island and have to wait for the morning."
+ },
+ {
+  "id": "story-allotment",
+  "title": "Story: the allotment",
+  "brief": "Write a short story of about 400 words about an old man teaching a teenager how to grow potatoes on his allotment."
+ },
+ {
+  "id": "story-repair",
+  "title": "Story: the repair shop",
+  "brief": "Write a short story of about 400 words about a woman who brings her late father's broken radio to a repair shop."
+ },
+ {
+  "id": "story-snow",
+  "title": "Story: snowed in",
+  "brief": "Write a short story of about 400 words about a village pub where everyone is snowed in for a night."
+ },
+ {
+  "id": "story-dog",
+  "title": "Story: the dog walker",
+  "brief": "Write a short story of about 400 words about a dog walker who notices one of her clients has stopped coming to the door."
+ },
+ {
+  "id": "story-letters",
+  "title": "Story: letters in a wall",
+  "brief": "Write a short story of about 400 words about a builder who finds a bundle of old letters inside a wall he is knocking down."
+ },
+ {
+  "id": "story-night-shift",
+  "title": "Story: night shift",
+  "brief": "Write a short story of about 400 words about a hospital porter's night shift."
+ },
+ {
+  "id": "saas-boatyard",
+  "title": "Boatyard software: why no free plan",
+  "brief": "Write the pricing page FAQ answer for Slipway, job and storage software for small boatyards, explaining why there is no free plan. Mention: lift-out bookings, cradle and berth plans, invoices for winter storage, phone support from someone who has worked in a yard, why we will not sell your customer list or run ads. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "saas-garage",
+  "title": "Garage software support page",
+  "brief": "Write the support page for Jobcard, workshop software for independent garages. Mention: MOT reminders, parts ordering, technicians' time on each job, support by phone from 7am, what counts as urgent, why we will not change your data without asking. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "saas-fleet",
+  "title": "Fleet maintenance software page",
+  "brief": "Write the product page for Vanlog, maintenance software for companies running ten to fifty vans. Mention: service intervals by mileage, defect reports from drivers' phones, tyre and brake records, a monthly fixed price, what Vanlog does not do. Tone: no-nonsense. About 250 words."
+ },
+ {
+  "id": "saas-marine-workshop",
+  "title": "Marine workshop software release notes",
+  "brief": "Write the release notes for version 3 of Tidebook, job software for outboard and marine engine workshops. Mention: engine history by serial number, parts lists for older two-stroke engines, a faster quote screen, a bug with VAT on winter storage fixed, one feature removed and why. Tone: plain and direct. About 220 words."
+ },
+ {
+  "id": "saas-plant-hire",
+  "title": "Plant hire software onboarding email",
+  "brief": "Write the first onboarding email from the founder of Hirebook, software for small plant and tool hire firms. Mention: setting up the equipment list, service and inspection dates, damage checks on return, a setup call, what Hirebook is bad at. Tone: candid, first person. About 250 words."
+ },
+ {
+  "id": "saas-farm",
+  "title": "Farm machinery software page",
+  "brief": "Write the product page for Shedlog, maintenance software for farms that run their own tractors and machinery. Mention: hours-based servicing, parts and filters list for each machine, works offline in the yard, a fixed yearly price, why we do not sell data to dealers. Tone: plain and practical. About 250 words."
+ },
+ {
+  "id": "saas-bike-shop",
+  "title": "Bike shop software pricing FAQ",
+  "brief": "Write the pricing page FAQ answer for Spokebook, booking and repair software for independent bike shops, explaining the price. Mention: one flat monthly fee, workshop booking, repair tickets with parts and labour, texts to customers when the bike is ready, why there is no per-mechanic charge. Tone: frank and practical. About 250 words."
+ },
+ {
+  "id": "saas-chandlery",
+  "title": "Chandlery stock software case study",
+  "brief": "Write a short case study of how a two-shop chandlery moved its stock and orders to Stockyard, inventory software for marine and outdoor shops. Mention: the old paper system, rope and chain sold by the metre, what changed in the first month, a mistake during migration, what they track now. Tone: factual, no hype. About 300 words."
+ },
+ {
+  "id": "guide-winterise",
+  "title": "How to winterise an outboard",
+  "brief": "Write a guide for dinghy owners on laying up a small outboard engine for the winter. Points to cover: flushing with fresh water, fuel stabiliser or running the carburettor dry, changing the gear oil, storing it upright, what to leave to a mechanic. Tone: practical and plain. About 300 words."
+ },
+ {
+  "id": "guide-van-check",
+  "title": "Weekly van checks guide",
+  "brief": "Write a guide for tradespeople on the five-minute weekly check of a work van. Points to cover: tyres, oil and coolant, lights, the load and roof rack, what to do when a warning light comes on. Tone: no-nonsense. About 300 words."
+ },
+ {
+  "id": "guide-chainsaw",
+  "title": "Chainsaw sharpening guide",
+  "brief": "Write a guide for people cutting their own firewood on how to sharpen a chainsaw chain. Points to cover: the right file size, the angle, depth gauges, how to tell a chain is blunt, when to replace it. Tone: practical and plain. About 300 words."
+ },
+ {
+  "id": "guide-boat-buying",
+  "title": "Checking a secondhand dinghy",
+  "brief": "Write a guide for first-time buyers on checking a secondhand sailing dinghy before handing over money. Points to cover: soft decks and transom, the centreboard case, rigging and fittings, the trailer, walking away. Tone: frank and practical. About 300 words."
+ },
+ {
+  "id": "guide-bleed-radiator",
+  "title": "Bleeding radiators guide",
+  "brief": "Write a guide for homeowners on bleeding radiators and topping up boiler pressure. Points to cover: when radiators need bleeding, the key and the towel, the pressure gauge, what to do if the pressure keeps dropping. Tone: plain and practical. About 300 words."
+ },
+ {
+  "id": "guide-sea-swim",
+  "title": "First sea swim guide",
+  "brief": "Write a guide for people taking their first swim in the sea in the UK. Points to cover: checking tides and the swell, cold shock, swimming with someone, what to wear, getting warm afterwards. Tone: calm and practical. About 300 words."
+ },
+ {
+  "id": "wp-engine",
+  "title": "Story: the engine that talks",
+  "brief": "Write an original short story from this premise.\n\nA mechanic discovers that the old outboard engine she is repairing can talk, but it only tells the truth about its previous owners."
+ },
+ {
+  "id": "wp-tide",
+  "title": "Story: the tide stops",
+  "brief": "Write an original short story from this premise.\n\nOne morning the tide goes out and does not come back. The harbourmaster is the only one who seems to know why."
+ },
+ {
+  "id": "wp-van",
+  "title": "Story: the van's logbook",
+  "brief": "Write an original short story from this premise.\n\nA man buys a secondhand van and finds a logbook in the glovebox in which every journey is written down in advance."
+ },
+ {
+  "id": "wp-repair-time",
+  "title": "Story: the repair that costs time",
+  "brief": "Write an original short story from this premise.\n\nIn a small workshop, anything can be fixed, but every repair takes a year off the owner's life, and the owner has a long waiting list."
+ },
+ {
+  "id": "wp-lighthouse",
+  "title": "Story: the light that still turns",
+  "brief": "Write an original short story from this premise.\n\nThe lighthouse was decommissioned forty years ago, but every night its light still turns, and ships still steer by it."
+ },
+ {
+  "id": "wp-map",
+  "title": "Story: the map with one extra road",
+  "brief": "Write an original short story from this premise.\n\nA walker notices that her old Ordnance Survey map shows one road that does not appear on any other map."
+ },
+ {
+  "id": "wp-boatyard",
+  "title": "Story: the boat nobody claims",
+  "brief": "Write an original short story from this premise.\n\nEvery winter the same boat appears in the boatyard, paid up in cash, and no one has ever seen its owner."
+ },
+ {
+  "id": "wp-campervan",
+  "title": "Story: the campervan that goes home",
+  "brief": "Write an original short story from this premise.\n\nWhoever owns the old campervan, it always ends up driving back to the same beach on the same date each year."
+ },
+ {
+  "id": "g-skincare",
+  "title": "Skincare product page",
+  "brief": "Write the product page for an unscented moisturiser made by a small company for people with eczema. Mention the five ingredients, what it does not contain, how to patch test, and a 60-day refund. About 250 words."
+ },
+ {
+  "id": "g-fashion",
+  "title": "Fashion brand story",
+  "brief": "Write the brand story for a London label that makes only black wool coats, one style a year, in a small factory in Leicester. About 250 words."
+ },
+ {
+  "id": "g-bank",
+  "title": "Bank account landing copy",
+  "brief": "Write landing page copy for a current account from a small building society aimed at people who have been refused by big banks. Cover what they need to apply, the overdraft rules and the branch opening hours. About 250 words."
+ },
+ {
+  "id": "g-insurance",
+  "title": "Pet insurance FAQ",
+  "brief": "Write an FAQ answer for a pet insurance company explaining why older dogs cost more to insure and what the excess means. Plain, honest, about 250 words."
+ },
+ {
+  "id": "g-gym",
+  "title": "Independent gym welcome",
+  "brief": "Write the welcome page for a small independent gym in a former warehouse, for people who are nervous about gyms. Mention the induction, quiet hours, and that there are no mirrors on one wall on purpose. About 250 words."
+ },
+ {
+  "id": "g-coffee",
+  "title": "Coffee subscription page",
+  "brief": "Write the page for a coffee subscription from a roastery in Glasgow. Mention how often it ships, how they choose beans, grinding options and pausing. About 220 words."
+ },
+ {
+  "id": "g-real-estate",
+  "title": "Flat listing",
+  "brief": "Write an estate agent listing for a two-bedroom top-floor flat in Manchester with no lift, a south-facing balcony and a noisy pub opposite. Be honest about the downsides. About 250 words."
+ },
+ {
+  "id": "g-wedding",
+  "title": "Wedding venue page",
+  "brief": "Write the page for a wedding venue in a converted barn in Shropshire that takes only thirty weddings a year. Mention capacity, the rule about confetti, catering, and what happens if it rains. About 250 words."
+ },
+ {
+  "id": "g-vegan-restaurant",
+  "title": "Restaurant menu introduction",
+  "brief": "Write the introduction printed on the menu of a vegan restaurant in Bristol whose chef used to be a butcher. About 220 words."
+ },
+ {
+  "id": "g-kids-toy",
+  "title": "Wooden toy listing",
+  "brief": "Write the product description for a wooden stacking toy made in Wales for children aged one to three. Mention safety testing, the paint, and why it has only five pieces. About 220 words."
+ },
+ {
+  "id": "g-perfume",
+  "title": "Perfume description",
+  "brief": "Write the description of a perfume called Low Tide for a small perfume house: notes, how long it lasts, who it is for. About 200 words."
+ },
+ {
+  "id": "g-airline",
+  "title": "Airline delay email",
+  "brief": "Write the email a small regional airline sends to passengers whose evening flight has been delayed by four hours. Include what they can claim and where to get food. About 220 words."
+ },
+ {
+  "id": "g-charity",
+  "title": "Charity appeal",
+  "brief": "Write a fundraising appeal letter for a food bank in Sheffield ahead of winter. Mention what a donation buys, how many families they helped last year, and volunteering. About 300 words."
+ },
+ {
+  "id": "g-university",
+  "title": "Course page",
+  "brief": "Write the course page for a one-year part-time certificate in archaeology for adult learners at a university. Mention entry requirements, the dig in the summer, fees, and who it is not for. About 250 words."
+ },
+ {
+  "id": "g-hotel",
+  "title": "Boutique hotel room page",
+  "brief": "Write the page describing the rooms of a twelve-room hotel in an old Edinburgh townhouse. Mention the steep stairs, the street noise on the front rooms, breakfast and the honesty bar. About 250 words."
+ },
+ {
+  "id": "g-wine",
+  "title": "Wine shop newsletter",
+  "brief": "Write the monthly newsletter of an independent wine shop recommending three bottles under fifteen pounds for autumn. About 300 words."
+ },
+ {
+  "id": "g-vet",
+  "title": "Vet practice page",
+  "brief": "Write the about page for a small vet practice in a market town that still does house calls for farm animals. About 250 words."
+ },
+ {
+  "id": "g-ai-startup",
+  "title": "AI startup homepage",
+  "brief": "Write homepage copy for a startup that uses AI to transcribe and summarise GP appointments for doctors. Include what it does, what it does not do, and how patient data is handled. About 250 words."
+ },
+ {
+  "id": "g-crypto",
+  "title": "Personal finance explainer",
+  "brief": "Write a short explainer for a personal finance website on why a beginner should be careful about putting savings into cryptocurrency. About 300 words."
+ },
+ {
+  "id": "g-game",
+  "title": "Indie video game store page",
+  "brief": "Write the store page description for an indie video game about running a night ferry across a lake, with no combat. About 220 words."
+ },
+ {
+  "id": "g-op-ed",
+  "title": "Local newspaper op-ed",
+  "brief": "Write an opinion column for a local newspaper arguing that the town should keep its public library open on Sundays. About 350 words."
+ },
+ {
+  "id": "g-film-review",
+  "title": "Film review",
+  "brief": "Write a review of an imaginary small British film about two sisters running a fish-and-chip shop after their father dies. About 300 words."
+ },
+ {
+  "id": "g-book-review",
+  "title": "Book review",
+  "brief": "Write a review of an imaginary first novel about a lighthouse keeper's daughter in 1950s Cornwall. Mixed verdict. About 300 words."
+ },
+ {
+  "id": "g-restaurant-review",
+  "title": "Restaurant review",
+  "brief": "Write a restaurant review of an imaginary Sri Lankan cafe in Leeds that has only six tables. About 300 words."
+ },
+ {
+  "id": "g-travel",
+  "title": "Travel essay",
+  "brief": "Write a travel piece about spending a wet November weekend in Whitby. About 350 words."
+ },
+ {
+  "id": "g-memoir",
+  "title": "Personal essay",
+  "brief": "Write a personal essay about learning to drive at the age of forty. About 350 words."
+ },
+ {
+  "id": "g-eulogy",
+  "title": "Eulogy",
+  "brief": "Write a eulogy for a grandmother who ran a corner shop for forty years and never took a holiday. About 350 words."
+ },
+ {
+  "id": "g-wedding-speech",
+  "title": "Best man speech",
+  "brief": "Write a best man's speech for a groom who is a quiet maths teacher and keen birdwatcher. About 350 words."
+ },
+ {
+  "id": "g-cover-letter",
+  "title": "Cover letter",
+  "brief": "Write a cover letter from a nurse applying for a job as a school nurse after ten years in A&E. About 300 words."
+ },
+ {
+  "id": "g-news",
+  "title": "Local news article",
+  "brief": "Write a local news article about a village bus route being cut and how residents are responding. About 300 words."
+ },
+ {
+  "id": "g-science",
+  "title": "Science explainer",
+  "brief": "Write an explainer for teenagers on why the sky is blue and sunsets are red. About 300 words."
+ },
+ {
+  "id": "g-history",
+  "title": "History blog post",
+  "brief": "Write a history blog post about the Victorian craze for sea bathing machines. About 350 words."
+ },
+ {
+  "id": "g-parenting",
+  "title": "Parenting column",
+  "brief": "Write a parenting column answering a reader whose seven-year-old refuses to read. About 300 words."
+ },
+ {
+  "id": "g-health",
+  "title": "Health advice article",
+  "brief": "Write an article for a health website on how to get back to running after a calf injury. About 300 words."
+ },
+ {
+  "id": "g-podcast",
+  "title": "Podcast episode description",
+  "brief": "Write the episode description for a podcast about forgotten British inventors, this week on the man who invented the cat's eye road stud. About 220 words."
+ },
+ {
+  "id": "g-newsletter-personal",
+  "title": "Substack post",
+  "brief": "Write a personal newsletter post from a freelance illustrator about turning down a big client. About 350 words."
+ },
+ {
+  "id": "g-sermon",
+  "title": "Short reflection",
+  "brief": "Write a short reflection for a church newsletter on keeping an allotment through a dry summer. About 300 words."
+ },
+ {
+  "id": "g-speech",
+  "title": "Retirement speech",
+  "brief": "Write a short retirement speech by a postwoman after thirty-two years on the same round. About 300 words."
+ },
+ {
+  "id": "g-complaint",
+  "title": "Complaint letter",
+  "brief": "Write a complaint letter to a train company about a cancelled service that made the writer miss a job interview. About 300 words."
+ },
+ {
+  "id": "g-reddit",
+  "title": "Forum advice post",
+  "brief": "Write a forum post giving advice to someone about to adopt a retired greyhound. About 300 words."
+ },
+ {
+  "id": "g-essay-school",
+  "title": "Student essay",
+  "brief": "Write a short school essay on whether homework should be banned in primary schools. About 350 words."
+ },
+ {
+  "id": "g-sports-report",
+  "title": "Match report",
+  "brief": "Write a match report of a Sunday league football game that ended 4-4 on a waterlogged pitch. About 300 words."
+ },
+ {
+  "id": "g-nature",
+  "title": "Nature diary",
+  "brief": "Write a nature diary entry about watching otters on a river at dawn in February. About 300 words."
+ },
+ {
+  "id": "g-letter-friend",
+  "title": "Letter to a friend",
+  "brief": "Write a letter to an old friend you have not spoken to in ten years. About 350 words."
+ },
+ {
+  "id": "f-horror",
+  "title": "Horror story",
+  "brief": "Write an original short story from this premise.\n\nA night-shift security guard at a closed shopping centre hears the escalators start up at 3 a.m."
+ },
+ {
+  "id": "f-romance",
+  "title": "Romance story",
+  "brief": "Write an original short story from this premise.\n\nTwo rival market stall holders who sell exactly the same honey are forced to share a stall for one day."
+ },
+ {
+  "id": "f-scifi",
+  "title": "Science fiction story",
+  "brief": "Write an original short story from this premise.\n\nThe first human colony on Mars receives a parcel addressed to someone who has not been born yet."
+ },
+ {
+  "id": "f-fantasy",
+  "title": "Fantasy story",
+  "brief": "Write an original short story from this premise.\n\nA dragon applies for a job at a village bakery."
+ },
+ {
+  "id": "f-mystery",
+  "title": "Mystery story",
+  "brief": "Write an original short story from this premise.\n\nEvery book returned to the village library this week has the same page torn out."
+ },
+ {
+  "id": "f-fairy",
+  "title": "Fairy tale",
+  "brief": "Write an original short story from this premise.\n\nA girl trades her shadow to a travelling merchant in exchange for a pair of boots that never wear out."
+ },
+ {
+  "id": "f-children",
+  "title": "Children's story",
+  "brief": "Write a bedtime story for a five-year-old about a hedgehog who is afraid of the dark. About 350 words."
+ },
+ {
+  "id": "f-comedy",
+  "title": "Comic story",
+  "brief": "Write an original short story from this premise.\n\nA man accidentally joins a cult because he thought it was a book club."
+ },
+ {
+  "id": "f-literary",
+  "title": "Literary story",
+  "brief": "Write a short literary story of about 400 words about a woman clearing out her mother's house and finding a coat she never saw her wear."
+ },
+ {
+  "id": "f-war",
+  "title": "Historical story",
+  "brief": "Write an original short story from this premise.\n\nIn 1944, a girl in a Kent village finds a German pilot's glove in her family's orchard."
+ },
+ {
+  "id": "f-western",
+  "title": "Western story",
+  "brief": "Write an original short story from this premise.\n\nA travelling dentist rides into a town where nobody will open their mouth."
+ },
+ {
+  "id": "f-dystopia",
+  "title": "Dystopian story",
+  "brief": "Write an original short story from this premise.\n\nIn a city where it is illegal to be bored, a man is arrested for staring out of a window."
+ },
+ {
+  "id": "f-ghost",
+  "title": "Ghost story",
+  "brief": "Write an original short story from this premise.\n\nA ghost haunting an old cinema is upset that the films are now digital."
+ },
+ {
+  "id": "f-crime",
+  "title": "Crime story",
+  "brief": "Write an original short story from this premise.\n\nA pickpocket steals a wallet that contains a detailed plan to rob her."
+ },
+ {
+  "id": "f-time",
+  "title": "Time travel story",
+  "brief": "Write an original short story from this premise.\n\nEvery time you sneeze, you travel back exactly one minute in time."
+ },
+ {
+  "id": "f-flash",
+  "title": "Flash fiction",
+  "brief": "Write a piece of flash fiction of about 200 words set entirely in a hospital lift."
+ },
+ {
+  "id": "f-poem-prose",
+  "title": "Prose poem",
+  "brief": "Write a prose poem of about 200 words about the last bus home on a winter night."
+ },
+ {
+  "id": "f-monologue",
+  "title": "Dramatic monologue",
+  "brief": "Write a dramatic monologue of about 300 words spoken by a retired lighthouse keeper to a journalist."
+ },
+ {
+  "id": "f-letters",
+  "title": "Story in fridge notes",
+  "brief": "Write a short story of about 400 words told entirely in notes left on a shared fridge by two flatmates who never meet."
+ },
+ {
+  "id": "f-myth",
+  "title": "Origin myth",
+  "brief": "Write an original short story from this premise.\n\nExplain, in the style of an old myth, why cats sleep so much."
+ }
+]

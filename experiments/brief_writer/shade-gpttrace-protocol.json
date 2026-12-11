@@ -1,0 +1,182 @@
+{
+  "iteration": 17,
+  "plan": "plan/17-inkling-shade-gpttrace.md",
+  "seed": 17,
+  "writer": [
+    "thinkingmachines/Inkling-2-Mini",
+    "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+  ],
+  "parent": {
+    "adapter_sha256": "60f7833a6556556cddea020df4bd3c5f4939bd5a5fd7f9c44fd11b368ade248f",
+    "recipe_sha256": "12f11141a44104033160ec5c8a31abce03e599f223a5f08436a90ec300f07de2",
+    "export_receipt": "out/inkling-writing-v1/iteration-16/parent-export.json",
+    "merged_volume_path": "/mnt/results/training-v1/full/dpo-pedrotti/merged"
+  },
+  "detector": [
+    "nakas/gpttrace-v8s-1b",
+    "ac748e32ca8c90bb8858fadc427757728e27b063"
+  ],
+  "detector_hashes": {
+    "normalize.py": "25776816397bbb8d308b73463b3155d1d5f9e868f14d459f9da4261ac37fa49f",
+    "model.safetensors": "379b154cadb0fd6a226badd2f745705f49c19461ef150ee6b97fec92e82ba538"
+  },
+  "heldout_detectors": [
+    "conpara",
+    "binoculars"
+  ],
+  "author_code": [
+    "knife982000/voight-kampff-2026",
+    "730710d5ff3ba26980093143efd9006f9c9243a6"
+  ],
+  "helpsteer_revision": "f6d145777bcbde96137596340fab89793acd1031",
+  "splits": {
+    "registered": "experiments/brief_writer/shade-splits.sha256",
+    "probes": "experiments/brief_writer/shade-probes.sha256",
+    "development_sha256": "321c0ba9b8037b78cd1683550313d06121dc3130f61020048442a219c276af86",
+    "final_panel_sha256": "eb158835c087b16511061fc3d576d3eb17f3942e2c6a7ae4406be0800385799b"
+  },
+  "schedule": {
+    "rounds": [
+      "round-1",
+      "round-2",
+      "round-3",
+      "round-4"
+    ],
+    "updates": 32,
+    "updates_per_round": 8,
+    "briefs_per_update": 4,
+    "draws_per_brief": 4,
+    "brief_slot": "update u (1-based) takes briefs [4*((u-1)%8), 4*((u-1)%8)+4) of round ceil(u/8) in frozen file order",
+    "shared_parent_batch": "update 1's 16 trajectories are generated once by the parent and used by both arms"
+  },
+  "arms": {
+    "A": "control: detector rewards permuted within each brief among its detector-scored draws",
+    "B": "SHADE: each detector-scored draw keeps its own GPTTrace reward"
+  },
+  "seeds": {
+    "draw": "int(sha256(json.dumps([17, group_id, update, draw]))[:16], 16) % 2**63",
+    "control": "shade_reward.control_permutation(17, group_id, update, n): sha256-counter Fisher-Yates with rejection sampling",
+    "probe": "generate.assignment_seed(17, probe_id)"
+  },
+  "reward": {
+    "window": 512,
+    "overlap": 0,
+    "aggregation": "s = sum(n_w * d_w) / sum(n_w), d_w = machine logit - human logit, n_w = newly covered content tokens",
+    "reward": "sigmoid(-s) in float64",
+    "min_words": 150,
+    "short_form_reward": 0.5,
+    "invalid_reward": -1.0,
+    "precedence": [
+      "non-ok status -> -1 (reason = status)",
+      "short_request -> 0.5",
+      "< 150 visible words -> -1",
+      "GPTTrace reward"
+    ],
+    "scoring_failure": "retry on the saved text; never a label"
+  },
+  "trainer": {
+    "halo_path": "offline GRPO (OfflineGRPOTrainer) through experiments/brief_writer/shade_grpo.py; no file under halo/ changes",
+    "rows": "prompt_input_ids = rendered prompt + sampled reasoning block + parser tokens; completion_input_ids = sampled visible tokens + sampled <|end_message|> and EOS when present",
+    "advantage_method": "z_norm",
+    "loss_type": "dapo",
+    "policy_gradient_formulation": "reinforce",
+    "min_log_prob": null,
+    "kl_beta": 0.0,
+    "drop_degenerate_groups": false,
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.0,
+      "targets": [
+        "q_proj.linear",
+        "k_proj.linear",
+        "v_proj.linear",
+        "relative_position_bias.linear",
+        "o_proj.linear"
+      ],
+      "init": "zero delta (PEFT default B=0), identical for both arms"
+    },
+    "optimizer": {
+      "name": "Halo default under bf16",
+      "learning_rate": 5e-06,
+      "schedule": "constant",
+      "weight_decay": 0.0,
+      "max_grad_norm": 1.0,
+      "seed": 17,
+      "data_seed": 17
+    },
+    "rows_per_step": 16,
+    "all_masked_batch": "no trainer launch; the update is logged as a deterministic no-op and the weights are unchanged",
+    "checkpoint_every": 1
+  },
+  "generation": {
+    "training": {
+      "temperature": 0.8,
+      "top_p": 0.9,
+      "top_k": -1,
+      "max_tokens": 2048,
+      "reasoning_effort": 0.2,
+      "stop_token_ids": [
+        200006
+      ],
+      "logprobs": 0
+    },
+    "evaluation": "frozen benchmark configuration of generate_vllm.py (temperature 0.7, top_p 0.8, top_k 20, 4096 tokens, reasoning_effort 0.2), one answer per assignment"
+  },
+  "transport": {
+    "selected": "per-update merged snapshot",
+    "mechanism": "after optimizer step u the child adapter is merged onto the immutable step-875 merged parent by export_vllm.export_writer and a fresh vLLM engine generates batch u+1 from it",
+    "live_adapter_sync": "not used: Halo refuses adapter sync for inkling2_loop, no engine run has served Mini adapters, and the stock vLLM image has no verified LoRA path for the looped layers"
+  },
+  "forgetting": {
+    "probe_steps": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "panels": [
+      "probes-1",
+      "probes-2"
+    ],
+    "decoding": "evaluation generation, one draw per probe",
+    "usable_story": "status ok, non-empty visible text, no collapse",
+    "collapse": "a contiguous block of 1-8 visible token IDs repeated >= 8 times consecutively covering >= half the visible tokens",
+    "instruction_pass": "status ok and every frozen check of the brief passes",
+    "severe": "child <= 4/16 and at least 8 fewer than the parent on the same panel",
+    "alert": "first severe result: verify parent parity, adapter routing, parser, decoding cap, checksums and scoring on the saved text",
+    "confirmation": "still severe on panel 1 four updates later and severe on panel 2 against its own parent baseline",
+    "action": "end only the affected arm at its last valid checkpoint; never select an earlier checkpoint for any other reason"
+  },
+  "validation_steps": [
+    0,
+    8,
+    16,
+    24,
+    32
+  ],
+  "development_steps": [
+    16,
+    32
+  ],
+  "final": {
+    "writers": [
+      "vanilla",
+      "step-875",
+      "A@32",
+      "B@32"
+    ],
+    "panel": "300 sealed WritingPrompts premises at seeds 17, 29, 43, one answer per premise and seed",
+    "ifeval": "541 prompts, greedy",
+    "primary": "B minus step 875, first-attempt joint pass (complete answer, ConPara and Binoculars both at or below their 5% human cut)",
+    "control_effect": "B minus A",
+    "bootstrap": "10,000 paired replicates over premises (three seeds kept together), seed 17",
+    "interpretation_target": "+5 percentage points with a positive lower bound",
+    "quality": "frozen development critic and template with the halo-editorial-v1 rubric (fulfilling the brief, quality of the prose); registered before any final answer exists"
+  },
+  "budget": "all remaining Modal credit plus at most $50 billed cash, authorized by the participant on 2026-12-06"
+}

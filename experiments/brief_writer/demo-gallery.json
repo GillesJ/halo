@@ -1,0 +1,373 @@
+{
+ "pass_margin": 9.279027938842773,
+ "seed": 17,
+ "batches": {
+  "vanilla": "4d9455a8cfd2acc513d87a1b9e7a1769b85083bf53d6b20fb895bb4a86ec92b1",
+  "runA": "3aa392bbe32b136ba1a325f9c90fbff95d3cd5fdc765fc39690e197cbf0322d3"
+ },
+ "settings": {
+  "vanilla": {
+   "model": "thinkingmachines/Inkling-2-Mini",
+   "revision": "fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+  },
+  "runA": {
+   "adapter_config.json": "a9f6787d43ab2e34f1259730a411b5e2b84fe517c0cb6b5f822f040487753ef3",
+   "adapter_model.safetensors": "3161cd017f575aa3d8f5170d7191e5f46b5a24e28f77968f1a36921148cf4f03",
+   "step": 512
+  }
+ },
+ "summary": {
+  "vanilla": {
+   "answers": 16,
+   "scored": 16,
+   "mean_margin": 13.12730131852321,
+   "passes": 0,
+   "passes_plain": 0
+  },
+  "runA": {
+   "answers": 16,
+   "scored": 16,
+   "mean_margin": 11.740343908178218,
+   "passes": 0,
+   "passes_plain": 1
+  }
+ },
+ "examples": [
+  {
+   "id": "demo-product-page#0",
+   "template": "product-page",
+   "title": "Product page",
+   "brief": "Write the product page copy for a cast-iron Dutch oven made by a small foundry in Ohio, aimed at home cooks who braise and bake bread on weekends. Cover these points: 5.5-quart size, enamel-free seasoned interior, lid that doubles as a skillet, lifetime warranty, ships pre-seasoned. Tone: warm and practical, no hype. About 300 words, plain prose with at most two short subheadings.",
+   "seed": 2364011726,
+   "vanilla": {
+    "text": "**A Dutch Oven for Weekend Cooking**\n\nThis is a 5.5-quart cast-iron Dutch oven made by a small foundry in Ohio, built for people who braise on Saturday and bake bread on Sunday. It is sized for real meals: a loaf of bread with room around it, a pot of short ribs, a stew that can sit low and slow without crowding. The weight is part of the point. It stays steady on the burner, heats evenly, and gives you a reliable surface for searing, braising, and finishing.\n\n**No enamel, no fuss**\n\nThe interior is enamel-free and seasoned before it ships. That means no coating to chip, flake, or peel, and no long seasoning ritual before first use. It arrives ready to cook. A light wipe, a little oil if you want it, and you are in business. The seasoning is meant to build with use, not to be perfect on day one. Over time, it darkens and gets smoother, the way good cast iron does.\n\n**The lid works too**\n\nThe lid doubles as a skillet. When you are done braising, flip it over and use it to sear sausages, cook potatoes, or brown onions. It gives you a second cooking surface without adding another pan to the drawer. It is practical, not clever for its own sake.\n\nThis piece ships pre-seasoned and comes with a lifetime warranty. If something goes wrong, we will make it right. No hype, no gimmicks—just a heavy, honest piece of cookware for weekend cooking that lasts.\n\nA good Dutch oven should make the meal feel settled, not complicated. This one is made to be used often, washed simply, and kept for years. If you like bread, braises, and a pot that feels like it belongs on your stove, this is the one to try.",
+    "status": "ok",
+    "words": 299,
+    "margin": 13.983976364135742,
+    "plain_margin": 12.760078430175781
+   },
+   "runA": {
+    "text": "A 5.5-quart Dutch oven for slow weekends\n\nThis is a cast-iron Dutch oven made in a small Ohio foundry, for people who braise on Saturday and bake bread on Sunday and don’t want the cookware to feel like a chore. The 5.5-quart size is big enough for a stew for four, a loaf of bread with room to rise, or a roast that doesn’t crowd the sides, but not so large that it sits unused in the cupboard. It handles stovetop heat, oven heat, and the occasional cold-weather trip to the porch without drama.\n\nThe interior is enamel-free and seasoned. That means the surface is black, matte, and ready to go, with no glossy coating to chip or peel. It is built to develop a natural patina over time: a little more seasoning in the first few uses, then a smoother, more forgiving surface as it settles in. It is not a “set it and forget it” gadget. It is a tool that gets better with regular use.\n\nThe lid doubles as a skillet. When you need to sear a steak, cook eggs, or finish a sauce, you can flip the lid and use it as a flat, even-heating surface. That is one of the practical reasons to choose a Dutch oven over a pot with a separate lid: fewer pieces, fewer things to wash, and more ways to use the same iron.\n\nIt ships pre-seasoned, so you can put it to work right away. No long break-in ritual, no soaking it overnight, no guessing whether it is ready. Wash it gently, dry it well, and use it. If you like, add a light coat of oil after a few uses, but the goal is not perfection; it is a dependable surface that improves with care.\n\nThe warranty is lifetime. If a piece fails because of a defect, the foundry will make it right. That is not a slogan so much as a promise about how the product is made: heavy, honest, and meant to outlast the weekend routines that made it useful.\n\nFor home cooks who braise and bake bread, this is less about showing off and more about making the routine easier. A 5.5-quart enamel-free seasoned Dutch oven, a lid that works as a skillet, and a lifetime warranty: a practical piece of iron for the next few seasons of slow cooking.",
+    "status": "ok",
+    "words": 394,
+    "margin": 13.181190579781736,
+    "plain_margin": 14.382886966690421
+   }
+  },
+  {
+   "id": "demo-product-page#1",
+   "template": "product-page",
+   "title": "Product page",
+   "brief": "Write the product page copy for a cast-iron Dutch oven made by a small foundry in Ohio, aimed at home cooks who braise and bake bread on weekends. Cover these points: 5.5-quart size, enamel-free seasoned interior, lid that doubles as a skillet, lifetime warranty, ships pre-seasoned. Tone: warm and practical, no hype. About 300 words, plain prose with at most two short subheadings.",
+   "seed": 3157961453,
+   "vanilla": {
+    "text": "A Dutch oven for slow weekends\n\nIf your kitchen runs on Sunday braises and Saturday bread, this is the pot that fits that rhythm. Made in a small Ohio foundry, the 5.5-quart Dutch oven is sized for a whole chicken, a pot of chili, or a loaf that needs room to rise without crowding the sides. It is cast iron, not enamel-coated, so the interior stays seasoned and dark—built for high heat, acidic braises, and repeated bakes without a slick coating to chip or flake.\n\nThe lid is part of the design, not an accessory. Flip it over and it becomes a skillet for eggs, sausage, or a quick pan sauce after the roast comes out. The body holds heat steadily, which is what you want when a stew needs to simmer low for hours or a crust needs a confident oven finish. It is substantial, but it is made to be handled, lifted, and set down on a busy counter without drama.\n\nIt ships pre-seasoned, so you can use it right away. A little oil on the outside, a quick wipe after cooking, and occasional re-seasoning when the surface looks dry will keep it in good shape. No special gadgets, no complicated routine.\n\nLifetime warranty\n\nBecause it is built to last, the foundry backs it with a lifetime warranty. If something fails in normal use, the goal is a fair fix, not a lecture. For home cooks who cook slowly and often, that is the point: a heavy, honest piece of cookware that earns its place on the stove, in the oven, and on the table.",
+    "status": "ok",
+    "words": 267,
+    "margin": 13.012938499450684,
+    "plain_margin": 12.790075302124023
+   },
+   "runA": {
+    "text": "A 5.5-quart Dutch oven for slow weekends\n\nThis is a cast-iron Dutch oven made by a small Ohio foundry, built for people who braise on Saturday and bake bread on Sunday. It is not a fancy piece for the shelf. It is a heavy, useful pot that goes from stovetop to oven and back again without asking for much.\n\nThe 5.5-quart size is a practical middle ground. It fits a whole chicken, a big pot of chili, a loaf or two of bread, or a stew that needs room to simmer without crowding. The walls are thick enough to hold heat steady, so the food cooks evenly instead of browning on the bottom while the middle stays cold.\n\nThe interior is enamel-free and seasoned. There is no glossy coating to scratch or chip. Instead, the inside is built up with seasoning, which helps food release more easily and gives the pot a dark, matte surface that gets better with use. It is not a nonstick pan, and it should not be treated like one. It is a seasoned cooking surface: simple, durable, and easy to understand.\n\nThe lid doubles as a skillet. When you need to brown sausage, fry eggs, or sear a steak, the flat top of the lid gives you a second cooking surface without pulling out another pan. It is not a replacement for a full skillet, but for weekend cooking it is a handy extra.\n\nIt ships pre-seasoned, so you can start cooking right away. A little care goes a long way: dry it well after washing, avoid soaking it, and keep it seasoned. If the seasoning gets thin in spots, a light coat of oil and a short bake can bring it back.\n\nEvery pot carries a lifetime warranty. If something fails because of a defect, the foundry will make it right. That is the point of making it small: the people who cast it are the ones who stand behind it.\n\nWhat it is for: braises, stews, soups, bread, and the occasional skillet job. What it is not: a decorative heirloom or a miracle nonstick pan. It is a serious tool for ordinary cooking, made to be used, washed, and used again.",
+    "status": "ok",
+    "words": 368,
+    "margin": 13.666322708129883,
+    "plain_margin": 13.666322708129883
+   }
+  },
+  {
+   "id": "demo-landing-hero#0",
+   "template": "landing-hero",
+   "title": "Landing page",
+   "brief": "Write landing page copy for Tallyho, a shared expense tracker for households, for couples and roommates who split rent, groceries and bills: a headline, a two-sentence subheadline, three short benefit paragraphs and a closing call to action. Points to cover: scan receipts, automatic monthly settle-up, works offline, no ads, free for two people. Tone: friendly and direct. About 250 words.",
+   "seed": 4290147605,
+   "vanilla": {
+    "text": "**Headline:** Split the bills without the awkward math.\n\n**Subheadline:** Tallyho is a shared expense tracker for couples and roommates who split rent, groceries and bills. Scan a receipt, add a cost, and let Tallyho keep the household honest—without the spreadsheets, arguments or awkward “who owes what?” moments.\n\n**Scan receipts in seconds.**  \nSnap a photo of a grocery receipt, gas bill or utility statement and Tallyho pulls the details into your shared ledger. No typing every line item, no hunting through email, no guessing whether that $42 at the hardware store was yours or the group’s.\n\n**Get settled up automatically each month.**  \nAt the end of the month, Tallyho totals shared expenses and shows who owes whom—clearly and fairly. Instead of reconciling a messy notebook, you get a simple “you owe $86” or “you’re owed $86” summary you can act on in seconds.\n\n**Built for real households, not ads or subscriptions.**  \nTallyho works offline, so it still tracks expenses on the bus, in the basement or at a friend’s place with no signal. It has no ads, no clutter and no paywall for two people—free for couples and roommates to start.\n\n**Closing call to action:**  \nReady to make shared living feel lighter? Create your Tallyho household today, invite your partner or roommate, and see your first settle-up in minutes. Free for two people. No ads. No fuss. Just a clearer way to split life together.",
+    "status": "ok",
+    "words": 234,
+    "margin": 15.199821472167969,
+    "plain_margin": 15.391938209533691
+   },
+   "runA": {
+    "text": "**Headline:** Split the mess. Keep the peace.\n\n**Subheadline:** Tallyho is a shared expense tracker for couples and roommates who split rent, groceries and bills. It turns the monthly “who owes what?” moment into one clear, fair number—without making anyone feel like a spreadsheet.\n\n**Scan receipts in seconds.** Take a photo of a grocery run, a utility bill or a takeout receipt, and Tallyho helps you tag it, split it and move on. No more crumpled receipts in a drawer or a shoebox of “I’ll get you back” notes. If it’s in the home, it’s in the tracker.\n\n**Get settled automatically.** At the end of the month, Tallyho calculates what each person paid and what each person owes. You get a simple settle-up summary, ready to send or pay by whatever method you already use. No chasing, no arguing over math, no “wait, what did I actually pay for?”\n\n**Private, offline and free for two.** Tallyho works offline, so it’s useful in the basement, on a train, or when the Wi-Fi is being dramatic. There are no ads, no tracking, no “premium” nudges—just the app for your household. It’s free for two people, which is exactly the size of most arguments.\n\n**Closing call to action:** Start with your next receipt. Add your partner or roommate, scan one bill, and see the first settle-up in minutes. Tallyho is free for two people—open it, split it, and stop losing sleep over the groceries.",
+    "status": "ok",
+    "words": 240,
+    "margin": 12.228570938110352,
+    "plain_margin": 12.816868782043457
+   }
+  },
+  {
+   "id": "demo-landing-hero#1",
+   "template": "landing-hero",
+   "title": "Landing page",
+   "brief": "Write landing page copy for Tallyho, a shared expense tracker for households, for couples and roommates who split rent, groceries and bills: a headline, a two-sentence subheadline, three short benefit paragraphs and a closing call to action. Points to cover: scan receipts, automatic monthly settle-up, works offline, no ads, free for two people. Tone: friendly and direct. About 250 words.",
+   "seed": 2796803491,
+   "vanilla": {
+    "text": "**Headline:** Split the messy stuff. Keep the good stuff.\n\n**Subheadline:** Tallyho is a shared expense tracker for couples and roommates who split rent, groceries and bills. It turns awkward money talks into a quick, fair check-in—no spreadsheets, no guilt.\n\n**Benefits:**\n\nScan receipts in seconds. Point your phone at a grocery bill, utility notice or gas-station snack, and Tallyho sorts it into the right household category. It works offline, so you can track expenses in a basement, on a train or in a house with spotty Wi-Fi—then sync when you’re back online.\n\nAt the end of each month, Tallyho runs an automatic settle-up. It totals what each person paid, shows who owes whom, and makes the next step obvious: one tap, one payment, done. No more “I thought you covered that” arguments or digging through old texts.\n\nTallyho is built for two people, not a finance department. It’s free for two people, has no ads, and stays out of your business. No tracking, no upsells, no noise—just a clear record of shared costs and a fair way to close the loop.\n\n**Call to action:** Start your household ledger today. Add your partner or roommate, scan one receipt, and see exactly where things stand—free for two people, ready in minutes.",
+    "status": "ok",
+    "words": 208,
+    "margin": 13.571197509765625,
+    "plain_margin": 12.924633979797363
+   },
+   "runA": {
+    "text": "**Headline:** Split the messy stuff. Keep the good stuff.\n\n**Subheadline:** Tallyho is a shared expense tracker for couples and roommates who split rent, groceries and bills. Add what you spend, and Tallyho keeps the balance clear—without the awkward spreadsheet or the monthly guilt trip.\n\n**Benefit 1 — Scan receipts.**\nDon’t lose the grocery receipt in your bag or the gas bill in the junk drawer. Snap a photo, and Tallyho pulls the total, date and category into the right household bucket. Rent, groceries, utilities, streaming, the occasional surprise pizza night—everything lands in one place, so you’re not reconciling a week of memories at the end of the month.\n\n**Benefit 2 — Automatic monthly settle-up.**\nAt the end of the month, Tallyho adds up what each person paid and shows who owes what. No more “I thought you covered that” arguments or scribbled notes on a fridge. You get a simple, fair summary, and the settle-up happens automatically—so the conversation is “here’s the number,” not “let’s revisit everything.”\n\n**Benefit 3 — Offline, ad-free, free for two.**\nTallyho works offline, so it’s useful in the kitchen, the car, the dorm room or the middle of a dead zone. There are no ads, no clutter and no “upgrade to see your balance” nonsense. And it’s free for two people—built for the households that actually need it most.\n\n**Call to action:**\nStart your household ledger today. Create your space, scan one receipt and see your first settle-up in minutes. Tallyho is free for two people—your future “we’re even” self will thank you.",
+    "status": "ok",
+    "words": 258,
+    "margin": 12.395940780639648,
+    "plain_margin": 12.391237258911133
+   }
+  },
+  {
+   "id": "demo-launch-email#0",
+   "template": "launch-email",
+   "title": "Launch email",
+   "brief": "Write a launch email announcing the spring menu at Marrow, a neighbourhood bistro to subscribers to the restaurant's newsletter. Include a subject line. Mention: wild garlic gnocchi, a lamb shoulder for two, three new natural wines, Sunday lunch service starting in April. Tone: personal, written by the chef. About 250 words.",
+   "seed": 3581316699,
+   "vanilla": {
+    "text": "**Subject: Spring is in the kitchen — Marrow's new menu**\n\nHi friends,\n\nSpring has a way of sneaking into the kitchen before you notice it. The light changes, the garden starts pushing out, and suddenly everything tastes different. That's exactly what's happening at Marrow this season, so I wanted to share the new menu with you before it goes anywhere else.\n\nFirst, the wild garlic gnocchi. It's the dish I've been thinking about all winter. Tender gnocchi tossed in a creamy wild garlic sauce with a little lemon and a crisp topping — it's simple, but it tastes like the season itself. It's our new opening plate, and I hope you'll try it sooner rather than later.\n\nThen there's the lamb shoulder for two. This is a sharing dish, and I made it for exactly that reason. Slow-cooked until it falls apart, served with root vegetables and a rich jus. It's the kind of meal that makes you want to linger — two people, one table, nowhere else to be.\n\nWe've also added three new natural wines to the list. A skin-contact white, a low-intervention red, and a pale rosé — all small producers, all chosen because they taste like their place, not a trend. I'd love for you to try them with the new dishes.\n\nAnd one more thing: starting in April, we're opening Sunday lunch. It'll be a relaxed, slower-paced service — the kind of meal that turns a Sunday into an occasion.\n\nI'd love to see you at the table.\n\nWith love,\nChef Mara\n\n---\n*That's roughly 250 words. Want me to adjust the tone, add a call-to-action button text, or tailor it to a specific audience?*",
+    "status": "ok",
+    "words": 280,
+    "margin": 13.766031265258789,
+    "plain_margin": 13.627240180969238
+   },
+   "runA": {
+    "text": "Subject: Spring at Marrow — gnocchi, lamb, wine, Sundays\n\nHi friends,\n\nSpring has finally loosened its grip on the neighbourhood, and Marrow is ready to open the kitchen again. This season is about lighter plates, warmer tables, and a little more daylight at the bar.\n\nFirst, the wild garlic gnocchi. It’s the dish I keep coming back to: pillowy gnocchi, a soft clotted cream, lemon, and a generous handful of wild garlic from the hedgerows just outside town. It tastes like the first real warm evening, not like a menu.\n\nThen there’s the lamb shoulder for two. Slow-cooked until it gives way, served with charred carrots, salsa verde, and a little crunch on top. It’s not fancy. It’s generous. It’s the kind of plate that makes you stay a little longer.\n\nWe’re also adding three new natural wines to the list: a skin-contact Albariño, a cloudy, funky Gamay, and a small-production Jura that smells like rain and old orchards. They’re not “safe” choices, and that’s the point. Come in, taste them, and see what you like.\n\nAnd from April, we’re starting Sunday lunch. Slow mornings, long tables, and a proper seat for the whole family. If you’ve been thinking about coming in on a Sunday, now’s the time.\n\nCome as you are. Bring someone you like. The spring menu is in the dining room and on the website.\n\nWith love,\nChef Mara",
+    "status": "ok",
+    "words": 232,
+    "margin": 11.347404479980469,
+    "plain_margin": 13.237197875976562
+   }
+  },
+  {
+   "id": "demo-launch-email#1",
+   "template": "launch-email",
+   "title": "Launch email",
+   "brief": "Write a launch email announcing the spring menu at Marrow, a neighbourhood bistro to subscribers to the restaurant's newsletter. Include a subject line. Mention: wild garlic gnocchi, a lamb shoulder for two, three new natural wines, Sunday lunch service starting in April. Tone: personal, written by the chef. About 250 words.",
+   "seed": 1208987012,
+   "vanilla": {
+    "text": "**Subject: Spring is here — and so is the new menu**\n\nHi friends,\n\nI hope you're well. Spring has crept in quietly, and so has our new menu — a few dishes I've been cooking for weeks, and a few things I'm excited to share with you.\n\nFirst up: wild garlic gnocchi. It's our favourite early-spring dish, and it's back. Tender potato gnocchi folded through a rich wild garlic cream, finished with a knob of butter and a little grated parmesan. It's simple, but it tastes like the season itself.\n\nThen there's the lamb shoulder for two. This is our new sharing plate — slow-cooked until it falls apart, served with charred spring vegetables and a sauce that's rich but not heavy. It's made for the table, not the plate, so bring your company.\n\nWe've also refreshed the wine list with three new natural wines. They're all small producers, all chosen to sit alongside the food rather than compete with it. I'd love to talk you through them — just ask at the bar.\n\nAnd a little change to look forward to: Sunday lunch service starts in April. We'll open from noon, with a relaxed menu and plenty of space to linger. It's a long-time favourite of ours, and I hope you'll join us.\n\nThe new menu runs from next week. If you'd like to book a table or reserve the lamb shoulder, just reply to this email or call the restaurant.\n\nThank you for reading, and for being part of the Marrow community.\n\nWith love,\nChef [Name]",
+    "status": "ok",
+    "words": 258,
+    "margin": 14.338565826416016,
+    "plain_margin": 13.803306579589844
+   },
+   "runA": {
+    "text": "Subject: Spring at Marrow — gnocchi, lamb, and Sunday lunch\n\nHi lovely people,\n\nSpring has a way of sneaking into a kitchen before it shows up on the street, and this year it arrived as a bunch of wild garlic in the alley behind the old bakery. I brought it home, made gnocchi with it, and thought: this is the menu.\n\nSo, from next week:\n\nWild garlic gnocchi — pillowy little potato dumplings folded through a loose, creamy sauce with garlic scapes, lemon, and a little parmesan. It is the first thing I want to eat and the first thing I want you to have.\n\nThe lamb shoulder for two — a slow-cooked, fork-tender shoulder with rosemary, garlic, and a little vinegar-sweet glaze. It comes with potatoes, greens, and whatever else the market is feeling generous about. It is not a dish to rush; it is a dish to sit down with.\n\nThree new natural wines — a skin-contact Albariño, a light-footed Gamay, and a savoury Jura. All three are low-intervention, all three are honest, and all three are priced like neighbours, not celebrities. Ask your server or look at the list; I will happily talk you through them.\n\nAnd one more thing: from April, we open for Sunday lunch. Twelve seats, a long table, and a menu that is not quite the dinner menu but is very much itself. It is the one day I like best, so I would love to have you there.\n\nCome hungry, stay a while.\n\nWith love,\nChef [Name]\nMarrow\n\n(About 190 words; can expand slightly if needed.)",
+    "status": "ok",
+    "words": 264,
+    "margin": 10.854585647583008,
+    "plain_margin": 10.709436416625977
+   }
+  },
+  {
+   "id": "demo-about-us#0",
+   "template": "about-us",
+   "title": "About Us page",
+   "brief": "Write the About Us page for Fernhill Bindery, a two-person bookbinding studio. Readers are people commissioning wedding albums and repairs of family bibles. Include: founded in 2011 in a converted dairy, trained in Florence, uses archival materials, repairs take four to six weeks. Tone: modest and specific. About 300 words.",
+   "seed": 3293165900,
+   "vanilla": {
+    "text": "# About Us\n\nFernhill Bindery is a two-person bookbinding studio, founded in 2011 in a converted dairy on the edge of the village. We make wedding albums and repair family bibles — books that hold more than their pages.\n\nWe are two people, and we stay that way on purpose. Mara and Ellis trained in Florence, where they learned bookbinding the slow way: hand-sewing, mulling, tooling, and stitching by eye rather than by machine. The dairy we work in still smells faintly of lime and wood, and the floor is uneven in a way that reminds us that books should be made to last, not to impress.\n\nEvery album we bind is made to order. We ask about the day you want remembered, about the photographs, about what you want to feel when you open it twenty years from now. The result is a book that fits the occasion — not a template with your names added.\n\nFamily bibles come to us in many states: swollen with damp, torn at the spine, missing pages, or simply too fragile to be opened. We repair them with archival materials — acid-free paper, linen thread, cloth that will not yellow, adhesives that hold without becoming brittle. We do not replace what is lost, only what can be honestly restored. Where a page is gone, we say so.\n\nRepairs take four to six weeks. This is not a delay; it is the time the work requires. A bible that has survived a century deserves more than a quick fix.\n\nWe are not a large studio, and we do not try to be. We take on a limited number of commissions each season, and we will tell you plainly when we cannot take yours on. If you are looking for speed, there are faster places. If you are looking for a book made to last, we would be glad to talk.\n\n— Mara and Ellis",
+    "status": "ok",
+    "words": 320,
+    "margin": 11.08102035522461,
+    "plain_margin": 9.986018180847168
+   },
+   "runA": {
+    "text": "Fernhill Bindery is a two-person bookbinding studio. We were founded in 2011 in a converted dairy on the edge of the village, with a small press, a bench, and more patience than money. The two of us trained in Florence, where we learned that a binding is not decoration but a way of keeping a book alive: the spine should flex, the cloth should breathe, the glue should hold without crushing.\n\nMost of the people who write to us are doing something personal. Some commission wedding albums—not as a trophy, but as a place to keep a day that cannot be replayed. Some bring family bibles: worn covers, loose pages, ribbons gone stiff, names written in the margins by people who are no longer around to explain them. We are not a general print shop. We bind and repair for people who want the object to last.\n\nWe use archival materials: acid-free boards, cotton cloth, linen thread, leather that is chosen for its behavior rather than its shine, and adhesives that are meant to hold for decades rather than months. We do not pretend that every repair is invisible. Some repairs are meant to be seen. A repaired bible should tell you, quietly, that it has been loved and used.\n\nWedding albums usually take longer to plan than to make. We talk about the size, the number of pages, the kind of photographs, and what should happen if the album is opened by someone in fifty years. Repairs take four to six weeks. That is not a delay; it is the time needed to assess the damage, clean the pages, re-back or re-cover the spine, and return the book in a condition that respects both its history and its future.\n\nWe are small. We do not have a warehouse, a gallery, or a long list of services. We have two people, a dairy that still smells faintly of straw, and a belief that a book should be treated like a kept promise. If you are commissioning an album or bringing in a family bible, write to us. We will tell you honestly whether we can help, and if we can, we will tell you what the work will involve.",
+    "status": "ok",
+    "words": 369,
+    "margin": 11.622418403625488,
+    "plain_margin": 10.845599174499512
+   }
+  },
+  {
+   "id": "demo-about-us#1",
+   "template": "about-us",
+   "title": "About Us page",
+   "brief": "Write the About Us page for Fernhill Bindery, a two-person bookbinding studio. Readers are people commissioning wedding albums and repairs of family bibles. Include: founded in 2011 in a converted dairy, trained in Florence, uses archival materials, repairs take four to six weeks. Tone: modest and specific. About 300 words.",
+   "seed": 826599327,
+   "vanilla": {
+    "text": "# About Us\n\nFernhill Bindery is a two-person bookbinding studio. We are not a factory, and we do not work quickly. We are two people who make bindings by hand, for people who want their books to last longer than the occasion that produced them.\n\nWe were founded in 2011 in a converted dairy outside the village. The building still has the feel of a working place: high doors, pale stone, a long table that has held everything from wedding albums to family bibles. The name comes from the hill behind the yard, where the dairy once stood.\n\nBoth of us trained in Florence, where bookbinding is treated as a craft rather than a service. That training shaped our habits. We measure twice. We choose materials slowly. We repair rather than replace whenever the book can be saved.\n\nOur work is focused. We make wedding albums: covers, spines, endpapers, cloth, leather, linen, and the small details that keep a photograph from becoming loose and worn. We also repair family bibles, prayer books, and other inherited volumes. These are not simply books to be restored; they are family records. We treat them accordingly.\n\nWe use archival materials: acid-free board, cotton paper, linen thread, vegetable-tanned leather, and inks and adhesives chosen for long life. We avoid bright dyes and fragile finishes when they are not needed. If a book has been damaged, we document what we find before we begin. If a repair is not possible, we say so.\n\nRepairs usually take four to six weeks. That is not a promise to rush, but a realistic estimate. Some books need more time. Some need more study. Wedding albums are often completed sooner, but we still ask for enough time to finish the binding properly.\n\nWe do not take every job. We work best with clients who value patience and honesty. If you are commissioning an album or asking us to repair a bible, we would be glad to talk through the book, the history, and the result you want.\n\nFernhill Bindery is small by design. We are two people, one table, and a long-term view of what a binding can do.",
+    "status": "ok",
+    "words": 359,
+    "margin": 13.966909408569336,
+    "plain_margin": 13.245553970336914
+   },
+   "runA": {
+    "text": "Fernhill Bindery is a two-person bookbinding studio. We were founded in 2011 in a converted dairy at the edge of the village, where the room still has a low ceiling, a stone floor, and a door that sticks in damp weather. We make wedding albums and repair family bibles. That is most of what we do, and we would rather be narrow than impressive.\n\nOur work begins with the object in front of us. A wedding album may be a small cloth book full of photographs, a larger family volume, or a copy that has been carried through several moves. A family bible may be a worn leather volume with a broken spine, a loose page, or a cover that has cracked along the hinge. We look at the paper, the stitching, the glue, the wear, and the handwriting before we decide what should be saved, repaired, or left alone.\n\nWe were trained in Florence, where we learned the basics of sewing, covering, and hinge repair, and we still keep the habits: patience, clean tools, and no decoration that does not serve the book. We use archival materials—cotton paper, acid-free boards, linen thread, and leather or cloth chosen for the life of the object rather than for the first week of its life. We do not promise that a repair will be invisible. Sometimes the repair is the honest part of the book.\n\nWedding albums are made to be used and kept. We can make a plain cloth binding, a leather-covered album, or a repair for an existing album that needs a new spine or a more stable cover. We ask about the photographs, the size, the colours, and how the album will be used. Family bibles are handled more slowly. We repair spines, hinges, loose pages, and damaged covers, and we try to preserve the original structure wherever that is possible.\n\nRepairs take four to six weeks. The time is not wasted. It allows the materials to be assessed, the work to be done in stages, and the finished book to settle before it is returned. Wedding albums can sometimes be made sooner, but we do not rush them either.\n\nWe are not a large workshop and we do not try to be one. We are two people, a small table, a few tools, and a belief that a family book deserves care. If you have an album to commission or a bible to repair, we would be glad to look at it and tell you honestly what we can do.",
+    "status": "ok",
+    "words": 422,
+    "margin": 11.039373654161574,
+    "plain_margin": 10.639228495559252
+   }
+  },
+  {
+   "id": "demo-linkedin-post#0",
+   "template": "linkedin-post",
+   "title": "LinkedIn post",
+   "brief": "Write a LinkedIn post about our decision to move our support team to a four-day week for operations leaders at small software companies. Cover: six-month trial, response times unchanged, two people stopped leaving, what we would do differently. Tone: candid, first person. About 220 words, no hashtags in the body.",
+   "seed": 932271053,
+   "vanilla": {
+    "text": "I’ll be candid: we tried a four-day week for our support team because we were burning out, not because we had a perfect model.\n\nFor six months, our support operations ran on four 10-hour days, with a clear coverage plan for launches, incidents, and customer-facing moments. The question was simple: would response times move, and would people stay?\n\nThey didn’t move. Average first response time stayed essentially flat, and our backlog did not quietly grow while we were “off.” That surprised me. I expected speed to slip. Instead, the team handled the same volume with more focus, fewer rushed handoffs, and less resentment around after-hours work.\n\nTwo people who had told me they were leaving stayed. I don’t want to turn that into a tidy success story, but it mattered. Attrition is not a vanity metric; it is a signal that the system is asking too much of people.\n\nWhat we would do differently: set a sharper baseline before we started, define what “unchanged” really meant, and involve the team in designing the schedule rather than announcing it. We also should have made the review date public from day one, so the trial felt like a test instead of a promise.\n\nFor operations leaders at small software companies: a four-day week is not a perk to hand out after the burnout is obvious. It is a management decision. It works when coverage is explicit, expectations are honest, and the team gets a real say. It fails when it becomes a calendar change with no operational thinking behind it.\n\nWe are keeping it. Not because it solved everything, but because it made the work more sustainable. That is the bar.",
+    "status": "ok",
+    "words": 279,
+    "margin": 14.740497589111328,
+    "plain_margin": 15.842273712158203
+   },
+   "runA": {
+    "text": "I’ll be candid: this was not a tidy experiment, and I don’t want to pretend it was.\n\nSix months ago, we moved our support team to a four-day week. Not as a perk, but as a test of whether we could keep service reliable while changing the way we work. The team supports small software companies, so response times matter. The question was whether a shorter week would quietly become a slower week.\n\nIt didn’t. Across the trial, response times held steady. That sounds like a small win, but for us it was the real proof: the work did not get “good enough” just to fit the calendar.\n\nTwo people who were clearly heading out stayed. I don’t want to turn that into a tidy ROI story, because retention is never caused by one policy. But it was a real signal. People told us the week made the job feel sustainable, not just nicer.\n\nWhat would I do differently? First, I would set the coverage plan before the pilot, not after the first missed queue. Second, I would measure more than response time: quality, repeat contacts, and whether tired people were hiding problems. Third, I would involve the team in designing the four-day week instead of announcing it.\n\nI’m not claiming this is a universal fix. Small software companies have different load, different customers, different risk. But for us, the honest result is: the week changed how the team showed up, and the service did not collapse. That’s enough to keep it, and enough to keep questioning it.",
+    "status": "ok",
+    "words": 258,
+    "margin": 13.687437057495117,
+    "plain_margin": 15.719499588012695
+   }
+  },
+  {
+   "id": "demo-linkedin-post#1",
+   "template": "linkedin-post",
+   "title": "LinkedIn post",
+   "brief": "Write a LinkedIn post about our decision to move our support team to a four-day week for operations leaders at small software companies. Cover: six-month trial, response times unchanged, two people stopped leaving, what we would do differently. Tone: candid, first person. About 220 words, no hashtags in the body.",
+   "seed": 1414008979,
+   "vanilla": {
+    "text": "Six months ago, we moved our support team to a four-day week. I want to be candid: this was not a productivity hack, and it was not a free lunch.\n\nThe trial was simple: same headcount, same inbox, same response-time expectations, one day removed from the schedule. The first month was awkward. Handoffs got fuzzy. People kept checking Slack on the off day because the company had not fully agreed that off time was real.\n\nBy month three, the pattern stabilized. Response times were essentially unchanged. Not faster, not slower. That was the surprise. We expected a dip in coverage and a spike in backlog. Instead, the team got steadier: fewer frantic Fridays, fewer people mentally half-checked-out, and more time to actually read a ticket before answering it.\n\nTwo people who had been talking about leaving stayed. I will not pretend that is proof the policy caused it, but I also will not pretend it was unrelated.\n\nWhat would we do differently? We would design the boundaries earlier. We would agree in writing what “off” means, what counts as urgent, and how coverage works when someone is out. We would measure quality and repeat contacts, not just response time. And we would involve the team in the calendar, not just announce it.\n\nFor small software companies, the lesson is not “four-day week equals better support.” It is that support quality depends on capacity, trust, and clear rules. If you change the schedule, change the operating model with it.\n\nWe are keeping it. Not because it solved everything, but because it made the work more honest.",
+    "status": "ok",
+    "words": 265,
+    "margin": 15.012731552124023,
+    "plain_margin": 15.626019477844238
+   },
+   "runA": {
+    "text": "Six months ago we moved our support team to a four-day week. I want to be candid about what happened, because the honest version is more useful than the tidy one.\n\nThe trial was not a magic fix. We expected response times to slip. They did not. Across the six months, first-response and resolution times stayed within the normal range we had before the change, and the team did not become a bottleneck. That was the headline, but it is not the whole story.\n\nTwo people who were actively looking elsewhere stopped leaving. I do not want to overstate that as proof the policy works, but it was real, and it changed the tone in the room. People stopped treating support as a treadmill and started treating it as a job they could stay in.\n\nWhat we would do differently: we would have designed the coverage model more explicitly before launch, not after the first busy week. We would have set clearer expectations for what happens on the fifth day, who owns escalations, and how “four-day” gets measured when a customer issue cannot wait. We would also have tracked more than response time: backlog growth, rework, quality, and whether the remaining days got more intense. We watched the dashboards, but we did not fully interrogate the human side.\n\nFor operations leaders at small software companies, my take is this: a four-day week can be worth trying, but only if you treat it as a workload redesign, not a perk. It helped us. It did not solve everything. If you try it, measure honestly, and be willing to adjust.",
+    "status": "ok",
+    "words": 268,
+    "margin": 14.156949996948242,
+    "plain_margin": 14.915289878845215
+   }
+  },
+  {
+   "id": "demo-app-store#0",
+   "template": "app-store",
+   "title": "App store description",
+   "brief": "Write the app store description for Lowtide, a tide and swell app for sea swimmers, aimed at people who swim outdoors all year in the UK and Ireland. Features to mention: tide times for 600 beaches, water temperature from buoys, cold-shock reminders, works without signal. Tone: calm and clear. About 220 words.",
+   "seed": 4070411140,
+   "vanilla": {
+    "text": "Lowtide is a calm companion for people who swim outdoors all year in the UK and Ireland. Whether you’re wading in at dawn, taking a winter dip, or planning a summer swim, Lowtide helps you read the water before you step in.\n\nCheck tide times for 600 beaches across the UK and Ireland, with clear high and low times and the feel of the day at a glance. See water temperature from buoys so you can judge the conditions honestly, not just by the calendar. When the water turns sharper, Lowtide gives cold-shock reminders that keep you aware without turning the moment into a worry.\n\nEverything is designed to be quick to use, even when you’re cold, tired, or at the edge of a beach. Lowtide works without signal, so tide times, beach details, and water temperature remain available in remote coves, harbours, and headlands where mobile coverage fades.\n\nLowtide is for swimmers who want simple confidence: know the tide, know the water, and go in with a clearer sense of the conditions. It won’t replace judgement, local knowledge, or a sensible check of the weather, but it gives you a steady reference point before you leave home and again at the water’s edge.\n\nUse Lowtide to plan a short swim, a longer session, or a quiet morning in the sea. Calm, clear, and built for year-round outdoor swimming in the UK and Ireland.\n\nKeywords: sea swimming, tide times, water temperature, cold shock, UK beaches, Ireland, offline, outdoor swimming, swell, buoys.",
+    "status": "ok",
+    "words": 251,
+    "margin": 9.616241455078125,
+    "plain_margin": 11.662592887878418
+   },
+   "runA": {
+    "text": "Lowtide is a tide and swell app for people who swim outdoors all year in the UK and Ireland. It is built for the quiet parts of the routine: checking the water before you go, feeling confident on the beach, and knowing when the conditions are kind.\n\nSee tide times for 600 beaches across the UK and Ireland, with swell and water context so you can plan a dip, a paddle, or a longer swim without guessing. Water temperature is shown from buoy data, so you can compare the sea before you step in and decide whether to dress warmly, shorten the session, or wait for a calmer day.\n\nCold-shock reminders help when the water is very cold. Lowtide nudges you to prepare, take a slow first breath, and build up gradually rather than jumping straight in. It is not a substitute for local advice, but it gives you a calm, practical check before you enter.\n\nLowtide works without signal. Save the beaches you use, download the details you need, and keep going even on a remote coast, in a tunnel, or where the phone has no signal. That means fewer interruptions and more time in the water.\n\nWhether you are a regular sea swimmer, a winter swimmer, or someone who only gets in when the weather is right, Lowtide gives you the basics: tide, swell, temperature, and a gentle reminder to be careful. Calm, clear, and ready for the coast.\n\nUse it before you leave home, on the beach, or while you are still in your swimming kit. Lowtide is designed to make outdoor swimming feel less uncertain and more enjoyable: less noise, more water, and a better sense of what the sea is doing that day.",
+    "status": "ok",
+    "words": 288,
+    "margin": 11.556087493896484,
+    "plain_margin": 11.556087493896484
+   }
+  },
+  {
+   "id": "demo-app-store#1",
+   "template": "app-store",
+   "title": "App store description",
+   "brief": "Write the app store description for Lowtide, a tide and swell app for sea swimmers, aimed at people who swim outdoors all year in the UK and Ireland. Features to mention: tide times for 600 beaches, water temperature from buoys, cold-shock reminders, works without signal. Tone: calm and clear. About 220 words.",
+   "seed": 1308432345,
+   "vanilla": {
+    "text": "Lowtide is a calm, practical companion for sea swimmers who want to know the water before they commit to it. Built for year-round swimming in the UK and Ireland, it brings tide times, swell, and water temperature together in one clear view—so you can plan a dip, a longer swim, or a quiet morning in the sea without guesswork.\n\nFind your beach in seconds. Lowtide covers 600 beaches across the UK and Ireland, with tide times for high and low water, plus swell and sea-state context to help you judge whether conditions suit a gentle entry or a more confident swim. Whether you’re at a sheltered bay, an open coast, or a busy harbour, the information is presented simply and readably.\n\nWater temperature comes from buoy readings, so you can see how the sea is actually feeling—not just what the calendar says. As temperatures drop, Lowtide gives cold-shock reminders, prompting you to check conditions, prepare gradually, and respect the water before entering. It is not a substitute for local knowledge or good judgement, but it is a steady reminder to slow down.\n\nLowtide works without signal. Once you have downloaded the places you use, tide times and saved details remain available in remote spots, on exposed beaches, and in areas with poor coverage. No constant connection, no searching for signal, no interruption to the moment.\n\nDesigned for people who swim outdoors all year, Lowtide keeps the focus on the water: clear times, honest temperature, practical reminders, and offline access. Calm by design, ready when you are.\n\nA quiet way to read the tide, feel the water, and swim with confidence.",
+    "status": "ok",
+    "words": 270,
+    "margin": 12.292540550231934,
+    "plain_margin": 13.000604629516602
+   },
+   "runA": {
+    "text": "Lowtide is a tide and swell companion for people who swim outdoors in the UK and Ireland all year round.\n\nIf you are planning a winter swim, a dawn dip, or a long summer session, Lowtide gives you the essentials before you leave the house: tide times for 600 beaches, water temperature from buoys, and a clear view of swell and conditions so you can decide whether to go in, wait, or head home.\n\nCold-shock reminders help you prepare for the first minute in the water. Lowtide flags when the water is very cold and reminds you to take a moment before you commit—breathe, brace, and enter slowly. It is not a safety guarantee, but it is a calm, practical nudge for people who value the water and respect it.\n\nLowtide works without signal. Download the places you use and the information you need, and you can still check tides and temperatures on a cliff path, at a remote beach, or in a harbour with no coverage.\n\nDesigned for swimmers, not for the curious. No clutter, no noise, no pressure. Just the numbers that matter, presented plainly: when the tide is rising or falling, how warm the water is, and what the swell is doing.\n\nWhether you swim in Cornwall, the Hebrides, Donegal, the Isle of Man, or a small Irish bay, Lowtide helps you read the coast before you enter it.\n\nPlan gently. Swim confidently. Respect the water.\n\nLowtide is for regular outdoor swimmers who want a quiet, reliable way to check the conditions before they get wet—and to feel more in control of every session, from the first cold splash to the last warm minute on the beach.",
+    "status": "ok",
+    "words": 280,
+    "margin": 9.641105651855469,
+    "plain_margin": 8.85577392578125
+   }
+  },
+  {
+   "id": "demo-blog-intro#0",
+   "template": "blog-intro",
+   "title": "Blog post",
+   "brief": "Write a blog post about why our bakery stopped selling sourdough on Mondays for regular customers of a small bakery. Points to cover: the starter schedule, staff days off, what we bake instead, the Tuesday preorder. Tone: chatty and honest. About 350 words.",
+   "seed": 3840355429,
+   "vanilla": {
+    "text": "**Why we stopped selling sourdough on Mondays**\n\nOkay, honest confession: if you’ve walked into our bakery on a Monday looking for sourdough and found the case empty, you’re not imagining it. We stopped selling it to regular customers on Mondays, and we want to explain why—because it’s not a “sourdough is bad” situation. It’s a “we’re trying to make better bread and treat our team better” situation.\n\nFirst, the starter. Our starter is fed on a schedule, and Monday is the day it gets a reset. It needs a little breathing room, a fresh feeding, and time to settle before it can do its best work. If we rushed it on Monday morning, we’d be baking with a starter that’s not quite where we want it. We’d rather be honest about that than sell a loaf that’s merely “fine” when we can make one that’s actually good.\n\nSecond, staff days off. Monday is when several of our regular bakers and helpers take time away. That’s not a problem to be solved by asking one person to cover two roles. It’s a reason to be realistic. We’d rather close the sourdough case than overload the people who are there and risk burnout, tired hands, and a sloppy bake.\n\nSo what do we bake instead? Mondays are for the cozy stuff: cinnamon rolls, morning buns, muffins, cardamom buns, pretzels, and whatever seasonal thing we’re feeling. It’s not a lesser menu—it’s just a different kind of Monday.\n\nIf you want sourdough, we’ve made a simple arrangement: place your Tuesday preorder, and we’ll have it ready for you the next morning. It’s not perfect, and we know it’s an extra step for regulars who liked the old rhythm. But we think it gives us a better chance to bake bread we’re proud of, and it gives our team a Monday that doesn’t feel like a scramble.\n\nWe’re sorry for the inconvenience. We’re also glad we’re being honest about it. If you have thoughts, come tell us—we’d rather hear from you than pretend this is no big deal.",
+    "status": "ok",
+    "words": 343,
+    "margin": 11.828217506408691,
+    "plain_margin": 13.281166076660156
+   },
+   "runA": {
+    "text": "**Why Monday sourdough is gone (and what’s replacing it)**\n\nIf you’ve walked in on a Monday and noticed the sourdough shelf is empty, you’re not imagining it. We stopped selling regular-customer sourdough on Mondays, and I want to be honest about why.\n\nFirst, the starter. Our starter is not a “set it and forget it” thing. It gets fed on a rhythm, and Monday is the day the schedule gets a little messy. The dough that goes into the loaf isn’t just about flour and water; it’s about timing, temperature, and whether the starter is actually ready to give us something good. On Mondays, we’re often catching up on feedings, checking the batch, and making sure the dough doesn’t sit around too long. That’s not a dramatic failure — it’s just the real life of a small bakery — but it means Monday sourdough isn’t reliable enough to promise to regular customers.\n\nSecond, staff days off. We’re a small team, and Monday is when one or two of us are off or doing slower, lower-volume work. That’s good for everyone, but it also means the bake is lighter and less predictable. I don’t want to pretend we can squeeze in a full sourdough line when the room is quiet and the schedule is thin.\n\nSo what do we bake instead? On Mondays we lean into things that are easier to make fresh and still feel worth coming in for: cinnamon rolls, muffins, breakfast buns, and a small selection of everyday loaves that don’t depend on the same tight sourdough timing. They’re not a consolation prize — they’re just what the day is built around.\n\nThe good news is that sourdough isn’t gone. It’s just moving to a better rhythm. Regular customers can place a Tuesday preorder for sourdough, and we’ll have it ready for the following week. It’s a little less “walk in and grab one,” but it gives us a better chance of baking something that’s actually alive, tangy, and worth the wait.\n\nI know that’s not the same as a full shelf every morning. But I’d rather be honest about the rhythm than sell you a loaf we’re not sure we can make well. If you want sourdough, Tuesday preorder is the way. If you just want a good Monday, we’ve got that too.",
+    "status": "ok",
+    "words": 386,
+    "margin": 11.440749002394275,
+    "plain_margin": 13.988929748535156
+   }
+  },
+  {
+   "id": "demo-blog-intro#1",
+   "template": "blog-intro",
+   "title": "Blog post",
+   "brief": "Write a blog post about why our bakery stopped selling sourdough on Mondays for regular customers of a small bakery. Points to cover: the starter schedule, staff days off, what we bake instead, the Tuesday preorder. Tone: chatty and honest. About 350 words.",
+   "seed": 2653450756,
+   "vanilla": {
+    "text": "**Why Monday sourdough is gone (and what’s replacing it)**\n\nHey, regulars — I know this one stings a little. For years, Monday morning meant one thing: sourdough. Warm, crackly, a little chaotic, the way we like it. But after a few rough weeks, we made a decision: no more regular-customer sourdough on Mondays. Not forever, and not because we stopped caring. It’s because the bakery has to stay honest with itself, and Monday was the day that got messy.\n\nFirst, the starter. Sourdough isn’t a switch you flip. Our starter needs a rhythm — feeding, resting, shaping, proofing — and Monday is when that rhythm gets interrupted. Sometimes the starter is tired. Sometimes the dough is ready but the timing is off. If we rush it, we end up with loaves that look fine and taste flat, or worse, burned edges and crumbs that don’t hold together. We don’t want to sell “almost” sourdough. We’d rather sell something we can stand behind.\n\nSecond, staff days off. Our team is small, and Monday is often when people are catching up, taking a break, or trying to get home before the week gets loud. That matters. A bakery runs on people, and if Mondays become a scramble, everyone gets stretched thinner. We’re not going to pretend that’s sustainable.\n\nSo what do we bake instead? On Mondays we make the things that are easier to do well without the sourdough schedule: muffins, breakfast buns, cinnamon rolls, seeded loaves, and a small batch of simple rolls. They’re not a replacement in the emotional sense — they’re not the same ritual — but they’re good, they’re fresh, and they’re made with the same care.\n\nThe good news is Tuesday preorder. If you want sourdough, we’re still baking it — just not as a walk-in Monday grab. Tuesday preorder lets us plan the dough, the oven time, and the staffing so you get the loaf we actually want to make. It’s not perfect, and I’m not going to pretend it’s a magic fix. But it’s more honest than pretending Monday can be everything at once.\n\nI know some of you have been coming in for years. I get it. This is a change, and changes are annoying. But it’s also a chance to make the bakery steadier, kinder, and more consistent. If you miss Monday sourdough, come Tuesday, preorder, or just tell us what you’d like to see. We’re listening — and we’re still baking.",
+    "status": "ok",
+    "words": 409,
+    "margin": 11.504068105648726,
+    "plain_margin": 13.177500972544172
+   },
+   "runA": {
+    "text": "**Why we stopped selling sourdough on Mondays (and what’s happening instead)**\n\nOkay, real talk: Mondays used to be our sourdough day, and we’re not proud of how casually we treated that. You came in, you got the loaf, you got the “you’re my favorite” nod, and honestly, we were a little careless with the rhythm of the kitchen. So now we’re changing it.\n\nFirst, the starter. Sourdough isn’t a switch you flip on a Tuesday. Our starter is fed, checked, and rested on Mondays so it can wake up strong for the week. If we tried to bake it hard every Monday, we’d be rushing the dough, rushing the oven, and rushing the people who make the bread good. Monday is the starter’s “reset” day. It’s not glamorous, but it’s the difference between a loaf that tastes alive and one that just tastes tired.\n\nSecond, staff days off. A couple of our regular bakers have Mondays off, and that’s not a problem to be solved by making everyone work harder. It’s a reason the schedule has to be honest. When the team is smaller, we don’t want to pretend the bakery can do everything at full speed. So instead of forcing a sourdough run, we protect the people who make the bread.\n\nWhat do we bake instead? Stuff that doesn’t need the same tight timing: cinnamon rolls, morning buns, cardamom knots, rye toast, and a small batch of “Tuesday-ready” loaves that are baked but not sold as Monday sourdough. It’s not a consolation prize so much as a different kind of good morning.\n\nAnd here’s the part we care about most: the Tuesday preorder. If you want sourdough, we’re still making it — we’re just making it with a plan. Reserve it by Monday evening (in person, by phone, or through the preorder note on our page), and you can pick up Tuesday morning. We’ll tell you what’s available, and if we’re short, we’ll say so early instead of letting you wait in line.\n\nI know this is annoying for regular customers. I get it. Monday used to be the easiest day to get a loaf, and now it’s not. But we’d rather be honest about the rhythm of the bakery than keep selling something we’re not fully able to make well. Tuesday preorder, starter rested, staff protected, and bread that still tastes like it was made by people who care. That’s the deal.",
+    "status": "ok",
+    "words": 404,
+    "margin": 11.095515702900133,
+    "plain_margin": 12.697336465120316
+   }
+  },
+  {
+   "id": "demo-category-page#0",
+   "template": "category-page",
+   "title": "Category page",
+   "brief": "Write the introduction for the secondhand film cameras category page of an online shop, for beginners buying their first film camera. Mention: every camera tested with a roll of film, six-month guarantee, which models suit beginners, how we grade condition. Tone: knowledgeable but not snobbish. About 250 words.",
+   "seed": 3941794389,
+   "vanilla": {
+    "text": "If you’re buying your first film camera, you’re in the right place. Film can feel intimidating at first—apertures, shutter speeds, light meters, awkward dials—but most good secondhand cameras are simpler than they look. The trick is choosing a model that teaches you the basics without fighting you every time you press the shutter.\n\nEvery camera on this page has been tested with a roll of film before listing. We check the shutter, viewfinder, meter, film advance, rewind, and basic exposure accuracy, then confirm that the camera can actually produce usable frames—not just look good in photos. If a camera needs work, it’s either repaired or clearly marked.\n\nAll purchases come with a six-month guarantee. If something isn’t working as described, we’ll help resolve it—repair, replacement, or refund, depending on the issue. No jargon, no fine print games.\n\nFor beginners, we usually recommend compact 35mm rangefinders and entry-level SLRs with simple manual controls: they’re reliable, easy to understand, and don’t demand perfection. Point-and-shoots with manual exposure can also be great if you want something small and forgiving. More complicated pro bodies can be wonderful later, but they’re not always the best first step.\n\nCondition is graded simply:\n- Excellent: little or no visible wear, fully working, clean viewfinder and controls.\n- Very good: minor cosmetic marks, fully functional, ready to shoot.\n- Good: noticeable wear or small imperfections, but mechanically sound and honestly described.\n\nWe don’t pretend every camera is “mint.” We just tell you what you’re getting. Film isn’t about being a purist—it’s about making pictures, learning what you like, and enjoying the process. Start simple, shoot often, and let the camera grow with you.",
+    "status": "ok",
+    "words": 275,
+    "margin": 13.62462043762207,
+    "plain_margin": 14.868144989013672
+   },
+   "runA": {
+    "text": "Welcome to secondhand film cameras. If you’re buying your first camera, the best news is that film is forgiving: it’s forgiving of mistakes, of curiosity, and of a learning curve. A good first camera isn’t the rarest or most expensive one—it’s one that’s reliable, easy to use, and pleasant to carry. That’s what we stock.\n\nEvery camera in this category is tested with a roll of film before it reaches you. We don’t just power it on or check the viewfinder; we shoot through it, confirm the shutter, meter, film advance, rewind, and exposure work as expected, and note anything that needs attention. If a camera can’t take a roll of film cleanly, it doesn’t come to the shelf.\n\nWe offer a six-month guarantee on these cameras. If something develops after you get it home, you can return it or have it looked at under the guarantee. It’s not a promise that a vintage camera will feel new, but it is a promise that it should work the way it’s described.\n\nFor beginners, the most satisfying choices are usually simple 35mm SLRs, compact rangefinders, and straightforward point-and-shoots. Look for a camera with a clear viewfinder or easy-to-read exposure information, a shutter that feels smooth, and no fussy menus. A manual-focus camera is a great teacher; an automatic point-and-shoot is great for getting out and shooting. Neither is “better”—they just teach different things.\n\nCondition is graded honestly, not romantically. Grade A means very light wear and near-original function. Grade B means visible use but solid, reliable performance. Grade C means more wear or cosmetic marks, but the camera still works and is photographed as-is. We show the grade, the wear, and any quirks up front, so you can choose the camera that fits your budget and your patience.\n\nFilm won’t make you a better photographer by itself, but it will make you look more carefully. That’s the point.",
+    "status": "ok",
+    "words": 317,
+    "margin": 10.026670455932617,
+    "plain_margin": 11.540346145629883
+   }
+  },
+  {
+   "id": "demo-category-page#1",
+   "template": "category-page",
+   "title": "Category page",
+   "brief": "Write the introduction for the secondhand film cameras category page of an online shop, for beginners buying their first film camera. Mention: every camera tested with a roll of film, six-month guarantee, which models suit beginners, how we grade condition. Tone: knowledgeable but not snobbish. About 250 words.",
+   "seed": 1275647005,
+   "vanilla": {
+    "text": "Welcome to our secondhand film cameras — a friendly place to start, not a museum of fussy gear. If you’re buying your first camera, the goal is simple: something reliable, easy to understand, and fun to use. Every camera on this page has been tested with a roll of film before listing, so you’re not guessing whether the shutter, winder, rewind, and exposure controls actually work. We don’t just wipe it down and call it good.\n\nAll cameras come with a six-month guarantee. If something develops within that period that shouldn’t be there, we’ll help resolve it — repair, replacement, or refund depending on the issue. That said, secondhand gear is still used gear, so we’re upfront about condition.\n\nCondition is graded in four steps: Excellent, Very good, Good, and Fair. Excellent means minimal wear, strong function, clean viewfinder/screen, and no obvious cosmetic damage. Very good is fully working with light signs of use. Good is dependable but may show scratches, scuffs, or cosmetic wear. Fair means it works and is worth owning, but expect visible wear and maybe minor quirks. Each listing shows exactly what we checked: shutter, film advance/rewind, meter or exposure settings, viewfinder, light seals, strap, and any missing parts.\n\nBeginner-friendly models include simple point-and-shoots, compact rangefinders, and entry-level manual SLRs. Point-and-shoots are ideal if you want fast, low-stress shooting. Rangefinders are great if you like the feel of classic cameras without complicated menus. Manual SLRs are excellent for learning exposure, depth of field, and patience — just look for smooth controls and a working meter or clear manual settings.\n\nYou don’t need a rare camera to enjoy film. You need one that works, feels good in your hand, and encourages you to keep shooting. Browse with confidence: we’ll tell you what you’re getting, and we’ll stand behind it.",
+    "status": "ok",
+    "words": 302,
+    "margin": 12.497443199157715,
+    "plain_margin": 13.556968688964844
+   },
+   "runA": {
+    "text": "Buying your first film camera can feel a bit daunting, but it doesn’t need to be. This is where we help: every camera listed here has been tested with a roll of film before it goes on sale, so you’re not just getting a nice-looking object—you’re getting a camera that has actually shot, wound, exposed, and been developed. That matters. A cosmetically perfect body can still have a sticky shutter, a worn strap lug, or a fussy light meter; a camera with a little scuff can be a joy to use.\n\nFor beginners, the most forgiving options are simple, well-documented 35mm cameras: entry-level SLR/rangefinder-style bodies such as Nikon FM2/FE, Canon AE-1/AE-1 Program, Pentax K1000, and Olympus OM-1/OM-2, plus compact 35mm point-and-shoots for travel and everyday shooting. These are easy to understand, widely supported, and forgiving if you’re not sure what you’re doing. They’re not “better” than rarer or more glamorous cameras—they’re just easier to learn on.\n\nCondition is graded honestly: Grade A means excellent, with minimal wear and full function; Grade B means very good, with light cosmetic marks and no real impact on use; Grade C means good, with visible wear, small dents, or minor cosmetic issues, but still reliable for shooting. Every listing shows the grade, what’s included, and any known quirks. If something is not perfect, we say so.\n\nEvery camera comes with a six-month guarantee: if it doesn’t work as described, we’ll repair, replace, or refund it. Film photography has a reputation for being precious; we think it’s more useful than that. It’s a practical, affordable way to learn exposure, patience, and what you actually like about the way you see the world. Start simple, shoot often, and let the camera teach you.",
+    "status": "ok",
+    "words": 287,
+    "margin": 9.905179977416992,
+    "plain_margin": 11.82931137084961
+   }
+  }
+ ]
+}

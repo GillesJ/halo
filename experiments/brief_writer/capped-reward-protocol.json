@@ -1,0 +1,150 @@
+{
+  "iteration": "19a",
+  "seed": 17,
+  "parent": {
+    "merged": "/mnt/results/training-v1/full/dpo-pedrotti/merged",
+    "adapter_sha256": "60f7833a6556556cddea020df4bd3c5f4939bd5a5fd7f9c44fd11b368ade248f"
+  },
+  "detector": [
+    "nakas/gpttrace-v8s-1b",
+    "ac748e32ca8c90bb8858fadc427757728e27b063"
+  ],
+  "pad_token": "<|endoftext|>",
+  "arms": {
+    "G": "capped log-sigmoid utility of the length-adjusted GPTTrace margin, with length, repetition and lexical-variety guards"
+  },
+  "lora": {
+    "r": 32,
+    "alpha": 64,
+    "dropout": 0.0,
+    "target_modules": ".*language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\\.linear"
+  },
+  "whole_groups_per_step": true,
+  "grpo": {
+    "num_generations": 8,
+    "generation_batch_size": 64,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "num_iterations": 1,
+    "learning_rate": 0.0001,
+    "lr_scheduler_type": "linear",
+    "warmup_steps": 0,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "beta": 0.04,
+    "epsilon": 0.2,
+    "loss_type": "dapo",
+    "scale_rewards": "none",
+    "importance_sampling_level": "token",
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "max_completion_length": 2048,
+    "mask_truncated_completions": true,
+    "shuffle_dataset": false,
+    "remove_unused_columns": false,
+    "chat_template_kwargs": {
+      "reasoning_effort": 0.2
+    },
+    "disable_dropout": true,
+    "gradient_checkpointing": true,
+    "save_steps": 8,
+    "log_completions": false
+  },
+  "reward": {
+    "valid": "complete visible answer of 150+ words: log sigmoid((tau - m_adj) / temperature)",
+    "length_adjusted_margin": "m_adj = m + slope_k * ln(words / median words of the group's valid draws)",
+    "tau": 8.0,
+    "temperature": 1.0,
+    "length_slopes": {
+      "story": 0.84,
+      "raid": -2.44
+    },
+    "length_slopes_source": "minus the within-brief slope of margin on ln words over plan 18 arm A's valid draws (stories -0.84, r -0.21; RAID +2.44, r +0.24); copy takes minus its own fit on the parent's calibration draws",
+    "guards": "a valid draw outside its kind's word band, above its repetition limit or below its lexical floor takes the group's lowest valid utility",
+    "word_band": [
+      0.6,
+      1.6
+    ],
+    "word_band_max_outside": 0.15,
+    "repetition_factor": 2.0,
+    "calibration": "capped-reward-calibration.json",
+    "calibration_draws": "the parent's draws at training decoding on the 48 calibration briefs, 8 per brief",
+    "short": "complete answer under 150 words or empty: the group's lowest valid utility",
+    "cut": "budget-truncated or unparsable: None (advantage 0; truncated rows leave the loss)",
+    "no_valid_draw": "every draw None"
+  },
+  "pool": {
+    "writingprompts_archive_sha256": "4b8d0415c450fe1ceadec667bdf73c185268bc3d9e1f6ddf64edac0481cb71f4",
+    "raid_sha256": "c5467bca6fc7f5c728c676450c7f84ce401df6c6ccc6d82c47e3b5f3c6d6fce4",
+    "copy_inventory_sha256": "2a668815dbb9cc9b51a1219a12b3a2bce21eb74b318a5b38a99e4e1b23b6da09",
+    "tokenizer_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+    "train_sha256": "1f1123151c7c555fef576401285c1fe29e8f3c5f6b04dc1cc380114491002031",
+    "validation_sha256": "4eaa478c21c89d0ee45b5085aa9e51d6f601f005ab8bc71b082e3c75bf6d11e8",
+    "calibration_sha256": "dff0bd78612f41c9639b3644b84ecabc97c90fb6ea4c4cdf4cd449530af510b8",
+    "copy-panel_sha256": "277374e3a977816d243bedf4b46a69087e3b243a408ed061caa111d68db48415",
+    "train_briefs": 528,
+    "train_kinds": {
+      "story": 226,
+      "raid": 160,
+      "copy": 142
+    },
+    "validation_briefs": 48,
+    "calibration_briefs": 48,
+    "copy_panel_briefs": 100,
+    "train_ids_sha256": "f6e81a74065f77aa774f00b07eebed679935752ddf91ceaee25857010bda3079",
+    "validation_ids_sha256": "4e5be0db5ce3c781df84891cc9ee44b9b7f2ecb1e53467e40b1eef298d77d3c0",
+    "calibration_ids_sha256": "1f9a7669e6976326b715e8153b9a309188a190816d6cbaa7a94d23a342adc70f",
+    "copy_panel_ids_sha256": "5251fd0fd3025f7c321ef55d39c494dbb1bbf826ccdda601e10111ea93bd2bf8",
+    "builder": "shade_pool.py --plan 19a"
+  },
+  "validation": {
+    "briefs": "plan 18's 32 validation briefs and 16 copy briefs",
+    "draws_per_brief": 4,
+    "decoding": {
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "max_tokens": 4096
+    },
+    "seeds": "generate.assignment_seed(17, f'{id}#{draw}')",
+    "engine": "vllm",
+    "pass_margin": 9.279027938842773,
+    "pass_margin_source": "iteration 16's 5% human false-positive cut on 200 human controls; the GPTTrace card gives 9.3 for 1% and 10.7 for 0.5%",
+    "register_cuts": {
+      "story": 9.646,
+      "raid": 13.912
+    },
+    "register_cuts_source": "95th percentile of GPTTrace's margin on untrained human text: LitBench stories 2019 and later; Beemo answers with iteration 16's federal releases and speeches (human_baseline.py)",
+    "formatting_control": "each scored answer rescored with markdown emphasis and heading marks removed and curly quotes and dashes folded"
+  },
+  "calibration_decoding": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": -1,
+    "max_tokens": 2048
+  },
+  "gates": {
+    "probe": "finite loss, KL and rewards; the adapter changes; peak allocated under 90 GiB; TRL's clipped-token share under 5%, else the run takes GSPO's sequence-level ratio; copy briefs' scored share recorded",
+    "pass_rate_gain": 0.2,
+    "pass": "the share of validation answers at or below pass_margin rises by at least pass_rate_gain against the parent, brief-clustered 95% interval above 0",
+    "stop": "held-out mean words outside +-30% of the parent, over 40% of held-out answers truncated or under 150 words, mean trigram repetition above repetition_stop_ratio times the parent's, or median first-200-word type-token ratio below the parent's 5th percentile, at two consecutive validations",
+    "repetition_stop_ratio": 2.0,
+    "max_generation_batches": 66
+  },
+  "budget": {
+    "metered_start_usd": 289.49,
+    "approval": "participant, December 7: 'implement as recommended above and do RUN A first', inside the $110 approved for iteration 19 on December 6",
+    "watchdog_metered_usd": 345.0,
+    "allocation_usd": {
+      "calibration": 3,
+      "probe": 4,
+      "arm_G": 38,
+      "validation": 8,
+      "final_panel": 8
+    }
+  },
+  "amendments": [
+    "2026-12-07, before the probe: scale_rewards 'none' replaces 'batch'. TRL's batch scaling divides group-centred rewards by the standard deviation of the raw rewards over the whole batch, so the gap between groups at different utility levels (stories near the cut, RAID far above it) inflates the divisor and shrinks every advantage; the capped utility is already on a bounded scale, as in Dr. GRPO."
+  ]
+}

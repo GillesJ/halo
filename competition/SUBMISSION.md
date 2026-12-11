@@ -1,45 +1,65 @@
 # Submission
 
 <!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+update this file in the same commit as the manifest, and state no number here that the manifest does not hold.
+Rendered by experiments/brief_writer/writeup.py submission. -->
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
+- Track: ft-inkling
+- Model: thinkingmachines/Inkling-2-Mini
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Best-use tracks: modal
+- Team lead: @GillesJ
+- Branch of the public fork that holds the final code: `unsloppable-copywriter`
+- Writeup: https://huggingface.co/spaces/GillesJacobs/unsloppable-copywriter
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Unsloppable Copywriter is thinkingmachines/Inkling-2-Mini with an attention LoRA trained by Halo's sigmoid DPO, folded into the release's NVFP4/MXFP8 weights so vLLM serves it as it serves the base. It trained for 875 steps on 7,000 news pairs from Pedrotti et al. (2025), the human article chosen over a model's article for the same title, so the writer learns what separates human prose from its own. That is stage 1, the judged checkpoint. Stage 2 added GRPO for 512 steps on 528 story, RAID and copywriting briefs, rewarded by a capped log-sigmoid of the GPTTrace detector's margin with length, repetition and vocabulary guards. It wrote the demo's answers and is released separately, since it scored below stage 1 on the held-out detectors. The code lives in `experiments/brief_writer/`; nothing under `halo/` changes.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On 300 unseen WritingPrompts premises at seeds 17, 29 and 43, one RTX PRO 6000, an answer passes when it finished and neither DeBERTa-ConPara nor Binoculars flags it at its 5% human false-positive cut. Neither detector was used in training. Stage 1 raised the pass rate by +16.9 points (95% interval +13.8 to +19.9), clustered by premise. Stage 2 lowered it by 7.1 points against stage 1 (95% interval 4.8 to 9.6), and Binoculars flagged 87 of its answers against 25 for stage 1.
+
+| Writer | Passes both detectors | ConPara flags | Binoculars flags | Critic, 1-10 | Finished | Median words |
+|---|---:|---:|---:|---:|---:|---:|
+| Inkling-2-Mini | 718 of 900 (79.8%) | 37 | 165 | 9.28 | 890 | 574 |
+| Stage 1, DPO (judged) | 870 of 900 (96.7%) | 2 | 25 | 9.27 | 898 | 531 |
+| Stage 2, GRPO (demo) | 806 of 900 (89.6%) | 10 | 87 | 9.29 | 896 | 525 |
+
+IFEval strict prompt accuracy, greedy, is 476 of 541 for Inkling-2-Mini, 475 after stage 1 and 478 after stage 2.
 
 ## How to reproduce
 
+Score Inkling-2-Mini and the judged writer at one seed on the sealed panel, with Docker and one GPU of at least 96 GB.
+Every download is public, so no token is needed.
+
 ```bash
-# the one command from run.command in submission.yaml
+bash experiments/brief_writer/score_writer.sh 17 /scratch/vanilla-17
+bash experiments/brief_writer/score_writer.sh 17 /scratch/stage1-17 GillesJacobs/Unsloppable-Copywriter
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+`OUT/summary.json` holds the share passing both detectors. Training runs on Modal through
+`experiments/brief_writer/pipeline.sh`, one phase per command (`data`, `stage1`, `stage2`, `export`, `score`);
+`--dry-run all` prints every command, and the script's header lists its settings and the Modal volumes it reads.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Inkling-2-Mini for base model; Pedrotti et al. for stage 1 pairs; WritingPrompts for stage 2 briefs, panel; RAID for stage 2 briefs, cuts; Marketing Instruct 4k and MarkeTeam prompts for stage 2 copy briefs; Beemo for detector cuts; GPTTrace v8s for stage 2 reward; DeBERTa-ConPara and Binoculars for held-out detector; WritingBench critic for quality; IFEval for general ability; SHADE for stage 2 design. The manifest's `builds_on` and the writeup pin each version and licence.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+- The held-out detectors' cuts come from RAID and Beemo human texts, so 5% is not a measured false-positive rate on
+  stories.
+- Quality comes from one open 7B critic on two criteria. No human reader rated the answers.
+- Stage 1's pairs are news, and the sealed panel is stories. Copywriting was measured only with GPTTrace, where the
+  gain is small.
+- Stage 2's GPTTrace gain depends on typography and missed the run's own 20-point bar.
 
 ## Acknowledgment
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @GillesJ (acknowledgment recorded 2026-12-03)

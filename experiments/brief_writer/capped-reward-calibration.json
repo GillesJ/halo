@@ -1,0 +1,79 @@
+{
+  "protocol": "capped-reward-protocol.json",
+  "pool_calibration_sha256": "dff0bd78612f41c9639b3644b84ecabc97c90fb6ea4c4cdf4cd449530af510b8",
+  "rows_sha256": "5d839eb50721dd238b7d8534ccae37205ccddf5530c80862eca75c8b7aa4a5b0",
+  "kinds": {
+    "copy": {
+      "word_band": [
+        140.4,
+        374.40000000000003
+      ],
+      "repetition_3_limit": 0.07817589576547235,
+      "ttr_200_floor": 0.56,
+      "slope": -0.5706985803226756,
+      "word_band_rule": "median",
+      "parent_outside_median_band": 0.1414141414141414,
+      "fitted_within_brief_slope": 0.5706985803226756,
+      "draws": 128,
+      "scored": 99,
+      "short": 29,
+      "unusable": 0,
+      "median_words": 234,
+      "median_margin": 13.67255687713623,
+      "passes_calibrated": 2,
+      "guard_rates": {
+        "words": 0.1414141414141414,
+        "repetition": 0.0,
+        "lexical_variety": 0.030303030303030304
+      }
+    },
+    "raid": {
+      "word_band": [
+        135.9,
+        362.40000000000003
+      ],
+      "repetition_3_limit": 0.017467248908296984,
+      "ttr_200_floor": 0.635,
+      "slope": -2.44,
+      "word_band_rule": "median",
+      "parent_outside_median_band": 0.0,
+      "fitted_within_brief_slope": 0.4077238057878999,
+      "draws": 128,
+      "scored": 82,
+      "short": 46,
+      "unusable": 0,
+      "median_words": 226.5,
+      "median_margin": 13.940613269805908,
+      "passes_calibrated": 0,
+      "guard_rates": {
+        "words": 0.0,
+        "repetition": 0.012195121951219513,
+        "lexical_variety": 0.04878048780487805
+      }
+    },
+    "story": {
+      "word_band": [
+        338.7,
+        903.2
+      ],
+      "repetition_3_limit": 0.035778175313059046,
+      "ttr_200_floor": 0.625,
+      "slope": 0.84,
+      "word_band_rule": "median",
+      "parent_outside_median_band": 0.0703125,
+      "fitted_within_brief_slope": -1.3674900843745788,
+      "draws": 128,
+      "scored": 128,
+      "short": 0,
+      "unusable": 0,
+      "median_words": 564.5,
+      "median_margin": 11.776653084580527,
+      "passes_calibrated": 2,
+      "guard_rates": {
+        "words": 0.0703125,
+        "repetition": 0.0078125,
+        "lexical_variety": 0.046875
+      }
+    }
+  }
+}

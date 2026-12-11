@@ -1,0 +1,39 @@
+{
+  "writingprompts_archive_sha256": "4b8d0415c450fe1ceadec667bdf73c185268bc3d9e1f6ddf64edac0481cb71f4",
+  "raid_sha256": "c5467bca6fc7f5c728c676450c7f84ce401df6c6ccc6d82c47e3b5f3c6d6fce4",
+  "tokenizer_template_sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc",
+  "story_brief": "Write an original short story from this premise.\n\n",
+  "raid_domains": [
+    "news",
+    "wiki",
+    "books",
+    "reviews"
+  ],
+  "premise_words": [
+    8,
+    120
+  ],
+  "train_sha256": "c2d9c1b5cbd972318278390828c24dc73614829e096540d98f693b8f6b7266fe",
+  "validation_sha256": "209516dcc5352dd209d288f9c3feebd61a716576291b21b97b29dfd1f95bff4f",
+  "train_briefs": 1024,
+  "validation_briefs": 32,
+  "train_domains": {
+    "story": 512,
+    "books": 138,
+    "news": 150,
+    "wiki": 142,
+    "reviews": 82
+  },
+  "validation_domains": {
+    "story": 16,
+    "books": 4,
+    "wiki": 4,
+    "news": 4,
+    "reviews": 4
+  },
+  "protected_or_duplicate_exclusions": {
+    "raid": 8
+  },
+  "train_ids_sha256": "63415c5773e0e6c655d0b34760f79d7aba68f501f2e2cb640d9f234672cd12d3",
+  "validation_ids_sha256": "a2a7ac0785422190b4134991d4ddc1bfb3f7bcb800167f090509316d4f1a449f"
+}
