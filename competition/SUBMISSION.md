@@ -42,7 +42,9 @@ bash experiments/brief_writer/score_writer.sh 17 /scratch/vanilla-17
 bash experiments/brief_writer/score_writer.sh 17 /scratch/stage1-17 GillesJacobs/Unsloppable-Copywriter
 ```
 
-`OUT/summary.json` holds the share passing both detectors. Training runs on Modal through
+`OUT/summary.json` holds the share passing both detectors after about 20 minutes on one RTX PRO 6000, downloads
+included; `SCORE_QUALITY=critic` adds the critic's grades, 37 minutes more for the judged writer. Training runs on
+Modal through
 `experiments/brief_writer/pipeline.sh`, one phase per command (`data`, `stage1`, `stage2`, `export`, `score`);
 `--dry-run all` prints every command, and the script's header lists its settings and the Modal volumes it reads.
 

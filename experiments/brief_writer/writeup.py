@@ -303,8 +303,9 @@ bash experiments/brief_writer/score_writer.sh 17 /scratch/stage2-17 {REPOS["run-
 ```
 
 Each run rebuilds the 300 premises from the public WritingPrompts archive, checks them against the sealed digest,
-answers in the pinned vLLM image, grades with the critic and reads both detectors. `OUT/summary.json` holds the pass
-rate.
+answers in the pinned vLLM image and reads both detectors, in about 20 minutes on one RTX PRO 6000 with every
+download. `OUT/summary.json` holds the pass rate. `SCORE_QUALITY=critic` also grades every answer with the critic,
+which adds 37 minutes for stage 1 and 69 for Inkling-2-Mini, whose answers run longer.
 
 The whole training pipeline runs from one driver, one phase per command, with every setting in an environment
 variable listed at its top:
@@ -588,7 +589,9 @@ bash experiments/brief_writer/score_writer.sh 17 /scratch/vanilla-17
 bash experiments/brief_writer/score_writer.sh 17 /scratch/stage1-17 {REPOS["step-875"]}
 ```
 
-`OUT/summary.json` holds the share passing both detectors. Training runs on Modal through
+`OUT/summary.json` holds the share passing both detectors after about 20 minutes on one RTX PRO 6000, downloads
+included; `SCORE_QUALITY=critic` adds the critic's grades, 37 minutes more for the judged writer. Training runs on
+Modal through
 `experiments/brief_writer/pipeline.sh`, one phase per command (`data`, `stage1`, `stage2`, `export`, `score`);
 `--dry-run all` prints every command, and the script's header lists its settings and the Modal volumes it reads.
 """

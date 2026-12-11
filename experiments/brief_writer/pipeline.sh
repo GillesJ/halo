@@ -309,7 +309,8 @@ phase_export() {
 }
 
 # Local: score_writer.sh rebuilds the public panel, answers each premise in the pinned vLLM image, grades every answer
-# and reads it with ConPara and Binoculars; SCORE_OUT/seed-N/summary.json holds the share passing both. Modal: iteration
+# with the critic (SCORE_QUALITY=critic) and reads it with ConPara and Binoculars; SCORE_OUT/seed-N/summary.json holds
+# the share passing both. Modal: iteration
 # 17's final stages answer and score the run A writer (app halo-inkling-shade-17), and score_demo_writer.py compares it
 # with vanilla and step 875 in out/inkling-writing-v1/run-a-final.
 phase_score() {
@@ -327,7 +328,7 @@ phase_score() {
             [ "$free" -ge "$SCORE_FREE_GB" ] || die "$SCORE_OUT has ${free} GB free; the scorer needs $SCORE_FREE_GB"
         fi
         for seed in $SCORE_SEEDS; do
-            run bash "$BENCH/score_writer.sh" "$seed" "$SCORE_OUT/seed-$seed" "$SCORE_WRITER"
+            run env SCORE_QUALITY=critic bash "$BENCH/score_writer.sh" "$seed" "$SCORE_OUT/seed-$seed" "$SCORE_WRITER"
         done
         ;;
     modal)

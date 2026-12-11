@@ -9,15 +9,18 @@
 # thinkingmachines/Inkling-2-Mini at its pinned revision. Needs Docker with the NVIDIA runtime and one GPU of at
 # least 96 GB (measured on an RTX PRO 6000 Blackwell). Every download is public and needs no token.
 #
-# The stages run the measured pipeline in its two pinned images: the Halo image rebuilds the panel and grades;
-# the vLLM image verifies the checkpoint against its adapter and writes one answer per premise; both detectors
-# read every full answer.
-# OUT/summary.json gives the first-attempt share passing both detectors at their 5% human cuts.
+# The stages run the measured pipeline in its two pinned images: the Halo image rebuilds the panel; the vLLM
+# image verifies the checkpoint against its adapter and writes one answer per premise; both detectors read every
+# full answer. OUT/summary.json gives the first-attempt share passing both detectors at their 5% human cuts. One
+# writer takes about 20 minutes on one RTX PRO 6000, downloads included. SCORE_QUALITY=critic also grades every
+# answer with the WritingBench critic for the quality mean, which adds 37 minutes for the stage 1 writer and 69 for
+# Inkling-2-Mini, whose answers run longer; a pass never reads the grade.
 set -euo pipefail
 
 seed=${1:?seed}
 out=$(realpath -m "${2:?output directory}")
 writer=${3:-}
+quality=${SCORE_QUALITY:-reader}
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 halo_image=${HALO_IMAGE:-public.ecr.aws/whitecircle/halo:blackwell-1.3.1}
 vllm_image=vllm/vllm-openai@sha256:eaa63fd6ee3aac77f3158e80ed79ec425db3a53f7cd666bf1954e96abfaf19a7
@@ -59,7 +62,7 @@ HF_HUB_OFFLINE=1 python3 generate_vllm.py --data $out/data --suite final --seed 
     --model-path $model --base-path $base ${adapter_args[*]} --out $out/seed-$seed"
 
 in_image "$halo_image" "set -e
-python evaluate.py --data $out/data --cache $out/sources --suite final --seed $seed \
+python evaluate.py --data $out/data --cache $out/sources --suite final --seed $seed --quality $quality \
     --answers $out/seed-$seed/answers.jsonl --out $out/seed-$seed-scored \$( [ -d $out/seed-$seed-scored ] && echo --resume )
 for detector in conpara binoculars; do
     python -c \"from pathlib import Path; from transfer_scoring import score; score(Path('$out'), '\$detector', 'seed-$seed', lambda: None)\"
