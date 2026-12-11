@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 
 import writeup
 
@@ -48,7 +49,14 @@ def test_stage_two_row_and_comparison_come_from_its_own_panel_score():
     assert f"{writeup.SCORED['ifeval']['overall']['strict_passed']} after stage 2" in page
 
 
-def test_intro_opens_with_two_sentences_of_business_case_then_names_the_judged_checkpoint():
+def test_intro_opens_with_a_two_sentence_business_case_ending_on_the_writer_then_names_the_judged_checkpoint():
     first, second = writeup.intro().split("\n\n")[:2]
-    assert len(re.findall(r"[.!?](?:\s|$)", first)) == 2 and "Unsloppable" not in first
+    assert len(re.findall(r"[.!?](?:\s|$)", first)) == 2 and first.rstrip().endswith(
+        f"so {writeup.NAME} is trained to write the way people do."
+    )
     assert writeup.REPOS["step-875"] in second and "judged checkpoint" in second
+
+
+def test_every_file_the_writeup_reads_ships_with_the_pages_that_import_it():
+    read = set(re.findall(r'HERE / "([^"]+)"', Path(writeup.__file__).read_text()))
+    assert read and read <= set(writeup.INPUTS), read - set(writeup.INPUTS)

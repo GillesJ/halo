@@ -1,0 +1,77 @@
+{
+ "detector": [
+  "nakas/gpttrace-v8s-1b",
+  "ac748e32ca8c90bb8858fadc427757728e27b063"
+ ],
+ "pass_margin": 9.279027938842773,
+ "min_words": 150,
+ "seeds": [
+  17,
+  29,
+  43
+ ],
+ "writers": {
+  "vanilla": {
+   "assigned": 900,
+   "passes": 21,
+   "passes_plain": 0,
+   "per_seed": {
+    "17": 8,
+    "29": 5,
+    "43": 8
+   }
+  },
+  "run-a": {
+   "assigned": 900,
+   "passes": 186,
+   "passes_plain": 8,
+   "per_seed": {
+    "17": 60,
+    "29": 61,
+    "43": 65
+   }
+  }
+ },
+ "answers_sha256": {
+  "vanilla": {
+   "17": "fa6d3abb2f184a1800217774fc4d484413030190225a1473037945a588c2f624",
+   "29": "344b03c80f1b60607b2f46090e5dff78d93b8c8be1b652bd546a3795eae193c0",
+   "43": "fa9172422992bf074c4d354c5d8d679299bad429448b881674b23ec88c0d5acd"
+  },
+  "run-a": {
+   "17": "8af8b607548da6d9ca9e4224515e7123f05514286028c3d7785e06531a96ea3b",
+   "29": "f7e2c70a4cf27f7a8a7331b106acfed09902387b82ddd150ca5a62c7de852b68",
+   "43": "e195093133ae58355033869862e9402dc3cb0c91010fce51fdc71ea1bfac3a96"
+  }
+ },
+ "run-a-minus-vanilla-pass": {
+  "assigned_per_arm": 900,
+  "source_groups": 300,
+  "base_observed": 900,
+  "candidate_observed": 900,
+  "paired_observed": 900,
+  "groups_in_estimate": 300,
+  "base": 0.023333333333333324,
+  "candidate": 0.2066666666666669,
+  "candidate_minus_base": 0.18333333333333357,
+  "paired_group_bootstrap95": [
+   0.15333333333333332,
+   0.21444444444444438
+  ]
+ },
+ "run-a-minus-vanilla-pass_plain": {
+  "assigned_per_arm": 900,
+  "source_groups": 300,
+  "base_observed": 900,
+  "candidate_observed": 900,
+  "paired_observed": 900,
+  "groups_in_estimate": 300,
+  "base": 0.0,
+  "candidate": 0.008888888888888889,
+  "candidate_minus_base": 0.008888888888888889,
+  "paired_group_bootstrap95": [
+   0.0033333333333333335,
+   0.016666666666666666
+  ]
+ }
+}

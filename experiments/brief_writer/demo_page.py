@@ -18,14 +18,19 @@ SAMPLES = {s["title"]: s for s in json.loads((HERE / "demo-samples.json").read_b
 COLLECTIONS = {"Picks": PICKS["examples"], "Every pair": GALLERY["examples"]}
 
 
+PASS_LABEL = "✅ PASS: NOT AI"
+FAIL_LABEL = "❌ FAIL: AI DETECTED"
+
+
 def verdict(margin):
-    return "✅ **PASS**" if margin <= PASS_MARGIN else "❌ **AI DETECTED**"
+    """The GPTTrace verdict every demo page shows: a pass at or below the cut, a fail above it."""
+    return f"**{PASS_LABEL if margin <= PASS_MARGIN else FAIL_LABEL}**"
 
 
 def gallery_card(writer_name, answer):
     margin = answer["margin"]
     head = f"**{writer_name}**: " + (
-        f"{verdict(margin)} · margin {margin:.2f}"
+        f"{verdict(margin)} · GPTTrace margin {margin:.2f}"
         if margin is not None
         else f"not scored ({answer['status']}, {answer['words']} words)"
     )
@@ -76,8 +81,8 @@ def collection_note(collection):
 def build_gallery(demo):
     """The samples section inside ``demo``'s layout: a collection, an example, and the two answers side by side."""
     gr.Markdown(
-        f"Each brief answered by {BASE_NAME} and the {DEMO_WRITER} on the same seed. GPTTrace reads each answer: a margin at "
-        f"or below {PASS_MARGIN:.2f} passes, and lower reads more human."
+        f"{BASE_NAME} and stage 2 of the {NAME}, the GRPO experiment rather than the judged model, answered each brief on the same seed. GPTTrace marks an answer {PASS_LABEL} "
+        f"at a margin of {PASS_MARGIN:.2f} or below and {FAIL_LABEL} above it; lower reads more human."
     )
     collection = gr.Radio(list(COLLECTIONS), value="Picks", show_label=False)
     note = gr.Markdown(collection_note("Picks"))

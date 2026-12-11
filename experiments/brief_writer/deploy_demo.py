@@ -20,7 +20,7 @@ import tempfile
 import threading
 from pathlib import Path
 
-from writeup import CHART, INPUTS, NAME, chart_svg, page
+from writeup import CHART, INPUTS, NAME, chart_svg, headline, page
 
 HERE = Path(__file__).resolve().parent
 SPACE_SOURCE = HERE / "demo_space"
@@ -97,7 +97,7 @@ def space_card(model_repo):
         "startup_duration_timeout": "1h",
         "pinned": False,
         "license": "apache-2.0",
-        "short_description": "Inkling-2-Mini fine-tuned so detectors pass its copy",
+        "short_description": f"Sick of AI slop? Detectors pass {headline()[1]} of its stories",
         "models": ["thinkingmachines/Inkling-2-Mini", model_repo, "nakas/gpttrace-v8s-1b"],
     }
     return card(front, f"The {NAME} on a GPU: write from a brief and read GPTTrace's margin on the answer.\n")
@@ -115,7 +115,7 @@ def lite_card(model_repo):
         "app_file": "app.py",
         "pinned": True,
         "license": "apache-2.0",
-        "short_description": "Inkling-2-Mini fine-tuned so detectors pass its copy",
+        "short_description": f"Sick of AI slop? Detectors pass {headline()[1]} of its stories",
         "models": [
             "thinkingmachines/Inkling-2-Mini",
             model_repo,
@@ -180,7 +180,7 @@ Serve `merged/` with vLLM's Inkling 2 Mini support (we used `vllm/vllm-openai@sh
 0.34.0rc1.dev1235) and pass `reasoning_effort=0.2` to the chat template. The
 [public page](https://huggingface.co/spaces/{page_repo}) replays recorded answers.
 
-The model is Apache-2.0, as is the Inkling-2-Mini release. GPTTrace (weights CC BY-SA 4.0, code MIT) was a frozen
+The model is Apache-2.0, as is the Inkling-2-Mini release. GPTTrace (CC BY-SA 4.0) was a frozen
 reward and is not redistributed here.
 """
 

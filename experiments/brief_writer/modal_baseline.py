@@ -39,7 +39,7 @@ DEV_RUN = RESULTS / "development"
 SCORED_RUN = RESULTS / "vllm-development-scored"
 SCORING, IFEVAL_GRADING = "vllm-scoring", "vllm-ifeval-grade"
 WRITER_DEVELOPMENT, WRITER_IFEVAL = "vllm-development", "vllm-ifeval"
-IMAGE = "public.ecr.aws/whitecircle/halo:blackwell-1.3.0"
+IMAGE = "public.ecr.aws/whitecircle/halo:blackwell-1.3.1"
 SOURCE_FILES = {
     "assets.py",
     "budget.py",

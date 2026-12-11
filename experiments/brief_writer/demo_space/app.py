@@ -12,12 +12,12 @@ from pathlib import Path
 import gradio as gr
 from demo_brief import BRIEF_LIMIT, HOURLY_LIMIT, MAX_NEW_TOKENS, HourlyLimit, check_brief
 from demo_budget import Budget
-from demo_page import BASE_NAME, GALLERY, MODEL_REPO, PASS_MARGIN, SAMPLES, TITLE, build_gallery
+from demo_page import BASE_NAME, GALLERY, MODEL_REPO, PASS_MARGIN, SAMPLES, TITLE, build_gallery, verdict
 from gradio_client import Client
 from huggingface_hub import HfApi, hf_hub_download
 from huggingface_hub.errors import EntryNotFoundError, RepositoryNotFoundError
 from shade_reward import MIN_WORDS
-from writeup import page, samples_note
+from writeup import chart_svg, page, samples_note, usp
 
 STORE = Path(os.environ.get("DEMO_STORE", "/tmp/demo"))
 # A dataset repository holding the compile, autotune and Triton caches of an earlier boot on the same image and GPU.
@@ -109,8 +109,7 @@ def visitor(request):
 def margin_line(margin, words):
     if margin is None:
         return f"GPTTrace needs at least {MIN_WORDS} words; this answer has {words}."
-    verdict = "passes" if margin <= PASS_MARGIN else "is flagged"
-    return f"GPTTrace margin **{margin:.2f}**: the answer {verdict} at the {PASS_MARGIN:.2f} cut (lower reads more human)."
+    return f"{verdict(margin)} · GPTTrace margin **{margin:.2f}** against the {PASS_MARGIN:.2f} cut (lower reads more human)."
 
 
 LIMITS = f"""
@@ -124,7 +123,9 @@ Prompts are not stored.
 def build_demo(writing):
     with gr.Blocks(title=TITLE) as demo:
         gr.Markdown(
-            f"# {TITLE}\n{BASE_NAME} fine-tuned with Halo so that AI-text detectors flag its writing less often."
+            f"# {TITLE}\n{usp()}\n\n{BASE_NAME} fine-tuned with Halo. This page runs stage 2, a GRPO experiment "
+            "trained against GPTTrace on top of the judged stage 1 model. Each answer is marked PASS: NOT AI or "
+            "FAIL: AI DETECTED by GPTTrace."
         )
         sample = gr.Dropdown(list(SAMPLES), value=None, label="Start from a sample brief")
         gr.Markdown(
@@ -157,7 +158,8 @@ def build_demo(writing):
         poll.tick(readiness, None, [go, status, poll], queue=False, show_progress="hidden")
         demo.load(readiness, None, [go, status, poll], queue=False, show_progress="hidden")
 
-        with gr.Accordion("Writeup", open=False):
+        with gr.Accordion("Appendix: how it was trained and scored", open=False):
+            gr.HTML(chart_svg())
             gr.Markdown(page(chart=False) + LIMITS)
     demo.queue(max_size=16, default_concurrency_limit=4, api_open=False)
     return demo

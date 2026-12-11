@@ -76,8 +76,10 @@ class SampledTokenGRPOTrainer(OfflineGRPOTrainer):
             self._record(inputs, rows, behavior)
         return loss
 
-    def _get_per_token_logps(self, model, input_ids, attention_mask, logits_to_keep):
-        self._last_logps = super()._get_per_token_logps(model, input_ids, attention_mask, logits_to_keep)
+    def _get_per_token_logps(self, model, input_ids, attention_mask, logits_to_keep, vision_inputs):
+        self._last_logps = super()._get_per_token_logps(
+            model, input_ids, attention_mask, logits_to_keep, vision_inputs
+        )
         return self._last_logps
 
     def _record(self, inputs, rows, behavior):

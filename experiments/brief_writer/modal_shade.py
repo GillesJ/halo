@@ -357,6 +357,21 @@ def final_detect(writer: str, seed: int, detector: str):
     return score(FINAL / writer, detector, f"seed-{seed}", results.commit)
 
 
+@app.function(**{**opts, "gpu": "L4", "max_containers": 3, "timeout": 3600})
+def final_gpttrace(writer: str, seed: int):
+    """GPTTrace's verdict on one writer's saved final answers at one seed, raw and with typography folded."""
+    from gpttrace_panel import panel_verdict  # noqa: PLC0415
+    from records import write_json  # noqa: PLC0415
+
+    results.reload()
+    if writer not in FINAL_WRITERS or seed not in FINAL_SEEDS:
+        raise ValueError("unregistered final writer or seed")
+    verdict = panel_verdict(FINAL / writer / f"seed-{seed}/answers.jsonl", DETECTOR, "cuda")
+    write_json(FINAL / writer / f"seed-{seed}-gpttrace.json", verdict)
+    results.commit()
+    return verdict
+
+
 @app.function(**{**opts, "image": serving, "max_containers": 2, "timeout": 3600})
 def final_ifeval(arm: str):
     """Greedy answers to the 541 official IFEval prompts from an arm's frozen terminal writer or run A."""

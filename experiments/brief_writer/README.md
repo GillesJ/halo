@@ -110,6 +110,6 @@ Each `test_*.py` sits beside the module it tests and runs on CPU, except `test_s
 Halo image, which carries torch, transformers and TRL:
 
 ```bash
-docker run --rm -v "$PWD":/workspace -w /workspace/experiments/brief_writer public.ecr.aws/whitecircle/halo:blackwell-1.3.0 \
+docker run --rm -v "$PWD":/workspace -w /workspace/experiments/brief_writer public.ecr.aws/whitecircle/halo:blackwell-1.3.1 \
     bash -lc 'pip install -q loguru==0.7.3 gradio && python -m pytest -q --ignore=test_shade_grpo_gpu.py'
 ```

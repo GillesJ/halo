@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NAME = "Unsloppable Copywriter"
-DEMO_WRITER = f"{NAME}, stage 2"  # the label of the writer whose answers the demo shows
+DEMO_WRITER = "stage 2 experiment"  # the writer whose answers the demo shows: the GRPO experiment, not the entry
 TEAM_LEAD = "@GillesJ"
 BASE = "thinkingmachines/Inkling-2-Mini"
 # The committed files this module reads; a page that imports it ships them beside it.
@@ -16,6 +16,7 @@ INPUTS = (
     "shade-baselines-final.json",
     "run-a-final.json",
     "run-a-validation.json",
+    "run-a-gpttrace.json",
     "demo-picks.json",
     "demo-gallery.json",
     "capped-reward-protocol.json",
@@ -34,13 +35,16 @@ SEARCH = HERE / "demo-sample-search.jsonl"
 PASS_MARGIN = PROTOCOL["validation"]["pass_margin"]
 # Stage 2's own score on the sealed panel; the pages ship it beside this module.
 SCORED = json.loads((HERE / "run-a-final.json").read_bytes())
+# GPTTrace on the 900 sealed answers of Inkling-2-Mini and stage 2, from gpttrace_panel.py.
+GPTTRACE = json.loads((HERE / "run-a-gpttrace.json").read_bytes())
 CHART = "results.svg"
 WRITEUP_URL = "https://huggingface.co/spaces/GillesJacobs/unsloppable-copywriter"
 DETECTORS = ("conpara", "binoculars")
 # Categorical slots 1-3 of the reference palette, one per writer, in a fixed order.
 COLORS = {"vanilla": "#257de0", "step-875": "#f47230", "run-a": "#00b894"}
-LABELS = {"vanilla": "Inkling-2-Mini", "step-875": "Stage 1, DPO (judged)", "run-a": "Stage 2, GRPO (demo)"}
-# The two released checkpoints: stage 1 is the one the competition reruns, stage 2 the one the demo shows.
+LABELS = {"vanilla": "Inkling-2-Mini", "step-875": "Stage 1, DPO (judged)", "run-a": "Stage 2, GRPO (experiment)"}
+# The two released checkpoints: stage 1 is the one the competition reruns; stage 2, the GRPO experiment, wrote the
+# demo's answers.
 REPOS = {"step-875": "GillesJacobs/Unsloppable-Copywriter", "run-a": "GillesJacobs/Unsloppable-Copywriter-GRPO"}
 
 
@@ -66,19 +70,27 @@ def headline():
     return _pct(base["0.05"], base["assigned"]), _pct(judged["0.05"], judged["assigned"])
 
 
+def usp():
+    """The one line at the top of each demo page: stage 1's headline pass rates."""
+    before, after = headline()
+    return f"**Sick of AI slop?** Two AI detectors pass {after} of {NAME}'s stories as human, up from {before}."
+
+
 def intro():
     before, after = headline()
     return (
         "Businesses need a steady supply of web copy for search engines and AI answer engines, and copy that reads "
-        "as if a person wrote it reads better and is the kind buyers pay for. Text flagged as machine-written risks "
-        "being marked down by readers, editors and ranking systems while the large labs keep fingerprinting their "
-        "models' output, so a writer that detectors pass and that still writes well has a market.\n\n"
+        "as if a person wrote it reads better and is the kind buyers pay for. Search engines and publishing platforms "
+        "mark down text they flag as machine-written while the large labs keep fingerprinting their "
+        "models' output, so Unsloppable Copywriter is trained to write the way people do.\n\n"
         f"{NAME} writes from a brief, and two AI-text detectors it never trained against pass {after} of its "
         f"stories, against {before} for the model it started from, while an open critic rates them the same. "
         f"It is [{BASE}](https://huggingface.co/{BASE}) fine-tuned with [Halo](https://github.com/whitecircle/halo) "
         "in two stages, made for the White Circle Halo Competition, post-training track `ft-inkling`. Stage 1 is "
         f"the judged checkpoint, [{REPOS['step-875']}](https://huggingface.co/{REPOS['step-875']}); stage 2, "
-        f"[{REPOS['run-a']}](https://huggingface.co/{REPOS['run-a']}), wrote the demo's answers.\n\n"
+        f"[{REPOS['run-a']}](https://huggingface.co/{REPOS['run-a']}), an experiment trained against the GPTTrace "
+        "detector, wrote the demo's answers; it passes GPTTrace more often and the two held-out detectors less often "
+        "than stage 1.\n\n"
         f"Team lead: {TEAM_LEAD}\n"
     )
 
@@ -101,31 +113,59 @@ def results_table():
 
 def results():
     stage1 = FINAL["step-875-minus-vanilla"]["0.05"]
-    text = [
-        "## Results\n",
-        "Each writer answered the same 300 unseen story premises from the WritingPrompts test split (Fan et al., 2018) at seeds 17, 29 "
-        "and 43, 900 answers each, on one RTX PRO 6000. An answer passes when it is finished and neither held-out "
-        "detector flags it at its 5% human false-positive cut. Neither detector was used in training.\n",
-        f"![Share of answers passing both detectors]({CHART})\n",
-        results_table(),
-        f"Stage 1 raised the pass rate by {_interval(stage1)}, clustered by premise. {stage_two()} The critic is the "
-        f"open WritingBench 7B critic on two editorial criteria. {ifeval_line()}\n",
-    ]
-    text.append(validation_section())
-    text.append(demo_section())
-    return "\n".join(text)
+    c = judged_counts()
+    return "\n".join(
+        [
+            "## Results\n",
+            "Inkling-2-Mini and both stages answered the same 300 unseen story premises from the WritingPrompts test "
+            "split (Fan et al., 2018) at seeds 17, 29 and 43, 900 answers each, on one RTX PRO 6000. An answer passes "
+            "when it is finished and neither held-out detector flags it at its 5% human false-positive cut. Neither "
+            "detector was used in training.\n",
+            f"![Share of answers passing both detectors]({CHART})\n",
+            results_table(),
+            f"Stage 1, the judged checkpoint, raised the pass rate by {_interval(stage1)}, clustered by premise. "
+            f"ConPara flags fell from {c['vanilla']['detectors']['conpara']['flags']} to "
+            f"{c['step-875']['detectors']['conpara']['flags']} and Binoculars flags from "
+            f"{c['vanilla']['detectors']['binoculars']['flags']} to {c['step-875']['detectors']['binoculars']['flags']}. "
+            "The critic is the open WritingBench 7B critic on two editorial criteria. "
+            f"{ifeval_line()} Stage 2 is the experiment in the next section.\n",
+        ]
+    )
+
+
+def experiment():
+    """Stage 2, written up as the failed experiment it was, with the work it leads to."""
+    return "\n".join(
+        [
+            "## Stage 2, a detector in the objective: a failed experiment\n",
+            "We expected that training against a state-of-the-art AI-text detector would raise the pass rate further "
+            "and make the writing read more human. Stage 2 tested that: GRPO from stage 1's writer, rewarded by the "
+            "GPTTrace detector's margin. It did not work.\n",
+            stage_two() + "\n",
+            validation_section(),
+            demo_section(),
+            "### Future work\n",
+            "We will keep testing detectors in the fine-tuning objective. The next runs fold typography out of the "
+            "text before the detector reads it, so the reward cannot pay for quotes and dashes, and score every "
+            "checkpoint on held-out detectors during training, so a run that fits one detector stops early.\n",
+        ]
+    )
 
 
 def stage_two():
-    """Stage 2 against stage 1 on the sealed panel."""
+    """Stage 2 against stage 1 on the sealed panel, and on GPTTrace, the detector it trained against."""
     release = SCORED["comparisons"]["run-a-minus-step-875"]["0.05"]
     low, high = (100 * abs(x) for x in release["paired_group_bootstrap95"])
     change = "lowered" if release["candidate_minus_base"] < 0 else "raised"
     flags = {w: c["detectors"]["binoculars"]["flags"] for w, c in judged_counts().items()}
+    gpt = GPTTRACE["writers"]
     return (
-        f"Stage 2 {change} it by {100 * abs(release['candidate_minus_base']):.1f} points against stage 1 (95% "
-        f"interval {min(low, high):.1f} to {max(low, high):.1f}), and Binoculars flagged {flags['run-a']} of its "
-        f"answers against {flags['step-875']} for stage 1."
+        f"On the sealed panel, stage 2 {change} the held-out pass rate by {100 * abs(release['candidate_minus_base']):.1f} points "
+        f"against stage 1 (95% interval {min(low, high):.1f} to {max(low, high):.1f}), and Binoculars flagged "
+        f"{flags['run-a']} of its answers against {flags['step-875']} for stage 1. GPTTrace itself passes "
+        f"{gpt['run-a']['passes']} of stage 2's 900 answers against {gpt['vanilla']['passes']} of Inkling-2-Mini's, "
+        f"but with curly quotes, dashes and markdown folded to plain ASCII only {gpt['run-a']['passes_plain']} pass: "
+        "stage 2 learned typography that fools its own detector, and lost ground on the two it never saw."
     )
 
 
@@ -147,7 +187,7 @@ def validation_section():
     )
     low, high = VALIDATION["pass_rate_interval"]
     return (
-        "### Stage 2 on its own detector\n\n"
+        "### On its own detector\n\n"
         f"Stage 2 trained against GPTTrace. On 48 held-out briefs, four answers each, the share passing GPTTrace at "
         f"margin {PASS_MARGIN:.2f} rose from {parent['passes_calibrated']} of 192 to {policy['passes_calibrated']} of "
         f"192, a gain of {100 * VALIDATION['pass_rate_gain']:.1f} points (95% interval {100 * low:.1f} to "
@@ -163,7 +203,7 @@ def validation_section():
 def demo_section():
     s = PICKS["summary"]
     return (
-        "### Copywriting samples\n\n"
+        "### On copywriting\n\n"
         f"On 40 copywriting briefs answered six times each, {s['runA']['passes']} of 240 answers from the "
         f"stage 2 pass GPTTrace against {s['vanilla']['passes']} of 240 from Inkling-2-Mini; with typography folded "
         f"it is {s['runA']['passes_plain']} against {s['vanilla']['passes_plain']}. The demo's five picks come from "
@@ -214,14 +254,15 @@ epoch, 875 steps) on 7,000 pairs from Pedrotti et al. (2025): for each news titl
 over the one Llama or Gemma wrote. The pairs teach the model what human prose has that its own lacks, with no detector
 in the loss.
 
-### Stage 2, GRPO against a detector
+### Stage 2, GRPO against a detector (an experiment that did not help)
 
 Online GRPO (Shao et al., 2024) in TRL, as SHADE trains a writer against a detector (Tommasel and Rodriguez, 2026), with Halo loading Inkling-2-Mini and building the adapter
 (LoRA r{lora["r"]}, alpha {lora["alpha"]}, learning rate 1e-4, KL weight {grpo["beta"]}, 8 draws
-per brief, 512 steps) on 528 briefs: 226 story premises, 160 RAID prompts and 142 copywriting requests from two public marketing-prompt
-datasets. The reward is a
-log-sigmoid of the GPTTrace margin that stops rising below {PROTOCOL["reward"]["tau"]}, so the model gains nothing by
-pushing far past human text. A draw that is too short or too long for its kind, repeats itself or loses vocabulary
+per brief, one brief per step for 512 steps). TRL's trainer sampled the drafts itself, in the training process. The
+brief pool held 528 briefs: 226 story premises from WritingPrompts' train split, 160 RAID prompts and 142 copywriting
+requests from two public marketing-prompt datasets; the run stopped before the last 16. The reward is a log-sigmoid of
+the GPTTrace margin, adjusted for answer length, centred at {PROTOCOL["reward"]["tau"]}: it flattens between about 8
+and 5, so the model gains little by pushing far past human text. A draw that is too short or too long for its kind, repeats itself or loses vocabulary
 gets its group's lowest reward. The loss is averaged over tokens as in DAPO (Yu et al., 2025), and rewards are
 not divided by their spread, as Dr. GRPO recommends (Liu et al., 2025).
 """
@@ -240,8 +281,9 @@ def scoring():
   frozen in `final-thresholds/`.
 - **Quality.** The WritingBench critic, a Qwen 7B model (Wu et al., 2025), grades every answer on two editorial criteria, 1 to 10.
 - **General ability.** IFEval (Zhou et al., 2023), 541 prompts, greedy decoding, strict prompt accuracy.
-- **GPTTrace.** The detector stage 2 trained against. PASS on the demo means a margin at or below
-  {PASS_MARGIN:.2f}, the cut that flags 5% of 200 human news releases and speeches. The detector's author puts 9.3 at
+- **GPTTrace.** The detector stage 2 trained against. The demo marks an answer PASS: NOT AI when its margin is at or
+  below {PASS_MARGIN:.2f} and FAIL: AI DETECTED above it. {PASS_MARGIN:.2f} is the cut that flags 5% of 200 human texts: 100 government news releases and speeches and 100
+  PG19 book passages. The detector's author puts 9.3 at
   1% of human texts with a different scorer. At our cut it also flags 7% of LitBench human stories (Fein et al., 2026) and 36% of Beemo
   human answers, so a flag is evidence, not proof.
 """
@@ -298,7 +340,7 @@ MATERIALS = (
         "stage 2 copy briefs",
     ),
     ("Beemo, Artemova et al. 2025", "toloka/beemo @ 9c014107", "MIT", "detector cuts"),
-    ("GPTTrace v8s", "nakas/gpttrace-v8s-1b @ ac748e32", "CC BY-SA 4.0, code MIT", "stage 2 reward"),
+    ("GPTTrace v8s", "nakas/gpttrace-v8s-1b @ ac748e32", "CC BY-SA 4.0", "stage 2 reward"),
     ("DeBERTa-ConPara", "SES-Lab-OTH/deberta-conpara @ a5f896f2", "MIT", "held-out detector"),
     (
         "Binoculars, Hans et al. 2024",
@@ -320,10 +362,12 @@ def materials():
 def platforms():
     return """## Platforms used
 
-- **Modal.** Every training run and evaluation ran on Modal, one RTX PRO 6000 per job: stage 1 DPO, stage 2 GRPO
-  with its vLLM rollouts, the detector calibrations, the sealed panel and IFEval. Modal let each stage run as a
+- **Modal.** Training and the final evaluation ran on Modal, one RTX PRO 6000 per job: stage 1 DPO, stage 2 GRPO,
+  stage 2's vLLM validation answers, the sealed panel's answers and grades, ConPara and Binoculars, and IFEval;
+  GPTTrace read stage 2's panel answers on an L4. GPTTrace's human calibration and the LitBench and Beemo human
+  baselines ran on local hardware. Modal let each stage run as a
   function over one shared volume, with a spend watchdog that stopped the app at a set dollar figure. December's
-  metered Modal use for the whole project, abandoned runs and storage included, was about $366.
+  metered Modal use for the whole project, abandoned runs and storage included, was about $367.
 - **Hugging Face.** Both models and the training data are hosted there, and so is this page, a free CPU Space that
   replays recorded answers. A private GPU Space served the model for the search that chose the sample briefs.
 """
@@ -337,7 +381,8 @@ def limits():
 - Quality comes from one open 7B critic on two criteria. No human reader rated the answers.
 - Stage 1's pairs are news, and the sealed panel is stories. Copywriting was measured only with GPTTrace, where the
   gain is small.
-- Stage 2's GPTTrace gain depends on typography and missed the run's own 20-point bar.
+- Stage 2 did not help: its GPTTrace gain depends on typography and missed the run's own 20-point bar, and it
+  passed the held-out detectors less often than stage 1.
 """
 
 
@@ -426,6 +471,7 @@ def page(chart=True):
             f"# {NAME}\n",
             intro(),
             results(),
+            experiment(),
             method(),
             scoring(),
             reproduce(),
@@ -490,9 +536,12 @@ def summary():
         "NVFP4/MXFP8 weights so vLLM serves it as it serves the base. It trained for 875 steps on 7,000 news pairs "
         "from Pedrotti et al. (2025), the human article chosen over a model's article for the same title, so the "
         "writer learns what separates human prose from its own. That is stage 1, the judged checkpoint. Stage 2 "
-        "added GRPO for 512 steps on 528 story, RAID and copywriting briefs, rewarded by a capped log-sigmoid of the "
-        "GPTTrace detector's margin with length, repetition and vocabulary guards. It wrote the demo's answers and is "
-        "released separately, since it scored below stage 1 on the held-out detectors. The code lives in `experiments/brief_writer/`; nothing under `halo/` changes.\n"
+        "tested whether a state-of-the-art detector in the objective would raise the pass rate further: GRPO for 512 "
+        "steps, one brief per step from a pool of 528 story, RAID and copywriting briefs, rewarded by a capped "
+        "log-sigmoid of the GPTTrace detector's length-adjusted margin with length, repetition and vocabulary guards. "
+        "It failed: it learned typography that passes GPTTrace and lost 7.1 points on the held-out detectors. It is "
+        "released separately as an experiment and wrote the demo's answers; we will keep testing detectors in the "
+        "fine-tuning objective. The code lives in `experiments/brief_writer/`; nothing under `halo/` changes.\n"
     )
 
 

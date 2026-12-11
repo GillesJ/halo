@@ -30,7 +30,7 @@ env = {
     "VLLM_NO_USAGE_STATS": "1",
 }
 halo = (
-    modal.Image.from_registry("public.ecr.aws/whitecircle/halo:blackwell-1.3.0")
+    modal.Image.from_registry("public.ecr.aws/whitecircle/halo:blackwell-1.3.1")
     .entrypoint([])
     .run_commands("python -m pip install --no-deps loguru==0.7.3")
     .env(env)

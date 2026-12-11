@@ -1,12 +1,15 @@
 import ast
+import importlib.util
 import itertools
 import json
 import os
 import threading
+from pathlib import Path
 
 import deploy_demo
 import httpx
 import pytest
+import writeup
 from answer_stream import stream_view
 from demo_brief import (
     BRIEF_LIMIT,
@@ -23,7 +26,7 @@ from demo_brief import (
     placeholders,
 )
 from demo_budget import BOOT_SECONDS, LEDGER_FILE, STEP_SECONDS, Budget, month
-from demo_page import replay_frames
+from demo_page import FAIL_LABEL, PASS_LABEL, PASS_MARGIN, replay_frames, verdict
 from deploy_demo import (
     DATA,
     GALLERY,
@@ -362,3 +365,27 @@ def test_each_model_card_lists_only_the_adapters_its_release_holds():
     assert "adapter/parent/" in stage2 and "demo's answers" in stage2
     for card in (stage1, stage2):
         assert "huggingface.co/spaces/someone/page" in card and deploy_demo.SPACE_NAME not in card
+
+
+def test_every_demo_page_shows_the_same_pass_and_fail_label_and_the_search_still_reads_the_live_status():
+    assert verdict(PASS_MARGIN) == f"**{PASS_LABEL}**" == "**✅ PASS: NOT AI**"
+    assert verdict(PASS_MARGIN + 0.01) == f"**{FAIL_LABEL}**" == "**❌ FAIL: AI DETECTED**"
+    spec = importlib.util.spec_from_file_location(
+        "offline_demo_space", Path(__file__).parent / "demo_space" / "app.py"
+    )
+    live = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(live)
+    passed, failed = live.margin_line(PASS_MARGIN - 1, 300), live.margin_line(PASS_MARGIN + 1, 300)
+    assert PASS_LABEL in passed and FAIL_LABEL in failed
+    assert reading(f"{passed} 300 words. Seed 5.") == (round(PASS_MARGIN - 1, 2), 5)
+
+
+def test_the_pitch_line_carries_stage_one_pass_rates_and_the_space_description_fits_its_limit():
+    before, after = writeup.headline()
+    assert (
+        writeup.usp().startswith("**Sick of AI slop?**")
+        and f"pass {after}" in writeup.usp()
+        and before in writeup.usp()
+    )
+    line = next(x for x in deploy_demo.lite_card("x/y").splitlines() if x.startswith("short_description:"))
+    assert after in line and len(line.split(":", 1)[1].strip().strip("'\"")) <= 60

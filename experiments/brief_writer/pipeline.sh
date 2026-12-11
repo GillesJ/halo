@@ -54,7 +54,7 @@
 #                            [out/inkling-writing-v1/iteration-17/assets/inkling-tokenizer]
 #   BASELINE_DIR             the scored vanilla bundle stage 1's evaluation compares against
 #                            [~/.local/share/halo-writing-eval/baseline-v3]
-#   HALO_VERSION             Halo image release the data phase runs in, the one Modal trains in [1.3.0]
+#   HALO_VERSION             Halo image release the data phase runs in, the one Modal trains in [1.3.1]
 #   CONTROL_PYTHON           interpreter of the Modal controllers
 #                            [uv run --no-project --python 3.12 --with modal==1.7.0 --with wandb==0.25.1 --with numpy
 #                             --with huggingface_hub python]
@@ -90,7 +90,7 @@ HF_REPO_ID=${HF_REPO_ID:-GillesJacobs/Unsloppable-Copywriter}
 EVAL_DATA=${EVAL_DATA:-$RESULTS/iteration-15/data-v3}
 INKLING_TOKENIZER=${INKLING_TOKENIZER:-$RESULTS/iteration-17/assets/inkling-tokenizer}
 BASELINE_DIR=${BASELINE_DIR:-$HOME/.local/share/halo-writing-eval/baseline-v3}
-HALO_VERSION=${HALO_VERSION:-1.3.0}
+HALO_VERSION=${HALO_VERSION:-1.3.1}
 CONTROL_PYTHON=${CONTROL_PYTHON:-uv run --no-project --python 3.12 --with modal==1.7.0 --with wandb==0.25.1 \
 --with numpy --with huggingface_hub python}
 SCORE_BACKEND=${SCORE_BACKEND:-local}
